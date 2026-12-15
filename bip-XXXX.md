@@ -75,15 +75,21 @@ A decoder MUST reject any other length, magic, version, reserved value or recove
 
 ### Registration
 
-For signing, the device MUST independently check the network, both descriptors, the policy commitment and the full record identifier against the authenticated registration. At enrollment the owner MUST verify the spending paths, change policy, amounts, schedule and recovery mode through a trusted channel. The device MUST protect the resulting binding against rollback and substitution. A bare checksum or identifier supplied by the same untrusted host does not authenticate a policy. Unrecognized metadata MUST NOT enable a fallback to unregistered signing.
+At enrollment the owner MUST verify the network, spending paths, change policy, epoch number, schedule, last index, debit cap, confirmation depth and recovery mode through a trusted channel. The signer MUST compute and authenticate the full 32-byte record identifier as part of that approval. A trusted device can display the decoded policy and bind approval to the exact bytes it checked. A prefix, the four check bytes or an identifier supplied solely by the host MUST NOT serve as authorization.
+
+The signer MUST protect the binding of each actual one-time key to its network context, governing identifier and active or retired status against rollback and substitution. The network context MUST distinguish networks sharing a genesis block, including the challenge for a custom signet. If this context is ambiguous, refuse signing. It is part of local enrollment and does not change the wire record.
+
+Before signing, resolve the governing registration from protected state independently of the host's choice. The signer MUST verify that it is active and uniquely applies, then check the network, both descriptors, policy commitment and full record identifier against it. Missing, ambiguous, conflicting or retired authority MUST cause refusal. Omission of metadata or use of another signing interface MUST NOT bypass these checks.
 
 A signer MUST enforce the actual scheme's limits, including `N` no larger than the supported one-time space of each covered key. The signature scheme and key parameters come from the supported descriptor and signer implementation. Where no such binding exists, implementations MAY exchange the record for analysis or watch-only use. They MUST NOT infer the availability of a stateful signing algorithm from this record.
 
-A successor within one pool MUST use a greater epoch number without wrapping and a separately authorized registration. Existing keys retain all prior consumption and restrictions. New stateful signing spaces SHOULD use independent keys. A restored or imported record MUST NOT be taken as evidence of a never-used key. Only trusted creation of a genuinely fresh key permits initializing its cursor to zero.
+A successor within one pool MUST use a greater epoch number without wrapping and a separately authorized registration. Version 1 binds each one-time space to one identifier for its lifetime. The signer MUST reject enrollment under a different identifier even if the epoch number increases. A successor therefore needs distinct stateful keys. Repeating an identical enrollment MUST NOT reset state, reactivate a retired key or replace a missing binding.
+
+Registering a successor does not change the rules for old outputs. An intact signer may retain the old registration to spend them under its original limits. Retirement MUST be irreversible for that signing space. Retired records can be kept for observation. Device loss always invokes the loss procedure below. Only trusted creation of a genuinely fresh key permits initializing its cursor to zero.
 
 ### Block-height allowance
 
-For a validated tip height H, the exclusive ceiling C(H) for each key is
+For the validated tip height H established under [Chain evidence](#chain-evidence), the exclusive ceiling C(H) for each key is
 
 ```
 if H < start:
@@ -99,9 +105,9 @@ Reserving k consecutive slots (k > 0) at cursor n requires `n + k <= C(H)`. It c
 
 ### Signing and interruption
 
-1. Validate the registration, transaction and signing mode. Group required signatures by actual key. Reject an incomplete view of the inputs, outputs or spending paths.
-2. Serialize the full signing operation for each key across all callers. Check the current cursor and available credit inside that exclusion boundary. A batch can reserve multiple slots for one key.
-3. Before any one-time secret is used, durably and irreversibly commit the successor cursor, or exhaustion, and any protected recovery bound required below. If the commit result is ambiguous, release no signature. Re-establish trusted state before further stateful use.
+1. Validate the governing registration, complete transaction, chain evidence and signing mode. Reject an incomplete view of the inputs, outputs or spending paths. Obtain authorization for the specific operation before any reservation.
+2. Serialize the full signing operation for each key across all callers. Recheck active authority, the current cursor and available credit inside that exclusion boundary. For each actual key the signer MUST derive k from its approved plan for this transaction. Reserve exactly one slot per fresh one-time signing operation under that key. Count separate operations even on the same input. Duplicate requests, retransmissions and speculative future work add no slots. The host MUST NOT determine k. If no new signature is required, reserve nothing.
+3. Before any one-time secret is used, durably and irreversibly commit the successor cursor, or exhaustion, and any protected recovery bound required below. A mode 1 commit MUST preserve the binding and raise U to at least the greater of its prior value and H. If a commit fails or the result is ambiguous, release no signature. Keep any committed reservations consumed, including those for other keys in the request. Re-establish trusted state before further stateful use.
 4. Use each reserved index at most once. On interruption discard all unreturned reservations, including unused ones. A subsequent operation starts at the committed successor. Never resume a snapshot of an in-progress signing session.
 5. A fresh signing invocation, including a retry or a replacement, needs a fresh slot. Re-transmitting previously produced signature bytes unchanged needs none. Mempool rejection, failure to finalize a [PSBT](https://bips.dev/174/) and a dropped transaction refund nothing.
 
@@ -113,19 +119,21 @@ Ordinary payments MUST be checked for eligibility for the next block at the sign
 
 A signer MAY support a separately authorized deferred-payment operation. The user MUST see which conditions are deferred and approve that exception for the specific transaction. It MUST NOT waive registration, debit limits, signature accounting or key exclusivity. The policy cannot tell when a user will broadcast a transaction that is already eligible.
 
-For ordinary and deferred payments, version 1 requires all inputs to belong to the registered epoch and signatures to commit to all inputs and outputs. Compute
+For ordinary and deferred payments the signer MUST independently establish that every input belongs to the same registered epoch and that signatures commit to all inputs and outputs. If any input is foreign, unknown or ambiguous, the signer MUST refuse the entire request before reserving any slots. This includes a request to sign only a subset of inputs. A different interface MUST NOT allow the same enrolled key to sign the mixed transaction. Compute
 
 ```
 debit = sum(input amounts) - sum(outputs independently verified as change)
 ```
 
-Only change derived from the registered change policy qualifies. A recipient label is insufficient. Debit includes the fee. A positive max_debit MUST bound this value. A self-payment to a receive address counts as a debit. Mixed-policy transactions are outside this payment profile. A migration to another policy is an external debit. Where an independent recovery path is needed to move a larger balance, it must have been provided for in the original spending policy. Registering a new epoch cannot bypass a limit on the old signer.
+Only change independently verified as wallet-controlled under the registered change policy qualifies. A recipient label is insufficient. Debit includes the fee. A positive max_debit MUST bound this value. A self-payment to a receive address counts as a debit. A migration to another policy is an external debit. Where an independent recovery path is needed to move a larger balance, it must have been provided for in the original spending policy. Registering a new epoch cannot bypass a limit on the old signer.
 
 ### Chain evidence
 
-The signer MUST use a current view from a trusted validating node or equivalent local validation for the ordinary-payment checks. A hardware device relying on a node SHOULD authenticate a response bound to a fresh challenge, the complete signing request, the network, the tip hash and the relevant input state. A challenge prevents replay of an old response. It cannot make a stale node current. If the signer cannot establish its required view it MUST refuse ordinary signing.
+For every reservation, including a deferred payment, the signer MUST establish a current view by local validation or through an authenticated, trusted validating node. The view MUST cover the enrolled network context, tip hash, numeric tip height H and relevant input state for the complete request. Use that same view for the allowance and transaction checks. A deferred-payment approval can relax only the named eligibility conditions.
 
-A device MAY additionally verify linked block headers from a trusted checkpoint with the necessary difficulty and time context. It MUST verify the required targets and proof of work and compare accumulated work when selecting between branches. A height supplied by a PSBT alone is insufficient.
+When relying on a node, the signer MUST authenticate a response binding those values, the complete signing request and a fresh single-use challenge to an identity enrolled through a trusted channel. It MUST refuse before reservation if the required evidence is missing, inconsistent or stale. A fresh challenge prevents replay. It cannot make a stale or dishonest node reliable. A tip hash alone does not encode a height.
+
+A device MAY additionally verify linked block headers from a trusted checkpoint of known height. To rely on those headers as height evidence it MUST derive height from the validated links, check required targets and proof of work, enforce timestamp rules including the future-time limit against a trusted time reference, and compare accumulated work when selecting between branches. Without that context the device MUST NOT rely on the headers for height. A PSBT field alone is insufficient.
 
 A verified chain prefix can establish that a minimum height was reached on that branch. A transaction inclusion proof can demonstrate that a specific sweep appears under a header. Neither establishes that the supplied tip is the latest, that all blocks are valid or that an input remains unspent. After finalization a wallet MAY test local mempool acceptance without broadcasting. Fees, policy and conflicting spends can change after any check.
 
@@ -140,7 +148,7 @@ Exporters SHOULD select mode 0 by default. The mode byte is always present. Both
 | Exhaustion | Retire stateful use of that key. Never wrap, decrease or reset the cursor. |
 | Lost or potentially copied signing device | Require a new independent seed and migration. Neither mode authorizes restoration of the old stateful signing space. |
 
-When stateful use is disabled, a wallet MAY use an independently safe stateless operation permitted by the signature scheme, or a separate authorized recovery path. Otherwise it MUST decline signing. A wallet SHOULD demonstrate the availability and fee requirements of its recovery path before accepting deposits. No independent recovery path is created by this record.
+When stateful use is disabled, a wallet MAY use an independently safe stateless operation permitted by the signature scheme, or a separate authorized recovery path. Switching algorithms MUST NOT bypass the registration or payment policy. If the governing binding itself is lost, only an independently authorized path can remain available. If no authorized path remains, the wallet MUST decline signing. A wallet SHOULD demonstrate the availability and fee requirements of its recovery path before accepting deposits. No independent recovery path is created by this record.
 
 #### Mode 1, bounded recovery
 
@@ -148,13 +156,15 @@ This mode is experimental. A signer MUST reject activation unless the underlying
 
 A device that still has exclusive control but has lost its cursor may recover only if it can establish all of the following.
 
-* Every prior allocation under the key used the same authenticated schedule. No use outside that schedule was possible.
+* The original protected binding for this actual key survived continuously, remains active and matches the network context and full identifier of the presented record. Every allocation used that record's schedule. No other use was possible.
 * Every earlier signing session has been terminated irreversibly. At most one replacement session can start.
 * An independently protected upper bound U covers **every height ever admitted** for reservations and earlier recovery cuts, including heights on abandoned branches. Neither a static backup nor today's height suffices.
 
-For example, a non-clonable signing controller can record a protected maximum admitted height before issuing any slots for a new credit interval. It can store the upper end of the admitted interval in advance, truncated to the height range. That bound must survive loss of the cursor. If both stores can be rolled back together, this construction is insufficient.
+The signer MUST protect the binding and U as one consistent per-key state, independently of the cursor. It MUST refuse recovery if either part is missing, was reconstructed after loss, can be rolled back with the cursor, or may belong to a different history. An imported record may supply bytes matching an intact binding. Neither reapproval nor the current tip can recreate lost evidence.
 
-The signer MUST durably set the cursor to C(U), preserving or advancing the protected bound to U, before opening the new session. An implementation MUST refuse this operation if any trusted evidence contradicts the proposed bound. When C(U) equals N the key is exhausted. Otherwise a subsequent stateful signature requires a height H for which C(H) exceeds C(U). The recovery procedure discards unused credit.
+For example, a non-clonable controller can persist the key identity, network context, full record identifier, active status and maximum admitted height together. Before releasing any slots it can raise U to the upper end of the admitted credit interval, truncated to the height range. This precommitment only bounds a future cut. It grants no additional signing credit and reserves no extra slots.
+
+After checking the binding, compute C(U) under that exact record. The signer MUST refuse the cut if any trusted evidence contradicts the bound. Otherwise it MUST durably set the cursor to C(U), preserving the binding and never decreasing U, before opening the new session. When C(U) equals N the key is exhausted. Otherwise a subsequent stateful signature requires a height H for which C(H) exceeds C(U). The recovery procedure discards unused credit.
 
 **Why the cut works.** Every old index i was admitted at some h with `i < C(h)`. Since `h <= U` and C is monotone, `i < C(U)`. Every new index is at least C(U). This argument requires the stated upper bound and serialized ownership. Two copies given the same U can both select C(U). Advancing the clock faster cannot resolve that conflict.
 
@@ -182,7 +192,7 @@ A savings pool starts at height 900,000 with four credits, adds one every 144 bl
 | 904,463 | 34 | No further credit yet. |
 | 904,464 | 35 | Index 34 becomes eligible. |
 
-If the cursor alone was lost after the fourth row, an eligible mode 1 signer with protected U = 904,320 would also restart at 34. Using the reorganized tip 904,319 instead would repeat index 33. Losing the device requires a new seed in either mode.
+If the cursor alone was lost after the fourth row, an eligible mode 1 signer retaining the original protected binding and U = 904,320 would also restart at 34. Using the reorganized tip 904,319 instead would repeat index 33. Keeping U but changing the period to 1,440 would give a cut of 7. The identifier mismatch requires refusal before computing that cut. Losing the device requires a new seed in either mode.
 
 With 500,000 satoshis of inputs, 250,000 of verified change, a payment of 249,000 and a fee of 1,000, debit is 250,000. A cap of 250,000 permits that payment. Increasing the fee by one satoshi at the expense of change exceeds the cap.
 
@@ -192,7 +202,7 @@ With 500,000 satoshis of inputs, 250,000 of verified change, a payment of 249,00
 
 **Why count slots?** A transaction cap limits individual debits. Timelocks govern the earliest time a spending path can be used. Neither counts signatures made offline. Even a wallet spending once a year can exceed an annual average in one afternoon. The schedule makes the bound enforceable by a cooperating signer.
 
-**Why retain a protected bound?** An operator can keep the exact counter, reserve blocks of slots in advance, or preserve a coarser upper bound and discard the remainder after a crash. Mode 1 addresses the third case. The trade is lost capacity and possibly a wait for the next interval. The scheme's own state rules take precedence.
+**Why retain a protected bound?** Mode 1 supplements an exact cursor with a coarser upper bound that may survive its loss. The trade is lost capacity and possibly a wait for the next interval. The scheme's own state rules take precedence.
 
 **Why exclude a mnemonic counter?** A 256-slot key has 257 cursor positions including exhaustion, which fit in nine bits. Even a perfectly authenticated short phrase can be old. A printed identifier can help find the correct policy. It cannot authorize the next slot.
 
@@ -202,8 +212,10 @@ With 500,000 satoshis of inputs, 250,000 of verified change, a payment of 249,00
 
 * An implementation must account for cloned sessions, rollback of host files, ambiguous storage failures, loss of power after allocation, and signing from multiple devices. The wire format provides no durable storage or mutual exclusion.
 * Only devices enforcing the policy are constrained by it. Another holder of the seed may ignore device policy. The debit cap is per transaction, with no aggregate value or velocity guarantee. A time lock does not expire another spending path.
-* The record, descriptors and identifiers can correlate addresses, reveal holdings and disclose recovery plans. Exchange them privately. Do not publish them on chain. Four checksum bytes detect accidental corruption. They do not prevent an attacker from replacing the record.
-* Manufactured headers have an expected cost in work. An authentic but incomplete prefix can be supplied at negligible cost. A fixed fiat threshold cannot replace validation or freshness checks.
+* The record, descriptors and identifiers can correlate addresses, reveal holdings and disclose recovery plans. The schedule, debit cap and migration depth are plaintext, revealing policy choices even before a payment. Exchange them privately. Do not publish them on chain. The four check bytes detect accidental corruption. They cannot authenticate a record.
+* An accepted inflated height can release credit early and raise the protected recovery bound permanently. A later cut may forfeit every remaining index. A lower tip can also be an honest reorganization. Keep the historical bound separate from current eligibility.
+* Repeated interruptions after approval can consume capacity even with exact batch sizing. A signer SHOULD surface abandoned reservations to the owner before retrying. They cannot be reclaimed.
+* Manufactured headers require work. Difficulty can change, subject to the network target limit, so header count alone cannot price that work. An authentic but incomplete prefix can be supplied at negligible cost. A fixed fiat threshold cannot replace validation or freshness checks.
 * Choosing a short credit interval can exhaust the usefulness of mode 1 recovery long before the signer consumes its capacity. A saturated ceiling does not by itself exhaust an intact cursor.
 * A safe stateless path can be larger or more expensive. A wallet that cannot demonstrate a usable fallback should make that risk clear at setup.
 
@@ -215,13 +227,15 @@ This draft assigns no descriptor for a post-quantum key. It does not imply suppo
 
 ## Reference implementation and test vectors
 
-The [Python reference](bip-XXXX/epoch.py) implements binary encoding, binding of already validated descriptors, ceilings, debit calculations and pure reservation and recovery transitions. It does not implement a signing device. Callers must establish exclusive ownership and the upper bound independently.
+The [Python reference](bip-XXXX/epoch.py) implements the codec and pure transitions. A caller independently authenticates the registration and chain view, resolves every input and actual key, validates the payment, and serializes access. `Binding` represents the resulting protected state for one key. It is never an export field. The example uses an absent upper height in mode 0 and can initialize U to zero at trusted creation in mode 1.
 
-For a quick interoperability check, the first record has identifier `5b9e5ddb639dc831511997f677961a57a1c55965f2d7eda1773b58dec744b0ba` and ends in the four bytes `5b9e5ddb`. It encodes the schedule in the worked example.
+Call `debit` with all locally classified inputs. For each key with fresh work, pass `reserve` the verified height and the distinct operation numbers from the approved plan. Persist the returned successor and binding before signing. `recover` requires the surviving binding. Its exhausted error means the caller must persist retirement. The example supplies no validation service, persistent storage or authentication mechanism.
+
+The first record encodes the schedule in the worked example. Its full identifier is `5b9e5ddb639dc831511997f677961a57a1c55965f2d7eda1773b58dec744b0ba`. The trailing check bytes repeat the first four bytes of this value solely for corruption detection.
 
 The [vectors](bip-XXXX/vectors.json) include independent regtest records, malformed encodings and ceiling boundaries. The two conventional public-key descriptors exercise the byte format only. They provide no stateful cryptography. Never send funds to these example keys. Numeric fields named `last` and expected ceilings are decimal strings in JSON for exact representation. Each ceiling vector is `[zero-based record index, height, result]`.
 
-The [tests](bip-XXXX/test_epoch.py) include stale restores, duplicate sessions, transient interruptions, saturation and fork changes. A [Lean model](bip-XXXX/Epoch.lean) proves monotonicity, strict ordering of committed indices in a serialized history, and the necessary wait after a recovery cut. A batch is modeled as consecutive single-index commits. The proof assumes one history per actual key and a nondecreasing protected upper bound. It does not establish that a particular device enforces these assumptions.
+The [tests](bip-XXXX/test_epoch.py) include changed records, missing or retired bindings, mixed inputs, stale restores, duplicate sessions, interruptions, saturation and fork changes. The [Lean model](bip-XXXX/Epoch.lean) proves monotonicity, strict index ordering and the necessary wait after a cut. A batch is modeled as consecutive single-index commits. `checkedCutSafe` shows that a successful check preserves the enrolled history and skips every earlier reservation. It assumes a unique schedule per authenticated identifier, one serialized history per key and a protected bound covering that history. It does not establish those facts for a device.
 
 ## References
 
@@ -229,6 +243,7 @@ The [tests](bip-XXXX/test_epoch.py) include stale restores, duplicate sessions, 
 * [BIP 174](https://bips.dev/174/) describes the stages of a partially signed Bitcoin transaction. [BIP 382](https://bips.dev/382/) defines the sample descriptor type.
 * The [Bitcoin developer guide](https://developer.bitcoin.org/devguide/operating_modes.html#simplified-payment-verification-spv) describes the limits of header and inclusion evidence. [Bitcoin Core's finality check](https://github.com/bitcoin/bitcoin/blob/v30.0/src/validation.cpp#L139-L156) shows the candidate height and median-time calculation.
 * [RFC 8554, section 9.2](https://www.rfc-editor.org/rfc/rfc8554.html#section-9.2) discusses reliable storage for a related stateful signature scheme.
+* Bitcoin Core v30.0 defines the [block header fields](https://github.com/bitcoin/bitcoin/blob/v30.0/src/primitives/block.h#L21-L38), [target limit](https://github.com/bitcoin/bitcoin/blob/v30.0/src/pow.cpp#L56-L85), [future timestamp check](https://github.com/bitcoin/bitcoin/blob/v30.0/src/validation.cpp#L4197-L4212) and [signet configuration](https://github.com/bitcoin/bitcoin/blob/v30.0/src/kernel/chainparams.cpp#L442-L487).
 
 ## Copyright
 

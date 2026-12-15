@@ -65,12 +65,53 @@ theorem mustWait (s : Schedule) {u now : Nat}
   intro no
   exact Nat.not_lt_of_ge (monotone s no) canCommit
 
+/-- Abstract identities. The protected entry comes from the signer, not the
+    request. The schedule lookup assumes one schedule per authenticated ID. -/
+structure Binding where
+  key : Nat
+  network : Nat
+  record : Nat
+  deriving DecidableEq
+
+def checkedCut (schedule : Nat → Schedule) (stored request : Binding)
+    (active : Bool) (u : Nat) : Option Nat :=
+  if active ∧ stored = request then some (bound (schedule request.record) u)
+  else none
+
+/-- A successful cut preserves the enrolled history and skips every prior
+    reservation. Persistence, exclusivity and the bound are premises. The
+    endpoint last + 1 denotes retirement, never a usable index. -/
+theorem checkedCutSafe {schedule : Nat → Schedule} {stored request : Binding}
+    {active : Bool} {n high u next : Nat} {log : List Nat}
+    (history : History (schedule stored.record) n high log)
+    (covered : high ≤ u)
+    (ok : checkedCut schedule stored request active u = some next) :
+    active = true ∧ stored = request ∧ n ≤ next ∧
+    History (schedule stored.record) next u log ∧ ∀ i ∈ log, i < next := by
+  unfold checkedCut at ok
+  split at ok
+  · rename_i h
+    obtain ⟨enabled, rfl⟩ := h
+    cases ok
+    have after := History.cut history covered
+    exact ⟨enabled, rfl, Nat.le_trans (invariant history).1 (monotone _ covered),
+      after, (invariant after).2.2⟩
+  · contradiction
+
 /-- A check on the example, including the boundary between periods. -/
 def demo : Schedule := ⟨900000, 144, 4, 1, 65535, by decide⟩
 example : bound demo 904320 = 34 ∧ bound demo 904463 = 34 ∧
     bound demo 904464 = 35 := by decide
 
+private def schedules (id : Nat) : Schedule :=
+  if id = 0 then demo else { demo with period := 1440, pos := by decide }
+
+example : bound (schedules 1) 904320 = 7 ∧
+    checkedCut schedules ⟨1, 2, 0⟩ ⟨1, 2, 1⟩ true 904320 = none ∧
+    checkedCut schedules ⟨1, 2, 0⟩ ⟨1, 2, 0⟩ true 904320 = some 34 := by decide
+
 #print axioms monotone
 #print axioms invariant
 #print axioms mustWait
+#print axioms checkedCutSafe
 end Epoch

@@ -3,7 +3,7 @@
 No descriptor parser, chain validation, storage, authentication or concurrency
 control is supplied. The caller must provide those before using a transition.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 from struct import Struct
 
@@ -37,6 +37,37 @@ def unsigned(x, low, high):
     if type(x) is not int or not low <= x <= high:
         raise ValueError("integer range")
     return x
+
+
+@dataclass(frozen=True)
+class Binding:
+    """Local protected state, never decoded from a wallet export.
+
+    key_id and network are opaque, independently established byte strings.
+    The caller supplies the unique surviving binding for the actual key.
+    A Python object cannot establish provenance or prevent rollback.
+    """
+    key_id: bytes
+    network: bytes
+    record_id: bytes
+    active: bool
+    upper_height: int | None  # None for mode 0
+
+    def __post_init__(self):
+        if any(type(x) is not bytes or not x for x in (self.key_id, self.network)):
+            raise ValueError("missing key or network context")
+        if type(self.record_id) is not bytes or len(self.record_id) != 32:
+            raise ValueError("full identifier required")
+        if self.upper_height is not None:
+            unsigned(self.upper_height, 0, U32)
+
+
+@dataclass(frozen=True)
+class Reservation:
+    """Commit successor and binding together before using any slot."""
+    first: int
+    successor: int
+    binding: Binding
 
 
 @dataclass(frozen=True)
@@ -102,32 +133,60 @@ class Epoch:
         periods = (height - self.start) // self.period
         return min(self.last + 1, self.initial + self.rate * periods)
 
-    def reserve(self, height, next_index, count=1):
-        """Compute [first, successor). Persist successor BEFORE signing."""
+    def check_binding(self, binding, *, key_id, network):
+        """Check the protected authority against the independently resolved request."""
+        if (not isinstance(binding, Binding) or binding.active is not True
+                or binding.key_id != key_id or binding.network != network
+                or binding.record_id != self.identifier()
+                or (binding.upper_height is None) != (self.recovery == 0)):
+            raise ValueError("missing or conflicting authority")
+
+    def reserve(self, height, next_index, *, binding, key_id, network, operations):
+        """Use a validated height and the approved local plan, never a host count.
+
+        operations lists this key's distinct fresh operation ordinals in the plan.
+        Caller checks the entire payment and holds exclusion across the commit.
+        """
+        self.check_binding(binding, key_id=key_id, network=network)
         unsigned(next_index, 0, self.last + 1)
-        unsigned(count, 1, self.last + 1)
-        successor = next_index + count
+        plan = tuple(operations)
+        if (not plan or any(type(i) is not int or i < 0 for i in plan)
+                or len(set(plan)) != len(plan)):
+            raise ValueError("invalid signing plan")
+        successor = next_index + len(plan)
         if successor > self.ceiling(height):
             raise ValueError("insufficient signing slots")
-        return next_index, successor
+        if self.recovery == 1:
+            if next_index > self.ceiling(binding.upper_height):
+                raise ValueError("cursor contradicts protected bound")
+            binding = replace(binding, upper_height=max(binding.upper_height, height))
+        return Reservation(next_index, successor, binding)
 
-    def recover(self, upper_height, *, exclusive, scheme_permits, device_lost):
-        """Assumes an independently verified upper bound on ALL old admissions."""
+    def recover(self, binding, *, key_id, network, exclusive, scheme_permits, device_lost):
+        """Compute a cut only from surviving, independently protected state."""
         if device_lost is not False:
             raise ValueError("new seed required")
-        if (self.recovery != 1 or exclusive is not True or scheme_permits is not True
-                or upper_height is None):
+        if self.recovery != 1 or exclusive is not True or scheme_permits is not True:
             raise ValueError("no stateful recovery")
-        floor = self.ceiling(upper_height)
+        self.check_binding(binding, key_id=key_id, network=network)
+        floor = self.ceiling(binding.upper_height)
         if floor > self.last:
             raise ValueError("exhausted")
         return floor
 
     def debit(self, inputs, verified_change):
-        """Totals only. Caller validates the transaction and change membership."""
-        unsigned(inputs, 0, MAX_SATS)
-        unsigned(verified_change, 0, inputs)
-        amount = inputs - verified_change
+        """All (amount, governing ID) pairs, classified locally from verified inputs."""
+        total = 0
+        expected = self.identifier()
+        entries = tuple(inputs)
+        if not entries:
+            raise ValueError("missing inputs")
+        for amount, governing_id in entries:
+            if governing_id != expected:
+                raise ValueError("foreign or unknown input")
+            total = unsigned(total + unsigned(amount, 0, MAX_SATS), 0, MAX_SATS)
+        unsigned(verified_change, 0, total)
+        amount = total - verified_change
         if self.max_debit and amount > self.max_debit:
             raise ValueError("debit cap")
         return amount
