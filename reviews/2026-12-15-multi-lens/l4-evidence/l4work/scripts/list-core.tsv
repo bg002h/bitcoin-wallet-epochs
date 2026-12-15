@@ -1,0 +1,15 @@
+core30-validation.cpp	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/validation.cpp
+core30-tx_verify.cpp	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/consensus/tx_verify.cpp
+core30-consensus.h	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/consensus/consensus.h
+core30-chainparams.cpp	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/kernel/chainparams.cpp
+core30-descriptor.cpp	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/script/descriptor.cpp
+core30-chain.h	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/chain.h
+core30-chain.cpp	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/chain.cpp
+core30-pow.cpp	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/pow.cpp
+core30-blockstorage.cpp	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/node/blockstorage.cpp
+core30-spend.cpp	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/wallet/spend.cpp
+core30-signet.cpp	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/signet.cpp
+core30-psbt.h	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/psbt.h
+core30-interpreter.cpp	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/script/interpreter.cpp
+core30-timedata-validation-h	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/src/validation.h
+core30-descriptors-doc.md	https://raw.githubusercontent.com/bitcoin/bitcoin/v30.0/doc/descriptors.md

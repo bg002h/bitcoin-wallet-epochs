@@ -1,0 +1,84 @@
+row variant                                                P1 no reuse  P2 monotone  P3 n<=C(u)   states
+  1 draft, bound first, exact height (max)                 holds        holds        holds        1880
+  2 draft, bound first, interval end in advance (max)      holds        holds        holds        1368
+  3 draft, bound first, write on first slot of level       holds        holds        holds        1880
+  4 draft, cursor first, exact height (max)                holds        FAILS        FAILS        3934
+    P2 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1 then crash
+        cursor lost
+        cut at U=0 -> cursor 0
+        => cut set cursor 0 below committed cursor 1
+    P3 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1 then crash
+        => cursor 1 > C(u=0) = 0
+  5 draft, cursor first, interval end in advance (max)     holds        FAILS        FAILS        2642
+    P2 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1 then crash
+        cursor lost
+        cut at U=0 -> cursor 0
+        => cut set cursor 0 below committed cursor 1
+    P3 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1 then crash
+        => cursor 1 > C(u=0) = 0
+  6 draft, cursor first, write on first slot of level      holds        FAILS        FAILS        3934
+    P2 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1 then crash
+        cursor lost
+        cut at U=0 -> cursor 0
+        => cut set cursor 0 below committed cursor 1
+    P3 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1 then crash
+        => cursor 1 > C(u=0) = 0
+  7 WEAKER bound = height of the latest reservation        holds        holds        holds        1880
+  8 WEAKER bound = interval end of latest reservation      holds        holds        holds        1368
+  9 WEAKER latest reservation height, cursor first         holds        FAILS        FAILS        3934
+    P2 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1 then crash
+        cursor lost
+        cut at U=0 -> cursor 0
+        => cut set cursor 0 below committed cursor 1
+    P3 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1 then crash
+        => cursor 1 > C(u=0) = 0
+ 10 MUTANT cut at the current tip                          FAILS        FAILS        holds        11898
+    P1 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: bound 2, cursor 1, use 0
+        cursor lost
+        cut at tip=0 -> cursor 0
+        => index 0 signed twice (h=2, k=1, after ['bound 2', 'cursor 1'])
+    P2 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: bound 2, cursor 1 then crash
+        cursor lost
+        cut at tip=0 -> cursor 0
+        => cut set cursor 0 below committed cursor 1
+ 11 MUTANT bound follows every validated tip               FAILS        FAILS        FAILS        17482
+    P1 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: bound 2, cursor 1, use 0
+        tip validated at 0, nothing reserved: bound := 0
+        cursor lost
+        cut at U=0 -> cursor 0
+        => index 0 signed twice (h=2, k=1, after ['bound 2', 'cursor 1'])
+    P2 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: bound 2, cursor 1 then crash
+        tip validated at 0, nothing reserved: bound := 0
+        cursor lost
+        cut at U=0 -> cursor 0
+        => cut set cursor 0 below committed cursor 1
+    P3 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: bound 2, cursor 1 then crash
+        tip validated at 0, nothing reserved: bound := 0
+        => cursor 1 > C(u=0) = 0
+ 12 MUTANT signature before the bound write                FAILS        FAILS        FAILS        10646
+    P1 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1, use 0 then crash
+        cursor lost
+        cut at U=0 -> cursor 0
+        => index 0 signed twice (h=2, k=1, after ['cursor 1'])
+    P2 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1 then crash
+        cursor lost
+        cut at U=0 -> cursor 0
+        => cut set cursor 0 below committed cursor 1
+    P3 counter-history on [start=2 period=2 initial=1 rate=1 N=5]:
+        sign h=2 k=1: cursor 1 then crash
+        => cursor 1 > C(u=0) = 0

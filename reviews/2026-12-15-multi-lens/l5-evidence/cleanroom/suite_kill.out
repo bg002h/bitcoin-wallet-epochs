@@ -1,0 +1,16 @@
+| rule removed from the reference | unmodified suite + published vectors.json | unmodified suite + corrected invalid list |
+|---|---|---|
+| (none: unmodified reference) | survives (14 tests OK) | survives (14 tests OK) |
+| length | KILLED by test_rejections (12 failing subtests) | KILLED by test_rejections (2 failing subtests) |
+| magic, version and reserved (check verified over the received bytes) | survives (14 tests OK) | KILLED by test_rejections (4 failing subtests) |
+| check bytes | survives (14 tests OK) | KILLED by test_rejections (2 failing subtests) |
+| recovery mode | survives (14 tests OK) | KILLED by test_rejections (2 failing subtests) |
+| zero period | survives (14 tests OK) | KILLED by test_rejections (1 failing subtests) |
+| zero depth | survives (14 tests OK) | KILLED by test_rejections (1 failing subtests) |
+| debit limit | KILLED by test_reject_unencodable (1 failing subtests) | KILLED by test_reject_unencodable, test_rejections (3 failing subtests) |
+| initial >= 1 | survives (14 tests OK) | KILLED by test_rejections (1 failing subtests) |
+| initial <= N | survives (14 tests OK) | KILLED by test_rejections (1 failing subtests) |
+| rate >= 1 | survives (14 tests OK) | KILLED by test_rejections (1 failing subtests) |
+| rate <= N | survives (14 tests OK) | KILLED by test_rejections (1 failing subtests) |
+
+single-rule mutants surviving the reference suite: 9 of 11 with the published vectors, 0 of 11 with the corrected invalid list

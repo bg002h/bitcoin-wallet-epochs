@@ -1,0 +1,21 @@
+== 1. table rows against the printed code ==
+D=  1: table ((0, 320), (0, 394))  code ((0, 320), (0, 394))  match True
+D= 30: table ((3796, 4960), (3540, 5216))  code ((3796, 4960), (3540, 5216))  match True
+D=365: table ((47650, 58560), (46799, 59411))  code ((47650, 58560), (46799, 59411))  match True
+30-day sentence: 900,000 + window = (903540, 905216) printed 903,540 through 905,216: True
+refused -1 -> dates out of order
+refused True -> dates out of order
+refused 1.0 -> dates out of order
+refused '3' -> dates out of order
+
+== 2. margin and Poisson claims ==
+D values checked: 36526; m^2 >= 12(high+m) violated: 0 ; smallest m^2 - 12(high+m): 544
+largest value of the stated bound at an endpoint: 0.004915  (2 exp(-6) = 0.004958)
+largest exact Poisson probability of leaving the padded interval: 2.617e-04 at (D, mu) = (36513, 5842240)
+stated two-sided bound against exact tails, 200,000 random (mu, m): violations 0 ; largest exact/bound ratio 0.458
+
+== 3. SHRINCS leaf coordinate inversion ==
+unbalanced: cases 261630 wrong 0
+balanced:   cases 3457 wrong 0
+depth three, unbalanced, counters 0..3 -> [(1, 254), (1, 253), (1, 252), (0, 252)]  printed: (1, 254), (1, 253), (1, 252), (0, 252)
+exit 0

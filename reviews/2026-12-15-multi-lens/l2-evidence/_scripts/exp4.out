@@ -1,0 +1,3 @@
+tip 900000: ceiling 4, stateful signatures made 4, cursor 4
+draft reference refuses another slot at this height: insufficient signing slots
+same key, same height: 3 further valid signatures through the stateless path (5777 bytes each, 14s); slots consumed: 0; cursor still 4

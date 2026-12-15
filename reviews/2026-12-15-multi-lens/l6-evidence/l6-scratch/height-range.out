@@ -1,0 +1,6 @@
+schedule: start=900000 period=4294967295 initial=4 rate=1 N=65536
+reservation height H=900010, C(H)=4, indices 0..2 used, cursor=3
+end of the admitted credit interval = 4295867294  (above 2**32 - 1 = 4294967295: True)
+reading 'saturate': U=4294967295, cut cursor C(U)=4  -> >= old cursor: True
+reading 'wrap':     U=899998, cut cursor C(U)=0  -> >= old cursor: False  (U < start: True; the cut would hand out index 0 again)
+saturating bound on 200000 random schedules: U >= H and C(U) == C(H) violated 0 times

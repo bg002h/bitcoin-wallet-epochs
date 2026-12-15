@@ -1,0 +1,9 @@
+```
+if H < start:
+  C(H) = 0
+else:
+  periods = floor((H - start)
+                  / period)
+  C(H) = min(N, initial
+                + rate * periods)
+```

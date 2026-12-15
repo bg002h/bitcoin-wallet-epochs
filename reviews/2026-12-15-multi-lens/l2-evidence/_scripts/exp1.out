@@ -1,0 +1,26 @@
+reference constants: FXMSS_HEIGHT=255 FXMSS_INDEX_BITS=64 BXMSS_MAX_DEPTH=64 SF_MIN=548 SF_MAX=4619 SL=5777
+UXMSS depth 255 keygen 1.4s, budget 256 stateful signatures
+state counter                   bytes  formula   verify
+UXMSS q=0                         548      548     True
+UXMSS q=1                         564      564     True
+UXMSS q=2                         580      580     True
+UXMSS q=3                         596      596     True
+UXMSS q=33                       1080     1080     True
+UXMSS q=34                       1096     1096     True
+UXMSS q=133                      2683     2683     True
+UXMSS q=254                      4619     4619     True
+UXMSS q=255                      4619     4619     True
+UXMSS q=256 (exhausted)          5777        -     True   (4.8s, stateless path)
+same message, same counter, signed twice -> identical bytes: True
+BXMSS depth 8 keygen 1.0s
+BXMSS-8 q=0                       660      660     True
+BXMSS-8 q=34                      660      660     True
+BXMSS-8 q=255                     660      660     True
+
+formula check passed for every sampled counter; derived sizes (bytes):
+  BXMSS depth  8 (2^8 signatures): 660
+  BXMSS depth 10 (2^10 signatures): 693
+  BXMSS depth 16 (2^16 signatures): 789
+  BXMSS depth 20 (2^20 signatures): 854
+  UXMSS-255 first signature: 548, growth to q=33: +532, to q=34: +548
+  cost of jumping from q=3 to q=34 (DISCUSSION.md: three used, skip to 34): +500 bytes on the next and every later signature of that key

@@ -1,0 +1,15 @@
+valid[0] id 5b9e5ddb639dc831.. check 5b9e5ddb policy a5456d2834af6c5d.. match True
+valid[1] id 73788adec4265328.. check 73788ade policy a5456d2834af6c5d.. match True
+valid[2] id 7ae5c0c34825ea16.. check 7ae5c0c3 policy a5456d2834af6c5d.. match True
+three identifiers: True  one descriptor commitment: True
+record 0 schedule (start, period, initial, rate, last): (900000, 144, 4, 1, 65535) epoch 7 depth 6
+worked example ceilings: [(900000, 4), (904320, 34), (904319, 33), (904463, 34), (904464, 35)] all as printed: True
+PR #1 table / PR #2 line 195, U = 904320:
+   original                 : 34
+   period changed to 1,440  : 7
+   start changed to 904,000 : 6
+   start changed to 905,000 : 0
+twin id        : 5b9e5ddb0be1537555685ce1561a54948b02a7dbb1b7ea0a71c2398b53edef0e
+authentic id   : 5b9e5ddb639dc831511997f677961a57a1c55965f2d7eda1773b58dec744b0ba
+check bytes equal: True 5b9e5ddb  full ids differ: True
+bytes changed in the body: [68, 69, 70, 71, 105] (epoch field 68..71, depth field 104..105)

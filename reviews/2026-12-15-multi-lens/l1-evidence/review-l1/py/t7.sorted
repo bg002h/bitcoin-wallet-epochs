@@ -1,0 +1,8 @@
+seed 1: records 3000, reserves 17797, signed 25463, crashes 3771, cuts 61058, exhausted 1320, refused 438709, saturated_records 1320; violations 0
+seed 2: records 3000, reserves 18671, signed 27242, crashes 3779, cuts 63127, exhausted 1268, refused 451324, saturated_records 1268; violations 0
+seed 3: records 3000, reserves 18577, signed 27324, crashes 3685, cuts 61814, exhausted 1287, refused 446785, saturated_records 1287; violations 0
+seed 4: records 3000, reserves 18759, signed 27168, crashes 3825, cuts 61310, exhausted 1315, refused 439420, saturated_records 1315; violations 0
+seed 5: records 3000, reserves 18244, signed 26120, crashes 3685, cuts 62311, exhausted 1281, refused 449435, saturated_records 1281; violations 0
+seed 6: records 3000, reserves 18639, signed 26996, crashes 3783, cuts 61715, exhausted 1301, refused 443046, saturated_records 1301; violations 0
+seed 7: records 3000, reserves 18587, signed 26609, crashes 3855, cuts 64253, exhausted 1224, refused 462781, saturated_records 1224; violations 0
+seed 1215: records 3000, reserves 18894, signed 27335, crashes 3830, cuts 63675, exhausted 1241, refused 459239, saturated_records 1241; violations 0

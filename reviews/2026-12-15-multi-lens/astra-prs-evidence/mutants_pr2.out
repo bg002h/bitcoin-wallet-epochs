@@ -1,0 +1,57 @@
+ 1 killed   binding: accept a retired binding  [FAILED (failures=1)]
+ 2 SURVIVED binding: active by truthiness, not identity  [OK]
+ 3 killed   binding: ignore key identity  [FAILED (failures=1)]
+ 4 killed   binding: ignore network context  [FAILED (failures=1)]
+ 5 killed   binding: ignore record identifier  [FAILED (failures=5)]
+ 6 SURVIVED binding: ignore bound/mode agreement  [OK]
+ 7 SURVIVED Binding: allow empty key or network  [OK]
+ 8 killed   Binding: allow a short record identifier  [FAILED (failures=1)]
+ 9 SURVIVED Binding: no range check on the bound  [OK]
+10 killed   reserve: no binding check  [FAILED (failures=7, errors=2)]
+11 SURVIVED reserve: no cursor range check  [OK]
+12 killed   reserve: accept an empty plan  [FAILED (failures=1)]
+13 killed   reserve: accept non-int ordinals  [FAILED (failures=1)]
+14 killed   reserve: accept negative ordinals  [FAILED (failures=1)]
+15 killed   reserve: accept duplicate ordinals  [FAILED (failures=1)]
+16 killed   reserve: off by one on the ceiling  [FAILED (failures=6)]
+17 killed   reserve: no cursor-against-bound check  [FAILED (failures=1)]
+18 killed   reserve: cursor-against-bound check stricter by one  [FAILED (errors=4)]
+19 killed   reserve: bound set to H (may decrease)  [FAILED (failures=1)]
+20 killed   reserve: bound never raised  [FAILED (failures=3)]
+21 killed   reserve: mode 1 branch never taken  [FAILED (failures=4)]
+22 killed   recover: no binding check  [FAILED (failures=8, errors=2)]
+23 killed   recover: ignore device_lost  [FAILED (failures=1)]
+24 SURVIVED recover: allow mode 0  [OK]
+25 killed   recover: ignore exclusive  [FAILED (failures=1)]
+26 killed   recover: ignore scheme_permits  [FAILED (failures=1)]
+27 killed   recover: never exhausted  [FAILED (failures=2)]
+28 killed   debit: accept foreign inputs  [FAILED (failures=1)]
+29 killed   debit: accept no inputs  [FAILED (failures=1)]
+30 killed   debit: no total range  [FAILED (failures=1)]
+31 SURVIVED debit: no per-input range  [OK]
+32 SURVIVED debit: change may exceed inputs  [OK]
+33 killed   debit: cap off by one  [FAILED (failures=1)]
+34 killed   debit: cap never applied  [FAILED (failures=1)]
+35 SURVIVED decode: no magic or reserved check  [OK]
+36 SURVIVED decode: no check-bytes comparison  [OK]
+37 SURVIVED decode: period may be zero  [OK]
+38 SURVIVED decode: depth may be zero  [OK]
+39 SURVIVED decode: recovery byte unchecked  [OK]
+40 killed   decode: debit limit unchecked  [FAILED (failures=1)]
+41 SURVIVED decode: initial and rate may be zero or above N  [OK]
+
+mutants 41  killed 27  survived 14
+  survived: binding: active by truthiness, not identity
+  survived: binding: ignore bound/mode agreement
+  survived: Binding: allow empty key or network
+  survived: Binding: no range check on the bound
+  survived: reserve: no cursor range check
+  survived: recover: allow mode 0
+  survived: debit: no per-input range
+  survived: debit: change may exceed inputs
+  survived: decode: no magic or reserved check
+  survived: decode: no check-bytes comparison
+  survived: decode: period may be zero
+  survived: decode: depth may be zero
+  survived: decode: recovery byte unchecked
+  survived: decode: initial and rate may be zero or above N

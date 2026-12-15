@@ -1,0 +1,1325 @@
+{
+ "base_seed": 11,
+ "categories": {
+  "bitflip": 250,
+  "bitflip-recheck": 235,
+  "multi-fault": 599,
+  "random-bytes": 129,
+  "raw-random-fields": 1134,
+  "single-fault": 1896,
+  "valid": 1757
+ },
+ "disagreements": [
+  {
+   "detail": {
+    "change": 510406677115578,
+    "inputs": 510406677115579,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 2099999999999999,
+    "max_debit": 2099999999999999,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2099999999999999"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 54095093925585,
+    "inputs": 1383865635078518,
+    "max_debit": 1329770541152933,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1329770541152933"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 181186584627663,
+    "inputs": 1772048181448307,
+    "max_debit": 1590861596820644,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1590861596820644"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 815511894777335,
+    "inputs": 1085400699282339,
+    "max_debit": 269888804505004,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "269888804505004"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 1,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1600712904091371,
+    "inputs": 1600712904341371,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1898210746168280,
+    "inputs": 1898210746418280,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1489814366399186,
+    "inputs": 1489814366649186,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 35047886721888,
+    "inputs": 35047886721889,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 249999,
+    "inputs": 250000,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1358683356858361,
+    "inputs": 1358683357108361,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 949451908438190,
+    "inputs": 2100000000000000,
+    "max_debit": 1150548091561810,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1150548091561810"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 249999,
+    "inputs": 250000,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 2083668958125531,
+    "inputs": 2083668958125532,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 775451803321297,
+    "inputs": 882431188507629,
+    "max_debit": 106979385186332,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "106979385186332"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 250000,
+    "inputs": 500000,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 2100000000000000,
+    "max_debit": 2100000000000000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2100000000000000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 2099999999999998,
+    "inputs": 2099999999999999,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1710396693759535,
+    "inputs": 1710396693759536,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 2099999999999999,
+    "max_debit": 2099999999999999,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2099999999999999"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 2100000000000000,
+    "max_debit": 2100000000000000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2100000000000000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 214541383328569,
+    "inputs": 214541383578569,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 777856551836424,
+    "inputs": 2100000000000000,
+    "max_debit": 1322143448163576,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1322143448163576"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 306973860592639,
+    "inputs": 306973860842639,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1479516539036497,
+    "inputs": 1479516539286497,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 611064800897410,
+    "inputs": 1886078348255143,
+    "max_debit": 1275013547357733,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1275013547357733"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 249999,
+    "inputs": 250000,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 250000,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 468811532216299,
+    "inputs": 468811532216300,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 684905668209072,
+    "inputs": 2100000000000000,
+    "max_debit": 1415094331790928,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1415094331790928"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 2099999999999998,
+    "inputs": 2099999999999999,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 499999,
+    "inputs": 500000,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 249999,
+    "inputs": 250000,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 2100000000000000,
+    "max_debit": 2100000000000000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2100000000000000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 229953372077732,
+    "inputs": 2100000000000000,
+    "max_debit": 1870046627922268,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1870046627922268"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 79338992656265,
+    "inputs": 1821307828443793,
+    "max_debit": 1741968835787528,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1741968835787528"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 2099999999999999,
+    "inputs": 2100000000000000,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 1,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 3806502550196,
+    "inputs": 157251768809677,
+    "max_debit": 153445266259481,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "153445266259481"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 2100000000000000,
+    "max_debit": 2100000000000000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2100000000000000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1281910819437176,
+    "inputs": 2100000000000000,
+    "max_debit": 818089180562824,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "818089180562824"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 225034545166399,
+    "inputs": 225034545416399,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 40276072568757,
+    "inputs": 353663772297880,
+    "max_debit": 313387699729123,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "313387699729123"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 2100000000000000,
+    "max_debit": 2100000000000000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2100000000000000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1236310164204177,
+    "inputs": 1345813433874551,
+    "max_debit": 109503269670374,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "109503269670374"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 1,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1,
+    "inputs": 2100000000000000,
+    "max_debit": 2099999999999999,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2099999999999999"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1420049897605004,
+    "inputs": 1420049897855004,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 648950639221918,
+    "inputs": 2099999999999999,
+    "max_debit": 1451049360778081,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1451049360778081"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 1,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1,
+    "inputs": 2100000000000000,
+    "max_debit": 2099999999999999,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2099999999999999"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 265513421619450,
+    "inputs": 265513421619451,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 438848406602266,
+    "inputs": 438848406602267,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1867994884555465,
+    "inputs": 2100000000000000,
+    "max_debit": 232005115444535,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "232005115444535"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 250000,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1526698327803550,
+    "inputs": 1934916131107810,
+    "max_debit": 408217803304260,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "408217803304260"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 2065660479818808,
+    "inputs": 2065660480068808,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1390330276696396,
+    "inputs": 1390330276946396,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 250000,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 250000,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 744813466505495,
+    "inputs": 744813466505496,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 1,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1373312650711254,
+    "inputs": 2087350952439924,
+    "max_debit": 714038301728670,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "714038301728670"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1997285942142663,
+    "inputs": 1997285942142664,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 1,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 2099999999749999,
+    "inputs": 2099999999999999,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 2099999999999999,
+    "inputs": 2100000000000000,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 240316052644515,
+    "inputs": 930155159101702,
+    "max_debit": 689839106457187,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "689839106457187"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 250000,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 19691425687040,
+    "inputs": 173404529036541,
+    "max_debit": 153713103349501,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "153713103349501"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 191653410772975,
+    "inputs": 1311303053622158,
+    "max_debit": 1119649642849183,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1119649642849183"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 1,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 1620628674502774,
+    "inputs": 1620628674502775,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 2023059159024268,
+    "inputs": 2023059159274268,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 2100000000000000,
+    "max_debit": 2100000000000000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2100000000000000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 812985078818547,
+    "inputs": 812985079068547,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 2100000000000000,
+    "max_debit": 2100000000000000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "2100000000000000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 719578808852272,
+    "inputs": 719578809102272,
+    "max_debit": 250000,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "250000"
+    ]
+   },
+   "kind": "debit"
+  },
+  {
+   "detail": {
+    "change": 0,
+    "inputs": 1,
+    "max_debit": 1,
+    "mine": [
+     "cap"
+    ],
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "debit"
+  }
+ ],
+ "per_worker": 3000,
+ "rejection_matrix": {
+  "POLICY descriptor-charset | UnicodeEncodeError:'ascii' codec can't enco": 23,
+  "POLICY descriptor-charset | ValueError:descriptor framing": 48,
+  "POLICY descriptor-charset | ValueError:same descriptor": 2,
+  "POLICY descriptor-equal | ValueError:same descriptor": 16,
+  "POLICY descriptor-length | ValueError:descriptor framing": 23,
+  "POLICY ok | ok": 188,
+  "check | checksum": 570,
+  "check | integer range": 83,
+  "check | unsupported version or reserved byte": 24,
+  "depth | integer range": 196,
+  "initial | integer range": 308,
+  "length | record length": 419,
+  "magic | unsupported version or reserved byte": 382,
+  "max_debit | integer range": 356,
+  "period | integer range": 187,
+  "rate | integer range": 236,
+  "recovery | integer range": 580,
+  "reserved | unsupported version or reserved byte": 375,
+  "version | unsupported version or reserved byte": 263
+ },
+ "seconds": 0.5,
+ "single_fault": {
+  "check-flip": [
+   109,
+   109
+  ],
+  "check-rand": [
+   112,
+   112
+  ],
+  "check-zero": [
+   129,
+   129
+  ],
+  "debit>max": [
+   86,
+   86
+  ],
+  "depth0": [
+   103,
+   103
+  ],
+  "initial0": [
+   102,
+   102
+  ],
+  "initial>N": [
+   122,
+   122
+  ],
+  "len-long": [
+   144,
+   144
+  ],
+  "len-rand": [
+   108,
+   108
+  ],
+  "len-short": [
+   117,
+   117
+  ],
+  "magic": [
+   104,
+   104
+  ],
+  "period0": [
+   120,
+   120
+  ],
+  "rate0": [
+   101,
+   101
+  ],
+  "rate>N": [
+   114,
+   114
+  ],
+  "recovery": [
+   102,
+   102
+  ],
+  "reserved": [
+   112,
+   112
+  ],
+  "version": [
+   111,
+   111
+  ]
+ },
+ "totals": {
+  "DISAGREE_debit": 189,
+  "ceiling_cases": 46280,
+  "ceiling_max_when_n_2_64": 188192448821028984,
+  "ceiling_n_2_64": 589,
+  "ceiling_rejected_heights": 13086,
+  "ceiling_saturated": 11900,
+  "debit_cases": 4042,
+  "debit_range_divergence": 564,
+  "decode_accept": 2021,
+  "decode_cases": 6000,
+  "decode_reject": 3979,
+  "encode_cases": 1500,
+  "policy_accept": 188,
+  "policy_cases": 300,
+  "policy_strict_divergence": 173
+ },
+ "workers": 2
+}

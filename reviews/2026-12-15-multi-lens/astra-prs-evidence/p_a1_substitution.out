@@ -1,0 +1,22 @@
+== honest history under the enrolled record A (worked example), PR #2 API ==
+record A id      : 5b9e5ddb639dc831511997f677961a57a1c55965f2d7eda1773b58dec744b0ba
+indices used     : 0..33 cursor 34
+protected binding: record_id 5b9e5ddb639dc831... U 904320
+honest cut       : 34
+
+== part 1: cursor lost, the ORIGINAL binding survives, host presents another record ==
+A1 same descriptors, period 144 -> 1440: refused (missing or conflicting authority)
+   reserve under the substituted record: refused (missing or conflicting authority)
+A2 same descriptors, start 900000 -> 904000: refused (missing or conflicting authority)
+   reserve under the substituted record: refused (missing or conflicting authority)
+A3 same descriptors, start in the future (905000): refused (missing or conflicting authority)
+   reserve under the substituted record: refused (missing or conflicting authority)
+A4 older epoch 6 of the same pool, slower schedule: refused (missing or conflicting authority)
+   reserve under the substituted record: refused (missing or conflicting authority)
+refused 4 of 4
+
+== part 2: binding lost with the cursor, bare height U survives, binding is rebuilt ==
+A1 same descriptors, period 144 -> 1440: cut 7  REUSED: True
+A2 same descriptors, start 900000 -> 904000: cut 6  REUSED: True
+A3 same descriptors, start in the future (905000): cut 0  REUSED: True
+A4 older epoch 6 of the same pool, slower schedule: cut 8  REUSED: True

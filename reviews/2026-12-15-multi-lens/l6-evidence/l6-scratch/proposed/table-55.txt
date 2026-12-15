@@ -1,0 +1,16 @@
+| Bytes | Field | Meaning |
+|---|---|---|
+| 0:4 | magic | Hex `57534501`, ASCII WSE followed by version byte 1 |
+| 4:36 | genesis | Genesis block hash in the byte order of the displayed block hash, leftmost byte first |
+| 36:68 | policy | Descriptor commitment above |
+| 68:72 | epoch | Local epoch number |
+| 72:76 | start | First eligible tip height |
+| 76:80 | period | Blocks per credit interval |
+| 80:84 | initial | Number of slots available at start |
+| 84:88 | rate | Additional slots per complete interval |
+| 88:96 | last | Largest permitted index, inclusive |
+| 96:104 | max_debit | Per-transaction debit cap in satoshis, zero for no cap |
+| 104:106 | depth | Minimum confirmations for reporting migration |
+| 106:107 | recovery | 0 for conservative recovery, 1 for bounded recovery |
+| 107:108 | reserved | Zero |
+| 108:112 | check | First four bytes of the record identifier |

@@ -1,0 +1,45 @@
+| # | reason | bytes | field changed vs valid[0] | check recomputed | clean-room code | reference message |
+|---:|---|---:|---|---|---|---|
+| 0 | truncated to 111 bytes | 111 | (length) | no | length | record length |
+| 1 | one trailing byte, 113 bytes | 113 | (length) | no | length | record length |
+| 2 | wrong magic XSE | 112 | magic | yes | magic | unsupported version or reserved byte |
+| 3 | version 0 | 112 | version | yes | version | unsupported version or reserved byte |
+| 4 | version 2 | 112 | version | yes | version | unsupported version or reserved byte |
+| 5 | reserved byte 1 | 112 | reserved | yes | reserved | unsupported version or reserved byte |
+| 6 | recovery mode 2 | 112 | recovery | yes | recovery | integer range |
+| 7 | recovery mode 255 | 112 | recovery | yes | recovery | integer range |
+| 8 | zero depth | 112 | depth | yes | depth | integer range |
+| 9 | zero period | 112 | period | yes | period | integer range |
+| 10 | zero initial | 112 | initial | yes | initial | integer range |
+| 11 | zero rate | 112 | rate | yes | rate | integer range |
+| 12 | initial 4 exceeds N = 3 (last = 2) | 112 | last | yes | initial | integer range |
+| 13 | rate 65537 exceeds N = 65536 | 112 | rate | yes | rate | integer range |
+| 14 | debit limit 2100000000000001 | 112 | max_debit | yes | max_debit | integer range |
+| 15 | debit limit 2^64-1 | 112 | max_debit | yes | max_debit | integer range |
+| 16 | stale check: epoch 7 -> 9, check bytes not recomputed | 112 | epoch | no | check | checksum |
+| 17 | check bytes with the lowest bit flipped | 112 | (check only) | no | check | checksum |
+
+| # | accepted boundary record | wire length | identifier | both decoders accept and agree |
+|---:|---|---:|---|---|
+| 3 | debit limit exactly 2100000000000000 | 112 | f0dfd3365392d48aadff84241783a40bd19c7378865b544130691520d98b6d39 | yes |
+| 4 | initial = rate = N = 4 | 112 | c05523daca7f0cfd00acd6f00f507106d0a1c53ef225dbd51296d21479a1ba6d | yes |
+| 5 | N = 1 | 112 | d94be4e2d4491ea022509db17a2929ee6eca16565400909cd952ff2a2cedb102 | yes |
+| 6 | every field at its maximum | 112 | ffdb18b48c083c5fb10a3f47c1c39221c26ac7ad6909d16359a056534239e093 | yes |
+
+| record | height | C(H) clean-room | C(H) reference | N | agree |
+|---:|---:|---:|---:|---:|---|
+| 0 | 0 | 0 | 0 | 65536 | yes |
+| 0 | 4294967295 | 65536 | 65536 | 65536 | yes |
+| 2 | 0 | 4294967295 | 4294967295 | 18446744073709551616 | yes |
+| 2 | 1 | 8589934590 | 8589934590 | 18446744073709551616 | yes |
+| 3 | 900720 | 9 | 9 | 65536 | yes |
+| 4 | 899999 | 0 | 0 | 4 | yes |
+| 4 | 900000 | 4 | 4 | 4 | yes |
+| 4 | 900144 | 4 | 4 | 4 | yes |
+| 5 | 899999 | 0 | 0 | 1 | yes |
+| 5 | 900000 | 1 | 1 | 1 | yes |
+| 5 | 4294967295 | 1 | 1 | 1 | yes |
+| 6 | 4294967294 | 0 | 0 | 18446744073709551616 | yes |
+| 6 | 4294967295 | 4294967295 | 4294967295 | 18446744073709551616 | yes |
+
+FAILS 0

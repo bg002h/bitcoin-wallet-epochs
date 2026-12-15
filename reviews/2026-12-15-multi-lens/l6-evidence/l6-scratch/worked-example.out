@@ -1,0 +1,66 @@
+schedule from line 173: start=900000 initial=4 rate=1 period=144 N=65536
+ok   line 177 ceiling at tip 900000: got 4, text says 4
+ok   line 178 ceiling at tip 904320: got 34, text says 34
+ok   line 179 ceiling at tip 904320: got 34, text says 34
+ok   line 180 ceiling at tip 904320: got 34, text says 34
+ok   line 181 ceiling at tip 904319: got 33, text says 33
+ok   line 182 ceiling at tip 904463: got 34, text says 34
+ok   line 183 ceiling at tip 904464: got 35, text says 35
+ok   line 177 eligible indices: got (0, 3), text says (0, 3)
+ok   line 178 reservation allowed (n + k <= C): got True, text says True
+ok   line 178 reserved indices: got [31, 32], text says [31, 32]
+ok   line 178 persisted cursor: got 33, text says 33
+ok   line 179 indices still available [cursor, C): got [33], text says [33]
+ok   line 180 reservation allowed: got True, text says True
+ok   line 180 consumed index: got 33, text says 33
+ok   line 180 persisted cursor: got 34, text says 34
+ok   line 181 ceiling below cursor after reorg (signing suspended): got True, text says True
+ok   line 181 cursor kept: got 34, text says 34
+ok   line 181 protected height: got 904320, text says 904320
+ok   line 182 no further credit (cursor + 1 <= C is false): got False, text says False
+ok   line 183 newly eligible indices [cursor, C): got [34], text says [34]
+ok   first tip height at which index 34 is eligible: got 904464, text says 904464
+ok   line 185 U equals protected height after row 4: got 904320, text says 904320
+ok   line 185 C(U) restart cursor: got 34, text says 34
+ok   line 185 restart equals the intact signer's cursor ('also'): got 34, text says 34
+ok   line 185 cut at the reorganized tip gives a cursor equal to an index already used: got 33, text says 33
+ok   line 185 that index was used in row 4: got True, text says True
+note line 185: after a cut at tip 904319 the cursor is 33; index 33 is re-reservable only from tip 904320 on (C(904319) = 33, so not at 904319 itself)
+ok   line 187 inputs = change + payment + fee: got 500000, text says 500000
+ok   line 187 debit = inputs - verified change: got 250000, text says 250000
+ok   line 187 debit = payment + fee: got 250000, text says 250000
+ok   line 187 cap permits (debit <= cap): got True, text says True
+ok   line 187 one more satoshi of fee out of change exceeds the cap: got True, text says True
+ok   vector 0 start: got 900000, text says 900000
+ok   vector 0 period: got 144, text says 144
+ok   vector 0 initial: got 4, text says 4
+ok   vector 0 rate: got 1, text says 1
+ok   vector 0 last + 1: got 65536, text says 65536
+ok   vector 0 max_debit equals the cap in line 187: got 250000, text says 250000
+vector 0 other fields: epoch=7 depth=6 recovery=1 reserved=0 genesis=0f9188f13cb7b2c7...
+ok   line 220 identifier: got '5b9e5ddb639dc831511997f677961a57a1c55965f2d7eda1773b58dec744b0ba', text says '5b9e5ddb639dc831511997f677961a57a1c55965f2d7eda1773b58dec744b0ba'
+ok   line 220 last four bytes: got '5b9e5ddb', text says '5b9e5ddb'
+ok   line layout offset of magic: got 0, text says 0
+ok   line layout offset of genesis: got 4, text says 4
+ok   line layout offset of policy: got 36, text says 36
+ok   line layout offset of epoch: got 68, text says 68
+ok   line layout offset of start: got 72, text says 72
+ok   line layout offset of period: got 76, text says 76
+ok   line layout offset of initial: got 80, text says 80
+ok   line layout offset of rate: got 84, text says 84
+ok   line layout offset of last: got 88, text says 88
+ok   line layout offset of max_debit: got 96, text says 96
+ok   line layout offset of depth: got 104, text says 104
+ok   line layout offset of recovery: got 106, text says 106
+ok   line layout offset of reserved: got 107, text says 107
+ok   line layout offset of check: got 108, text says 108
+ok   record length (line 15 says 112-byte): got 112, text says 112
+ok   struct format size: got 112, text says 112
+ok   line 57 magic hex is ASCII WSE + 01: got b'WSE\x01', text says b'WSE\x01'
+ok   line 74 debit limit is 21,000,000 BTC in satoshis: got 2100000000000000, text says 2100000000000000
+ok   line 197: 257 cursor positions fit in nine bits and not eight: got (True, False), text says (True, False)
+ok   DISCUSSION line 17 ceiling after 30 intervals: got 34, text says 34
+ok   DISCUSSION line 17 index range: got (0, 33), text says (0, 33)
+ok   DISCUSSION line 25 intervals until the ceiling equals capacity (rate 1): got 252, text says 252
+
+FAILURES: none

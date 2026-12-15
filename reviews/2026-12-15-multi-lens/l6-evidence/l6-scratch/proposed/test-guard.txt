@@ -1,0 +1,9 @@
+    def test_invalid_vectors_reach_their_rule(self):
+        # Only the two length cases may differ from 112 bytes. A vector of the
+        # wrong length is rejected for its length and never reaches the rule
+        # named in its reason.
+        for v in VECTORS["invalid"]:
+            wrong_length = len(bytes.fromhex(v["wire"])) != 112
+            with self.subTest(v["reason"]):
+                self.assertEqual(wrong_length, v["reason"] in ("truncated", "trailing byte"))
+

@@ -1,0 +1,5 @@
+```
+debit = sum(input amounts)
+      - sum(outputs independently
+            verified as change)
+```

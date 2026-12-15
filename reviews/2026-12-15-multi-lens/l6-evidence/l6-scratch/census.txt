@@ -1,0 +1,167 @@
+  15 lower             [may] It specifies how a signer reserves one-time signature indices, how it behaves after an interruption, and when a replacement wallet may report funds as migrated.
+  17 lower             [may] A block-height schedule can limit how many indices an intact signer may use.
+  17 lower             [must] Under additional assumptions, that limit also bounds how far a signer must advance after losing its local cursor.
+  17 lower             [always,requires] Loss of the signing device always requires a new seed under this proposal.
+  19 lower             [requires] It changes no consensus rule, adds no signature algorithm and requires no on-chain metadata.
+  23 lower             [never] The blockchain looks exactly as it would if the user had never signed.
+  23 lower             [require] For a scheme with one-time signing keys, the two histories require different treatment.
+  25 lower             [may,need] A single transaction may need multiple signatures.
+  27 lower             [should] Wallets should be able to exchange the rules for these pools, recognize an incompatible restore, and explain what remains spendable.
+  27 lower             [need] Reviewers comparing post-quantum proposals also need to know how each proposal behaves when the state normally used for smaller signatures disappears.
+  31 UPPER             [MUST,MUST NOT,SHOULD,MAY] The words MUST, MUST NOT, SHOULD and MAY have their meanings in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174) when written in capitals.
+  37 lower             [only] A key used in several inputs, descriptors, devices, processes or networks still has only one such space.
+  37 UPPER             [MUST] A signer MUST reject conflicting registrations or aliases that could allocate independently from the same space.
+  37 UPPER+lower       [MUST,cannot,required] If the scheme cannot establish the required key identity, the signer MUST decline stateful use.
+  39 lower             [never] Indices below it can never be allocated again.
+  43 lower             [may] The three items may travel separately.
+  43 UPPER             [MUST] Each descriptor MUST be a supported [BIP 380](https://bips.dev/380/) output descriptor including its valid eight-character checksum.
+  43 UPPER             [MUST] Receive and change MUST differ.
+  43 UPPER             [MUST] Signers MUST validate descriptor semantics and ensure unambiguous change classification before authorizing the policy.
+  45 lower             [must] The ordered pair must be supplied at registration.
+  45 lower             [may] A device may retrieve either descriptor from an authenticated local copy.
+  45 IMPER             [] Use the exact exported bytes.
+  45 IMPER             [] Do not trim, sort, normalize derivation paths or change checksum spelling.
+  74 UPPER             [MUST] A decoder MUST reject any other length, magic, version, reserved value or recovery mode, a bad check, a zero period or depth, and a debit limit above 2,100,000,000,000,000 satoshis.
+  74 IMPER             [] Let `N = last + 1`.
+  74 UPPER             [MUST] Both initial and rate MUST be in `[1, N]`.
+  74 UPPER             [MUST] Implementations MUST represent exhaustion even when N is 2^64.
+  74 UPPER             [MUST] Arithmetic MUST be exact or checked and saturating at N.
+  74 UPPER             [MUST] An unsupported range MUST be rejected.
+  78 UPPER             [MUST] For signing, the device MUST independently check the network, both descriptors, the policy commitment and the full record identifier against the authenticated registration.
+  78 UPPER             [MUST] At enrollment the owner MUST verify the spending paths, change policy, amounts, schedule and recovery mode through a trusted channel.
+  78 UPPER             [MUST] The device MUST protect the resulting binding against rollback and substitution.
+  78 lower             [does not] A bare checksum or identifier supplied by the same untrusted host does not authenticate a policy.
+  78 UPPER             [MUST NOT] Unrecognized metadata MUST NOT enable a fallback to unregistered signing.
+  80 UPPER+lower       [MUST,no larger than] A signer MUST enforce the actual scheme's limits, including `N` no larger than the supported one-time space of each covered key.
+  80 UPPER+lower       [MAY,only] Where no such binding exists, implementations MAY exchange the record for analysis or watch-only use.
+  80 UPPER             [MUST NOT] They MUST NOT infer the availability of a stateful signing algorithm from this record.
+  82 UPPER             [MUST] A successor within one pool MUST use a greater epoch number without wrapping and a separately authorized registration.
+  82 UPPER             [SHOULD] New stateful signing spaces SHOULD use independent keys.
+  82 UPPER+lower       [MUST NOT,never] A restored or imported record MUST NOT be taken as evidence of a never-used key.
+  82 lower             [permits] Only trusted creation of a genuinely fresh key permits initializing its cursor to zero.
+  96 lower             [only] The signer's next index advances only by irreversible reservation or the recovery operation below.
+  96 lower             [permits] Unused credit permits bursts.
+  96 lower             [does not] It does not enforce a rolling spending rate or a minimum delay between two signatures.
+  98 lower             [requires] Reserving k consecutive slots (k > 0) at cursor n requires `n + k <= C(H)`.
+  98 UPPER             [MUST] If a reorganization reduces the ceiling below the current cursor, the signer MUST keep the cursor and suspend further stateful reservations until credit is available.
+  98 UPPER             [MUST NOT] It MUST NOT reinterpret the new chain as evidence that an old signature disappeared.
+ 102 IMPER             [] Validate the registration, transaction and signing mode.
+ 102 lower+IMPER       [required] Group required signatures by actual key.
+ 102 IMPER             [] Reject an incomplete view of the inputs, outputs or spending paths.
+ 103 IMPER             [] Serialize the full signing operation for each key across all callers.
+ 103 IMPER             [] Check the current cursor and available credit inside that exclusion boundary.
+ 104 lower+IMPER       [required] Before any one-time secret is used, durably and irreversibly commit the successor cursor, or exhaustion, and any protected recovery bound required below.
+ 104 IMPER             [] Re-establish trusted state before further stateful use.
+ 105 lower+IMPER       [at most] Use each reserved index at most once.
+ 105 IMPER             [] On interruption discard all unreturned reservations, including unused ones.
+ 105 IMPER             [] Never resume a snapshot of an in-progress signing session.
+ 106 lower             [needs] A fresh signing invocation, including a retry or a replacement, needs a fresh slot.
+ 106 lower             [needs] Re-transmitting previously produced signature bytes unchanged needs none.
+ 108 UPPER             [MUST] The signing mechanism MUST ensure that no restored process, stale lock holder or competing device can continue consuming the old session.
+ 112 UPPER             [MUST] Ordinary payments MUST be checked for eligibility for the next block at the signer's accepted tip, assuming completion with the intended signatures.
+ 112 IMPER             [] Check input availability and amounts, absolute and relative locks, the selected script paths, output scripts, signature commitments and fees.
+ 112 lower             [does not] A nonzero locktime alone does not imply a future payment.
+ 114 UPPER             [MAY] A signer MAY support a separately authorized deferred-payment operation.
+ 114 UPPER             [MUST] The user MUST see which conditions are deferred and approve that exception for the specific transaction.
+ 114 UPPER             [MUST NOT] It MUST NOT waive registration, debit limits, signature accounting or key exclusivity.
+ 114 lower             [cannot] The policy cannot tell when a user will broadcast a transaction that is already eligible.
+ 116 lower             [requires] For ordinary and deferred payments, version 1 requires all inputs to belong to the registered epoch and signatures to commit to all inputs and outputs.
+ 116 IMPER             [] Compute
+ 122 lower             [insufficient] A recipient label is insufficient.
+ 122 UPPER             [MUST] A positive max_debit MUST bound this value.
+ 122 lower             [must] Where an independent recovery path is needed to move a larger balance, it must have been provided for in the original spending policy.
+ 122 lower             [cannot] Registering a new epoch cannot bypass a limit on the old signer.
+ 126 UPPER             [MUST] The signer MUST use a current view from a trusted validating node or equivalent local validation for the ordinary-payment checks.
+ 126 UPPER             [SHOULD] A hardware device relying on a node SHOULD authenticate a response bound to a fresh challenge, the complete signing request, the network, the tip hash and the relevant input state.
+ 126 lower             [cannot] It cannot make a stale node current.
+ 126 UPPER+lower       [MUST,cannot,required] If the signer cannot establish its required view it MUST refuse ordinary signing.
+ 128 UPPER             [MAY] A device MAY additionally verify linked block headers from a trusted checkpoint with the necessary difficulty and time context.
+ 128 UPPER+lower       [MUST,required] It MUST verify the required targets and proof of work and compare accumulated work when selecting between branches.
+ 128 lower             [insufficient] A height supplied by a PSBT alone is insufficient.
+ 130 UPPER             [MAY] After finalization a wallet MAY test local mempool acceptance without broadcasting.
+ 134 UPPER             [SHOULD] Exporters SHOULD select mode 0 by default.
+ 134 lower             [always] The mode byte is always present.
+ 138 IMPER             [] Discard interrupted work and continue at the committed cursor.
+ 139 lower             [permits,only] Mode 1 permits the procedure below only if all conditions hold.
+ 140 IMPER             [] Retire stateful use of that key.
+ 140 IMPER             [] Never wrap, decrease or reset the cursor.
+ 141 IMPER             [] Require a new independent seed and migration.
+ 143 UPPER             [MAY] When stateful use is disabled, a wallet MAY use an independently safe stateless operation permitted by the signature scheme, or a separate authorized recovery path.
+ 143 UPPER             [MUST] Otherwise it MUST decline signing.
+ 143 UPPER             [SHOULD] A wallet SHOULD demonstrate the availability and fee requirements of its recovery path before accepting deposits.
+ 147 UPPER+lower       [MUST,permits] A signer MUST reject activation unless the underlying scheme explicitly permits skipping unused indices and this recovery method.
+ 149 lower             [may,only] A device that still has exclusive control but has lost its cursor may recover only if it can establish all of the following.
+ 153 lower             [suffices] Neither a static backup nor today's height suffices.
+ 155 lower             [must] That bound must survive loss of the cursor.
+ 155 lower             [insufficient] If both stores can be rolled back together, this construction is insufficient.
+ 157 UPPER             [MUST] The signer MUST durably set the cursor to C(U), preserving or advancing the protected bound to U, before opening the new session.
+ 157 UPPER             [MUST] An implementation MUST refuse this operation if any trusted evidence contradicts the proposed bound.
+ 157 lower             [requires] Otherwise a subsequent stateful signature requires a height H for which C(H) exceeds C(U).
+ 159 lower             [at least] Every new index is at least C(U).
+ 159 lower             [requires] This argument requires the stated upper bound and serialized ownership.
+ 159 lower             [cannot] Advancing the clock faster cannot resolve that conflict.
+ 163 UPPER             [MUST] A wallet MUST treat the lost device's signing material and synchronized copies as exposed.
+ 163 UPPER             [MUST] It MUST provision a fresh independent seed for the replacement, verify its backup, and exclude exposed keys and their descendants from all successor paths, including delayed and change paths.
+ 163 lower             [may] Other independently held co-signers may remain.
+ 163 UPPER             [MUST] The wallet MUST verify an owner-controlled spending path on the destination.
+ 163 lower             [insufficient] An epoch change derived solely from an exposed ancestor is insufficient.
+ 165 UPPER             [MUST] The wallet MUST stop issuing old addresses and track affected receive and change outputs.
+ 165 UPPER             [MUST] It MUST report migration per outpoint.
+ 165 lower             [requires,at least] A migrated outpoint requires a reviewed transaction consuming that exact outpoint, verified successor destinations for the funds being moved, accounted fees, and at least the greater of the source and destination depth settings in the accepted chain.
+ 167 UPPER             [MUST] The wallet MUST reopen affected status after a reorganization that invalidates those conditions and flag later deposits to retired addresses.
+ 167 UPPER             [MUST] It MUST scope any completion statement to its verified inventory.
+ 167 lower             [may] Until the sweep succeeds a competing spend may win.
+ 167 UPPER             [MUST] If no usable path remains, the wallet MUST report that fact.
+ 169 lower             [does not] A successful migration does not remotely erase it.
+ 173 lower             [permits] A savings pool starts at height 900,000 with four credits, adds one every 144 blocks and permits 65,536 indices per key.
+ 178 IMPER             [] Persist 33.
+ 180 IMPER             [] Persist 34.
+ 181 lower+IMPER       [at least] Keep cursor 34 and protected height at least 904,320.
+ 185 lower             [requires] Losing the device requires a new seed in either mode.
+ 187 lower             [permits] A cap of 250,000 permits that payment.
+ 191 lower             [must] [Draft BIP 393](https://github.com/bitcoin/bips/blob/master/bip-0393.mediawiki) describes recovery annotations whose unknown keys readers must ignore.
+ 197 lower             [cannot] It cannot authorize the next slot.
+ 199 lower             [must] Recovery after device loss must remove the old authority.
+ 199 lower             [required] The on-chain cost of moving funds and the space required for the recovery witness belong in any cost comparison.
+ 203 lower             [must] An implementation must account for cloned sessions, rollback of host files, ambiguous storage failures, loss of power after allocation, and signing from multiple devices.
+ 204 lower             [may] Another holder of the seed may ignore device policy.
+ 204 lower             [does not] A time lock does not expire another spending path.
+ 205 IMPER             [] Exchange them privately.
+ 205 IMPER             [] Do not publish them on chain.
+ 205 lower             [do not] They do not prevent an attacker from replacing the record.
+ 206 lower             [cannot] A fixed fiat threshold cannot replace validation or freshness checks.
+ 207 lower             [does not] A saturated ceiling does not by itself exhaust an intact cursor.
+ 208 lower             [cannot,should] A wallet that cannot demonstrate a usable fallback should make that risk clear at setup.
+ 212 lower             [required] No change to existing outputs, consensus, peer messages or PSBT encodings is required.
+ 212 lower             [cannot] Legacy descriptor software can watch supported scripts but cannot enforce these rules.
+ 212 UPPER+lower       [MUST NOT,permit] A signer already bound to a record MUST NOT permit omission of the record to bypass its registration.
+ 212 lower             [may,only] Unsupported records may be retained for watch-only recovery with a warning.
+ 212 UPPER             [MUST NOT] They MUST NOT authorize signing.
+ 214 lower             [does not] It does not imply support for any candidate scheme.
+ 214 lower             [prohibit,require] In particular, the [SHRINCS 0.2.0 state rules](https://github.com/SHRINCS/bips/blob/7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de/bip-XXXX.md#on-managing-state) prohibit restoring counters and require stateless use when correct state is unavailable.
+ 214 lower             [cannot] A scheme without compatible recovery semantics cannot activate mode 1.
+ 218 lower             [does not] It does not implement a signing device.
+ 218 lower             [must] Callers must establish exclusive ownership and the upper bound independently.
+ 222 lower             [only] The two conventional public-key descriptors exercise the byte format only.
+ 222 IMPER             [] Never send funds to these example keys.
+ 224 lower             [does not] It does not establish that a particular device enforces these assumptions.
+
+TOTALS {'UPPER': 52, 'lower': 82, 'IMPER': 25, 'sentences': 370}
+  Abstract: {'lower': 5}
+  Motivation: {'lower': 5}
+  Specification: {'UPPER': 1}
+  Scope and units: {'lower': 3, 'UPPER': 2}
+  Interchange format: {'lower': 3, 'UPPER': 8, 'IMPER': 3}
+  Registration: {'UPPER': 10, 'lower': 5}
+  Block-height allowance: {'lower': 4, 'UPPER': 2}
+  Signing and interruption: {'IMPER': 10, 'lower': 5, 'UPPER': 1}
+  Transaction policy: {'UPPER': 5, 'IMPER': 2, 'lower': 6}
+  Chain evidence: {'UPPER': 6, 'lower': 4}
+  Recovery: {'UPPER': 4, 'lower': 2, 'IMPER': 4}
+  Mode 1, bounded recovery: {'UPPER': 3, 'lower': 9}
+  Loss and migration: {'UPPER': 8, 'lower': 5}
+  Worked example: {'lower': 4, 'IMPER': 3}
+  Rationale and alternatives: {'lower': 4}
+  Security and privacy considerations: {'lower': 7, 'IMPER': 2}
+  Backward compatibility: {'lower': 7, 'UPPER': 2}
+  Reference implementation and test vectors: {'lower': 4, 'IMPER': 1}

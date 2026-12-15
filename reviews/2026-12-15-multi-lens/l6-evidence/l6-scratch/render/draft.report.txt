@@ -1,0 +1,48 @@
+pre font: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace @ 13.6px
+body font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji" @ 16px
+monospace advance: 8.158 px per character
+page gutter assumed: 16 px each side
+
+PRE 1 first line: '  BIP: ?'
+   viewport 320: text area 256 px = 31 columns; SCROLLS (cut off by 225 px)
+   viewport 375: text area 311 px = 38 columns; SCROLLS (cut off by 170 px)
+   viewport 390: text area 326 px = 39 columns; SCROLLS (cut off by 155 px)
+   viewport 393: text area 329 px = 40 columns; SCROLLS (cut off by 152 px)
+   viewport 430: text area 366 px = 44 columns; SCROLLS (cut off by 115 px)
+PRE 2 first line: 'T(t, x)  = SHA256(SHA256(t) || SHA256(t)'
+   viewport 320: text area 256 px = 31 columns; SCROLLS (cut off by 331 px)
+   viewport 375: text area 311 px = 38 columns; SCROLLS (cut off by 276 px)
+   viewport 390: text area 326 px = 39 columns; SCROLLS (cut off by 261 px)
+   viewport 393: text area 329 px = 40 columns; SCROLLS (cut off by 258 px)
+   viewport 430: text area 366 px = 44 columns; SCROLLS (cut off by 221 px)
+PRE 3 first line: 'if H < start:'
+   viewport 320: text area 256 px = 31 columns; SCROLLS (cut off by 95 px)
+   viewport 375: text area 311 px = 38 columns; SCROLLS (cut off by 40 px)
+   viewport 390: text area 326 px = 39 columns; SCROLLS (cut off by 25 px)
+   viewport 393: text area 329 px = 40 columns; SCROLLS (cut off by 22 px)
+   viewport 430: text area 366 px = 44 columns; fits
+PRE 4 first line: 'debit = sum(input amounts) - sum(outputs'
+   viewport 320: text area 256 px = 31 columns; SCROLLS (cut off by 348 px)
+   viewport 375: text area 311 px = 38 columns; SCROLLS (cut off by 293 px)
+   viewport 390: text area 326 px = 39 columns; SCROLLS (cut off by 278 px)
+   viewport 393: text area 329 px = 40 columns; SCROLLS (cut off by 275 px)
+   viewport 430: text area 366 px = 44 columns; SCROLLS (cut off by 238 px)
+
+TABLE 1 header: 'Offset Bytes Field Meaning'
+   viewport 320: box 288 px, content 368 px; SCROLLS (cut off by 80 px); height 1540 px, tallest row 205 px; column widths [73, 71, 101, 122]
+   viewport 375: box 343 px, content 368 px; SCROLLS (cut off by 25 px); height 1540 px, tallest row 205 px; column widths [73, 71, 101, 122]
+   viewport 390: box 358 px, content 368 px; SCROLLS (cut off by 10 px); height 1540 px, tallest row 205 px; column widths [73, 71, 101, 122]
+   viewport 393: box 361 px, content 368 px; SCROLLS (cut off by 7 px); height 1540 px, tallest row 205 px; column widths [73, 71, 101, 122]
+   viewport 430: box 398 px, content 398 px; fits; height 1252 px, tallest row 157 px; column widths [73, 71, 101, 152]
+TABLE 2 header: 'Event Required action'
+   viewport 320: box 288 px, content 288 px; fits; height  666 px, tallest row 205 px; column widths [125, 162]
+   viewport 375: box 343 px, content 343 px; fits; height  570 px, tallest row 157 px; column widths [141, 201]
+   viewport 390: box 358 px, content 358 px; fits; height  570 px, tallest row 157 px; column widths [145, 212]
+   viewport 393: box 361 px, content 361 px; fits; height  546 px, tallest row 157 px; column widths [146, 214]
+   viewport 430: box 398 px, content 398 px; fits; height  474 px, tallest row 133 px; column widths [157, 241]
+TABLE 3 header: 'Tip height Ceiling Event for one key'
+   viewport 320: box 288 px, content 295 px; SCROLLS (cut off by 7 px); height  897 px, tallest row 205 px; column widths [85, 80, 128]
+   viewport 375: box 343 px, content 343 px; fits; height  657 px, tallest row 133 px; column widths [87, 80, 175]
+   viewport 390: box 358 px, content 358 px; fits; height  609 px, tallest row 133 px; column widths [87, 80, 190]
+   viewport 393: box 361 px, content 361 px; fits; height  609 px, tallest row 133 px; column widths [87, 80, 193]
+   viewport 430: box 398 px, content 398 px; fits; height  537 px, tallest row 109 px; column widths [88, 80, 228]

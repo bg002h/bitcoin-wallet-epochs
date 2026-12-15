@@ -1,0 +1,57 @@
+note: Independent codec cases only. The regtest public keys are well known. Never fund them. Fields.last and ceiling results are decimal strings for exact uint64 handling.
+top-level keys: ['note', 'valid', 'ceilings', 'invalid']
+ok   valid[0] decode
+ok   valid[0] wire is lowercase hex
+ok   valid[0] genesis
+ok   valid[0] policy field
+ok   valid[0] fields :: {'epoch': 7, 'start': 900000, 'period': 144, 'initial': 4, 'rate': 1, 'last': '65535', 'max_debit': 250000, 'depth': 6, 'recovery': 1}
+ok   valid[0] policy commitment (checksum required)
+ok   valid[0] identifier
+ok   valid[0] encode == wire
+ok   valid[0] verify_export
+     receive=wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak change=wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99
+ok   valid[1] decode
+ok   valid[1] wire is lowercase hex
+ok   valid[1] genesis
+ok   valid[1] policy field
+ok   valid[1] fields :: {'epoch': 0, 'start': 900000, 'period': 10, 'initial': 2, 'rate': 3, 'last': '7', 'max_debit': 0, 'depth': 6, 'recovery': 0}
+ok   valid[1] policy commitment (checksum required)
+ok   valid[1] identifier
+ok   valid[1] encode == wire
+ok   valid[1] verify_export
+     receive=wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak change=wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99
+ok   valid[2] decode
+ok   valid[2] wire is lowercase hex
+ok   valid[2] genesis
+ok   valid[2] policy field
+ok   valid[2] fields :: {'epoch': 7, 'start': 0, 'period': 1, 'initial': 4294967295, 'rate': 4294967295, 'last': '18446744073709551615', 'max_debit': 250000, 'depth': 6, 'recovery': 0}
+ok   valid[2] policy commitment (checksum required)
+ok   valid[2] identifier
+ok   valid[2] encode == wire
+ok   valid[2] verify_export
+     receive=wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak change=wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99
+ok   invalid[0] rejected :: vector reason='truncated', my code='length', len=111
+ok   invalid[1] rejected :: vector reason='trailing byte', my code='length', len=113
+ok   invalid[2] rejected :: vector reason='wrong version', my code='length', len=111
+ok   invalid[3] rejected :: vector reason='reserved byte', my code='length', len=111
+ok   invalid[4] rejected :: vector reason='unknown recovery mode', my code='length', len=111
+ok   invalid[5] rejected :: vector reason='zero depth', my code='length', len=110
+ok   invalid[6] rejected :: vector reason='zero period', my code='length', len=108
+ok   invalid[7] rejected :: vector reason='zero initial', my code='length', len=108
+ok   invalid[8] rejected :: vector reason='zero rate', my code='length', len=108
+ok   invalid[9] rejected :: vector reason='initial exceeds capacity', my code='length', len=104
+ok   invalid[10] rejected :: vector reason='amount over limit', my code='length', len=104
+ok   invalid[11] rejected :: vector reason='stale checksum', my code='length', len=111
+ok   ceilings[0] record 0 height 899999 :: got 0 want '0' (types: height int, result str)
+ok   ceilings[1] record 0 height 900000 :: got 4 want '4' (types: height int, result str)
+ok   ceilings[2] record 0 height 900143 :: got 4 want '4' (types: height int, result str)
+ok   ceilings[3] record 0 height 900144 :: got 5 want '5' (types: height int, result str)
+ok   ceilings[4] record 0 height 904319 :: got 33 want '33' (types: height int, result str)
+ok   ceilings[5] record 0 height 904320 :: got 34 want '34' (types: height int, result str)
+ok   ceilings[6] record 0 height 904463 :: got 34 want '34' (types: height int, result str)
+ok   ceilings[7] record 0 height 904464 :: got 35 want '35' (types: height int, result str)
+ok   ceilings[8] record 1 height 900019 :: got 5 want '5' (types: height int, result str)
+ok   ceilings[9] record 1 height 900020 :: got 8 want '8' (types: height int, result str)
+ok   ceilings[10] record 1 height 900030 :: got 8 want '8' (types: height int, result str)
+ok   ceilings[11] record 2 height 4294967295 :: got 18446744069414584320 want '18446744069414584320' (types: height int, result str)
+FAILS 0

@@ -1,0 +1,15 @@
+== K: debit cap vs host-supplied input amounts (segwit v0, the draft's sample wpkh descriptors) ==
+  record: first valid vector, id=5b9e5ddb639dc831.. max_debit=250000 sat
+  inputs A and B: 200000 sat each (receive address of the registered policy); one output: 200000 sat to an outside address; no change
+  honest view: epoch.debit(inputs=400000, verified_change=0) -> ValueError('debit cap')  (a conforming signer refuses)
+  session 1: host says A=200000 B=546 -> debit seen by signer = 200546 <= cap 250000: signs. complete=True errors=0
+  session 2: host says A=546 B=200000 -> debit seen by signer = 200546 <= cap 250000: signs. complete=True errors=0
+  combined (witness A from session 1, witness B from session 2): testmempoolaccept -> [{'allowed': True, 'fee_btc': 0.002}]
+  broadcast and mined: txid=e6ca509a85e4f365.. output confirmations=1; real debit = 400000 sat > cap 250000; fee = 200000 sat
+
+== L: nLockTime as a consensus-enforced floor on the confirmation height ==
+  real tip height 134; host claims height 137 to obtain more credit; transaction carries nLockTime=137
+    tip=134: [{'allowed': False, 'reject-reason': 'non-final'}]
+    tip=135: [{'allowed': False, 'reject-reason': 'non-final'}]
+    tip=136: [{'allowed': False, 'reject-reason': 'non-final'}]
+    tip=137: [{'allowed': True, 'fee_btc': 1e-05}]

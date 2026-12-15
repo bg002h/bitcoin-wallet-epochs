@@ -1,0 +1,20 @@
+== <local>/l6/l6-scratch/proposed/vectors.fixed.json
+  truncated                  111 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'length'  -> tests its rule
+  trailing byte              113 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'length'  -> tests its rule
+  wrong magic                112 bytes  length-only decoder ACCEPTS  rules violated: ['magic']  labelled rule: 'magic'  -> tests its rule
+  wrong version              112 bytes  length-only decoder ACCEPTS  rules violated: ['version']  labelled rule: 'version'  -> tests its rule
+  reserved byte              112 bytes  length-only decoder ACCEPTS  rules violated: ['reserved']  labelled rule: 'reserved'  -> tests its rule
+  unknown recovery mode      112 bytes  length-only decoder ACCEPTS  rules violated: ['recovery mode']  labelled rule: 'recovery mode'  -> tests its rule
+  zero depth                 112 bytes  length-only decoder ACCEPTS  rules violated: ['zero depth']  labelled rule: 'zero depth'  -> tests its rule
+  zero period                112 bytes  length-only decoder ACCEPTS  rules violated: ['zero period']  labelled rule: 'zero period'  -> tests its rule
+  zero initial               112 bytes  length-only decoder ACCEPTS  rules violated: ['initial not in [1, N]']  labelled rule: 'initial not in [1, N]'  -> tests its rule
+  zero rate                  112 bytes  length-only decoder ACCEPTS  rules violated: ['rate not in [1, N]']  labelled rule: 'rate not in [1, N]'  -> tests its rule
+  initial exceeds capacity   112 bytes  length-only decoder ACCEPTS  rules violated: ['initial not in [1, N]']  labelled rule: 'initial not in [1, N]'  -> tests its rule
+  rate exceeds capacity      112 bytes  length-only decoder ACCEPTS  rules violated: ['rate not in [1, N]']  labelled rule: 'rate not in [1, N]'  -> tests its rule
+  amount over limit          112 bytes  length-only decoder ACCEPTS  rules violated: ['debit limit']  labelled rule: 'debit limit'  -> tests its rule
+  stale checksum             112 bytes  length-only decoder ACCEPTS  rules violated: ['bad check']  labelled rule: 'bad check'  -> tests its rule
+  a decoder that checks only the length rejects 2 of 14 invalid vectors
+  vectors that do not test the rule in their label: 0 of 14
+  rules of line 74 with at least one vector that isolates them: ['length', 'magic', 'version', 'reserved', 'recovery mode', 'bad check', 'zero period', 'zero depth', 'debit limit', 'initial not in [1, N]', 'rate not in [1, N]']
+  rules of line 74 with none: []
+

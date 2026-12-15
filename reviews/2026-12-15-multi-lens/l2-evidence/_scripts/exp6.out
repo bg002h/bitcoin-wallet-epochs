@@ -1,0 +1,7 @@
+bound covers every admitted height
+   unbalanced depth 255   histories 3000, cuts  47492, leaves used   211867, leaf reuses 0
+   balanced depth 8       histories 3000, cuts  47492, leaves used   211867, leaf reuses 0
+NEGATIVE CONTROL: bound understated by one interval
+   unbalanced depth 255   histories 3000, cuts  47406, leaves used   250207, leaf reuses 14135
+   balanced depth 8       histories 3000, cuts  47406, leaves used   250207, leaf reuses 14135
+python3 -I _scripts/exp6_cut_on_shrincs_leaves.py    5.56s user 0.00s system 98% cpu 5.627 total

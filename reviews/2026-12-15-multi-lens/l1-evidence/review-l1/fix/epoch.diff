@@ -1,0 +1,31 @@
+--- a/bip-XXXX/epoch.py
++++ b/bip-XXXX/epoch.py
+@@ -103,7 +103,9 @@
+         return min(self.last + 1, self.initial + self.rate * periods)
+ 
+     def reserve(self, height, next_index, count=1):
+-        """Compute [first, successor). Persist successor BEFORE signing."""
++        """Compute [first, successor). BEFORE signing persist, in this order, the
++        protected recovery bound for this key (a height whose ceiling is at least
++        successor, such as height) when recovery is 1, then successor."""
+         unsigned(next_index, 0, self.last + 1)
+         unsigned(count, 1, self.last + 1)
+         successor = next_index + count
+@@ -111,12 +113,14 @@
+             raise ValueError("insufficient signing slots")
+         return next_index, successor
+ 
+-    def recover(self, upper_height, *, exclusive, scheme_permits, device_lost):
+-        """Assumes an independently verified upper bound on ALL old admissions."""
++    def recover(self, upper_height, *, exclusive, scheme_permits, single_schedule, device_lost):
++        """Assumes an independently verified upper bound on ALL old admissions of
++        this key, under every record that ever covered it. single_schedule: every
++        one of those records had this record's start, period, initial, rate, last."""
+         if device_lost is not False:
+             raise ValueError("new seed required")
+         if (self.recovery != 1 or exclusive is not True or scheme_permits is not True
+-                or upper_height is None):
++                or single_schedule is not True or upper_height is None):
+             raise ValueError("no stateful recovery")
+         floor = self.ceiling(upper_height)
+         if floor > self.last:

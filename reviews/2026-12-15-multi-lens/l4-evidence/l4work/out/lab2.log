@@ -1,0 +1,63 @@
+== T1: the draft's sample descriptors (BIP 382 wpkh over a raw compressed key) ==
+  wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak
+    BIP 380 descsum_check=True descsum_create(body)==vector: True
+    Core: OK canonical=wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak
+  wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99
+    BIP 380 descsum_check=True descsum_create(body)==vector: True
+    Core: OK canonical=wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99
+  addresses: receive=['bcrt1qw508d6qejxtdg4y5r3zarvary0c5xw7kygt080'] change=['bcrt1qq6hag67dl53wl99vzg42z8eyzfz2xlkvwk6f7m']
+
+== T2: space (0x20) is in the BIP 380 INPUT_CHARSET; the draft excludes it ==
+  'wpkh( 0279be667ef9dcbbac55a0..2815b16f81798)'     checksum_ok=True Core: REJECT (wpkh(): Key ' 0279be667ef9dcbbac55a06295ce870b | epoch.py rejects (descriptor framing)
+  'wpkh(0279be667ef9dcbbac55a06..815b16f81798 )'     checksum_ok=True Core: REJECT (wpkh(): Key '0279be667ef9dcbbac55a06295ce870b0 | epoch.py rejects (descriptor framing)
+  'wsh(multi(2,0279be667ef9dcbb..09b95c709ee5))'     checksum_ok=True Core: REJECT (Multi: Key ' 02c6047f9441ed7d6d3045406e95c07cd | epoch.py rejects (descriptor framing)
+  'wsh(multi(2, 0279be667ef9dcb..09b95c709ee5))'     checksum_ok=True Core: REJECT (Multi: Key ' 0279be667ef9dcbbac55a06295ce870b0 | epoch.py rejects (descriptor framing)
+  'wpkh(0279be667ef9dcbbac55a06..815b16f81798) '     checksum_ok=True Core: REJECT ('wpkh(0279be667ef9dcbbac55a06295ce870b07029bfc | epoch.py rejects (descriptor framing)
+
+== T3: one valid spelling of a checksum; hardened marker h vs ' changes bytes, not scripts ==
+  raw(deadbeef)#89f8spxm -> descsum_check=True Core: OK canonical=raw(deadbeef)#89f8spx
+  raw(deadbeef)#89F8SPXM -> descsum_check=False Core: REJECT (Provided checksum '89F8SPXM' does not match computed che
+  wallet receive (as exported by Core): wpkh([b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/0/*)#csa7j9hf
+  same with ' markers:                  wpkh([b5c8b50b/84'/1'/0']tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/0/*)#tpzpglq2
+    Core: OK canonical=wpkh([b5c8b50b/84'/1'/0']tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/0/*)#tpzpglq2
+    derived addresses 0..2 identical: True  ['bcrt1qjke3yzvll02r3u4j9l5aayku66c559jnwtvp9y', 'bcrt1qcv2kc6sd7lq4syf5wn70tsw3thw22drpfqc8zs', 'bcrt1qjmjhxkqn0e2ul4kf0jqy24zs74p8fgphhwtw07']
+    as (receive, change):  epoch.py ACCEPTS pair: policy=2354659bd3e15c40.. id=947ca1ddf96c1e4c.. (record decodes)
+    honest pair for comparison: epoch.py ACCEPTS pair: policy=e4d9165822923b79.. id=ded0de9a1f675c16.. (record decodes)
+    same wallet, receive re-spelled with ': epoch.py ACCEPTS pair: policy=28e69fc31ab36ef6.. id=4175412201971eee.. (record decodes)
+
+== T4: key-origin alias on the draft's own sample key ==
+  wpkh([d34db33f/84h/1h/0h]0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#8h9uj9zk
+    Core: OK canonical=wpkh([d34db33f/84h/1h/0h]0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#8h9uj9zk
+    address=['bcrt1qw508d6qejxtdg4y5r3zarvary0c5xw7kygt080'] (sample receive address=['bcrt1qw508d6qejxtdg4y5r3zarvary0c5xw7kygt080'])
+    as (receive=sample, change=alias): epoch.py ACCEPTS pair: policy=ae6123e7dfc6de05.. id=3036577efedced79.. (record decodes)
+
+== T5: child-xpub alias (the case BIP 388 warns about) ==
+  receive: wpkh(tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/0/*)#tvhn3pye
+  change:  wpkh(tpubDFSzKAT8v5N65pdvCEafkDH5i3PGyH9QKAB9LowZsHzakdTNRrD7bdrMMcTfvAJx5QLE3o2baSywXS5pMwgnhim2DnRm2NfkrqjdAoppyZy/*)#rtj52kxy
+    Core: OK canonical=wpkh(tpubDFSzKAT8v5N6
+    derived addresses 0..2 identical: True  ['bcrt1qjke3yzvll02r3u4j9l5aayku66c559jnwtvp9y', 'bcrt1qcv2kc6sd7lq4syf5wn70tsw3thw22drpfqc8zs', 'bcrt1qjmjhxkqn0e2ul4kf0jqy24zs74p8fgphhwtw07']
+    epoch.py ACCEPTS pair: policy=a9eac67524766780.. id=07d89e6605ec0094.. (record decodes)
+
+== T6: one BIP 389 multipath descriptor already yields the ordered receive/change pair ==
+  wpkh([b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/<0;1>/*)#jht9mk39
+    Core: OK canonical=wpkh([b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/0/*)#csa7j9hf
+      multipath_expansion[0]=wpkh([b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/0/*)#csa7j9hf
+      multipath_expansion[1]=wpkh([b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/1/*)#fycl0s83
+
+== T8: BIP 389 alone does not guarantee disjoint receive/change (same xpub, swapped tuples, sortedmulti) ==
+  wsh(sortedmulti(2,[b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/<0;1>/*,[b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/<1;0>/*))#up9nq9hh
+    Core: OK
+      multipath_expansion[0]=wsh(sortedmulti(2,[b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/0/*,[b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/1/*))#ac3c4tey
+      multipath_expansion[1]=wsh(sortedmulti(2,[b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/1/*,[b5c8b50b/84h/1h/0h]tpubDCoLvGXsk2qCnkwAsjWWMXo53Y9TF321VtuNUNnnuMrAGHeF3XsmUPd7btv53DCuRDugZ4HsXaMjwDsCwYjQ8PXPkHgHJQYpp1x2oGsExSU/0/*))#5se2ae9e
+    derived addresses 0..2 identical: True  ['bcrt1qq935z0zn9yj3nk5hmdut6ugkvtxn4a2uk3lk9tjvfrltletsq2nsy03psn', 'bcrt1q5ffzz7jeuwq5vlj8d9643g4pa6lssgett7e9fludp53k0tu7fhxqpvh8a5', 'bcrt1q2lpv68gwc8ufl5llu826j7dmg35zzhdrwklkl2kevfd0u3vwjtyqf2l4uv']
+    epoch.py ACCEPTS pair: policy=080c39020b4ec93d.. id=3a79784584b8dc3b.. (record decodes)
+
+== T9: extended-key version bytes are network-specific (mainnet xpub on a regtest node) ==
+  wpkh([deadbeef/84h/0h/0h]xpub6ERApfZwUNrhLCkDtcHTcxd75RbzS1ed54G1LkBUHQVHQKqhMkhgbmJbZRkrgZw4koxb5JaHWkY4ALHY2grBGRjaDMzQLcgJvLJuZZvRcEL/0/*)#kf3v6fpx
+    descsum_check=True Core: REJECT (wpkh(): key 'xpub6ERApfZwUNrhLCkDtcHTcxd75RbzS1ed54G1LkBUHQVHQKqhMkhgbmJbZRkrgZw4koxb5JaHW)
+    with the regtest genesis in the record: epoch.py ACCEPTS pair: policy=e8bd5bb7186e313c.. id=dc8e90d4cbc3539a.. (record decodes)
+
+== T7: BIP 393 annotated descriptor (test vector from the BIP) ==
+  wpkh(0260b2003c386519fc9eadf2b5cf124dd8eea4c4e68d5e154050a9346ea98ce600)?bh=150000#8kehtsrj
+    descsum_check=True Core: REJECT ('wpkh(0260b2003c386519fc9eadf2b5cf124dd8eea4c4e68d5e154050a9346ea98ce600)?bh=150000' is no)
+    as receive with the sample change: epoch.py ACCEPTS pair: policy=4e4327d77331aec7.. id=9a8c9534b5bce074.. (record decodes)

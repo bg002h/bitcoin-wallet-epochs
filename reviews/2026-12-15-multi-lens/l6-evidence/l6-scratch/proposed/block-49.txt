@@ -1,0 +1,8 @@
+```
+T(t, x)  = SHA256(SHA256(t) ||
+                  SHA256(t) || x)
+frame(x) = uint16(len(x)) || x
+policy   = T(
+  "WalletEpoch/Descriptors",
+  frame(receive) || frame(change))
+```

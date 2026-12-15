@@ -1,0 +1,32 @@
+--- a/bip-XXXX/test_epoch.py
++++ b/bip-XXXX/test_epoch.py
+@@ -11,7 +11,7 @@
+ A, B, LARGE = [Epoch.decode(bytes.fromhex(v["wire"])) for v in GOOD]
+ H = 904_320
+ NEXT = H + 144
+-BOUNDS = dict(exclusive=True, scheme_permits=True, device_lost=False)
++BOUNDS = dict(exclusive=True, scheme_permits=True, single_schedule=True, device_lost=False)
+ 
+ 
+ class Wire(unittest.TestCase):
+@@ -116,6 +116,20 @@
+         self.assertEqual(A.reserve(H, unsafe), old)
+         self.assertGreater(A.recover(H, **BOUNDS), old[0])
+ 
++    def test_stale_cursor_restore(self):
++        # A restored backup supplies an old cursor. The pure transition hands
++        # out the SAME range again. Only a durable, rollback-proof cursor
++        # outside this function prevents that.
++        self.assertEqual(A.reserve(H, 31, 2), A.reserve(H, 31, 2))
++
++    def test_successor_schedule(self):
++        # The key served epoch 7 up to cursor 34. A successor keeps the key but
++        # starts later. Its ceiling at an honest bound is below used indices.
++        successor = replace(A, epoch=A.epoch + 1, start=904_400)
++        self.assertLess(successor.ceiling(904_400), 34)
++        with self.assertRaises(ValueError):
++            successor.recover(904_400, **{**BOUNDS, "single_schedule": False})
++
+     def test_small_domains(self):
+         for size in range(1, 10):
+             for r in range(1, size + 1):

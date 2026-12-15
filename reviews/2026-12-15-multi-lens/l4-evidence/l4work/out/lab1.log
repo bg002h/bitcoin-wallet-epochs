@@ -1,0 +1,39 @@
+version: /Satoshi:31.1.0/
+tip height H=130 tip.time=1700078000 MTP(tip)=1700075000 (tip.time-MTP=3000s) mocktime(now)=1700078000
+
+== A: nLockTime, height-based (candidate height = H+1) ==
+  nLockTime=H                                      -> [{'allowed': True, 'fee_btc': 1e-05}]
+  nLockTime=H+1                                    -> [{'allowed': False, 'reject-reason': 'non-final'}]
+  nLockTime=H+1 but every nSequence=0xffffffff     -> [{'allowed': True, 'fee_btc': 1e-05}]
+
+== B: nLockTime, time-based (reference = MTP of the tip) ==
+  nLockTime=MTP-1                                                        -> [{'allowed': True, 'fee_btc': 1e-05}]
+  nLockTime=MTP                                                          -> [{'allowed': False, 'reject-reason': 'non-final'}]
+  nLockTime=tip.time-1 (already 'in the past' by tip time and by clock)  -> [{'allowed': False, 'reject-reason': 'non-final'}]
+
+== C: BIP 68 height-based relative lock on a coin confirmed at height h ==
+  coin height h=3, confirmations=128, candidate height H+1=131
+  nSequence=128   (h+n = H+1)              -> [{'allowed': True, 'fee_btc': 1e-05}]
+  nSequence=129   (h+n = H+2)              -> [{'allowed': False, 'reject-reason': 'non-BIP68-final'}]
+
+== D: BIP 68 time-based relative lock (512 s units) ==
+  coin height h=4: MTP(h-1)=1700001200, block(h).time=1700002400; MTP(tip)=1700075000, tip.time=1700078000
+  MTP(tip)-MTP(h-1)=73800s  tip.time-block(h).time=75600s  -> largest satisfied k = 144 (73728s)
+  k=144 (73728s): by 'tip.time - coin block time' satisfied     -> [{'allowed': True, 'fee_btc': 1e-05}]
+  k=145 (74240s): by 'tip.time - coin block time' satisfied     -> [{'allowed': False, 'reject-reason': 'non-BIP68-final'}]
+
+== E: input created by an unconfirmed parent ==
+  gettxout(parent output) at the tip      -> None
+  child alone (parent not known to node)  -> [{'allowed': False, 'reject-reason': 'missing-inputs'}]
+  package [parent, child]                 -> [{'allowed': True, 'fee_btc': 1e-05}, {'allowed': True, 'fee_btc': 1e-05}]
+  child after parent entered the mempool  -> [{'allowed': True, 'fee_btc': 1e-05}]
+  after one block (height 131): parent blockheight=131 child blockheight=131 (same block)
+
+== F: coinbase maturity (100 blocks) ==
+  coinbase of height 81: gettxout -> confirmations=51 coinbase=True value=50.0 (present in the UTXO set)
+  signed complete=True; spend at candidate height 132 -> [{'allowed': False, 'reject-reason': 'bad-txns-premature-spend-of-coinbase'}]
+
+== G: zero-fee transaction: relay policy vs block validity ==
+  fee = 0: testmempoolaccept -> [{'allowed': False, 'reject-reason': 'min relay fee not met'}]
+  generateblock with the same raw transaction -> {'hash': '7ec1a16a328ff60a589c142cde07bcb6e963766042afd2363b52ae7351ff80f5'}
+  block height 132 contains txid: True

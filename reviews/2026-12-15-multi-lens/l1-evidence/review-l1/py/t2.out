@@ -1,0 +1,17 @@
+record: start=900000 period=4294967295 initial=4 rate=1 last=65535 recovery=1; decode(encode) round-trips
+admitted height H=904320: credit interval index 0, interval = [900000, 4295867294]
+upper end 4295867294 > 2^32-1 (4294967295): True
+X.reserve(904320, 0, 3) -> (0, 3); used [0, 1, 2]
+cursor lost; recovery with the stored 'upper end of the admitted interval':
+  not truncated (4295867294): ValueError(integer range)   [fails closed]
+  reading (a) clamp  -> U=4294967295: recover -> 4; used indices at or above it: []
+  reading (b) low 32 bits -> U=899998 (below start 900000: True): recover -> 0; used indices at or above it: [0, 1, 2]
+  X.reserve(904320, 0, 1) -> (0, 1); index 0 already used: True   <-- REUSE
+
+which schedules reach this: interval 0 ends above 2^32-1 exactly when start + period - 1 > 2^32-1
+  start=900000 period=4294967295: interval 0 ends at 4295867294: above the 32-bit range
+  start=900000 period=4294067295: interval 0 ends at 4294967294: within the 32-bit range
+  start=900000 period=4294067296: interval 0 ends at 4294967295: within the 32-bit range
+  start=0 period=4294967295: interval 0 ends at 4294967294: within the 32-bit range
+  start=1 period=4294967295: interval 0 ends at 4294967295: within the 32-bit range
+  start=900000 period=2147483648: interval 0 ends at 2148383647: within the 32-bit range

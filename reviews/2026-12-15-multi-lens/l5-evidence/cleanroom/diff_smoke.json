@@ -1,0 +1,123 @@
+{
+ "base_seed": 11,
+ "categories": {
+  "bitflip": 250,
+  "bitflip-recheck": 235,
+  "multi-fault": 599,
+  "random-bytes": 129,
+  "raw-random-fields": 1134,
+  "single-fault": 1896,
+  "valid": 1757
+ },
+ "disagreements": [],
+ "per_worker": 3000,
+ "rejection_matrix": {
+  "POLICY descriptor-charset | UnicodeEncodeError:'ascii' codec can't enco": 23,
+  "POLICY descriptor-charset | ValueError:descriptor framing": 48,
+  "POLICY descriptor-charset | ValueError:same descriptor": 2,
+  "POLICY descriptor-equal | ValueError:same descriptor": 16,
+  "POLICY descriptor-length | ValueError:descriptor framing": 23,
+  "POLICY ok | ok": 188,
+  "check | checksum": 570,
+  "check | integer range": 83,
+  "check | unsupported version or reserved byte": 24,
+  "depth | integer range": 196,
+  "initial | integer range": 308,
+  "length | record length": 419,
+  "magic | unsupported version or reserved byte": 382,
+  "max_debit | integer range": 356,
+  "period | integer range": 187,
+  "rate | integer range": 236,
+  "recovery | integer range": 580,
+  "reserved | unsupported version or reserved byte": 375,
+  "version | unsupported version or reserved byte": 263
+ },
+ "seconds": 0.4,
+ "single_fault": {
+  "check-flip": [
+   109,
+   109
+  ],
+  "check-rand": [
+   112,
+   112
+  ],
+  "check-zero": [
+   129,
+   129
+  ],
+  "debit>max": [
+   86,
+   86
+  ],
+  "depth0": [
+   103,
+   103
+  ],
+  "initial0": [
+   102,
+   102
+  ],
+  "initial>N": [
+   122,
+   122
+  ],
+  "len-long": [
+   144,
+   144
+  ],
+  "len-rand": [
+   108,
+   108
+  ],
+  "len-short": [
+   117,
+   117
+  ],
+  "magic": [
+   104,
+   104
+  ],
+  "period0": [
+   120,
+   120
+  ],
+  "rate0": [
+   101,
+   101
+  ],
+  "rate>N": [
+   114,
+   114
+  ],
+  "recovery": [
+   102,
+   102
+  ],
+  "reserved": [
+   112,
+   112
+  ],
+  "version": [
+   111,
+   111
+  ]
+ },
+ "totals": {
+  "ceiling_cases": 46280,
+  "ceiling_max_when_n_2_64": 188192448821028984,
+  "ceiling_n_2_64": 589,
+  "ceiling_rejected_heights": 13086,
+  "ceiling_saturated": 11900,
+  "debit_cases": 4042,
+  "debit_range_divergence": 564,
+  "decode_accept": 2021,
+  "decode_cases": 6000,
+  "decode_reject": 3979,
+  "encode_cases": 1500,
+  "policy_accept": 188,
+  "policy_cases": 300,
+  "policy_strict_divergence": 173
+ },
+ "workers": 2
+}

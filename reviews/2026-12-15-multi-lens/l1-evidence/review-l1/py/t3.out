@@ -1,0 +1,34 @@
+(1a) one entry disappears; a missing entry is read as a never-used key
+  child 0: sign 3 slots at 904320 -> (0, 3); child 1: sign 1 slot at 904320 -> (0, 1)
+  cursor store loses the entry of child 0; protected bound survives: 904320
+  next request for child 0 at 904464: (0, 1)
+  next request for child 1 at 904464: (1, 2)
+  next request for child 2 at 904464: (0, 1)
+  indices signed twice: {'child 0': [0]}   <-- REUSE
+
+(1b) one entry disappears; protected evidence says child 0 was initialized, so its cursor is lost
+  child 0: sign 3 slots at 904320 -> (0, 3); child 1: sign 1 slot at 904320 -> (0, 1)
+  cursor store loses the entry of child 0; protected bound survives: 904320
+  next request for child 0 at 904464: refused (cursor lost, no cut performed)
+  next request for child 1 at 904464: (1, 2)
+  next request for child 2 at 904464: (0, 1)
+  indices signed twice: none
+
+(2a) whole store lost; cut written for the key in the request being signed (child 1); other missing keys read as never used
+  child 0: sign 3 slots at 904320 -> (0, 3); child 1: sign 1 slot at 904320 -> (0, 1)
+  cursor store loses every entry; protected bound survives: 904320
+  mode 1 cut, cursor := C(U) = 34, written for children [1]
+  next request for child 0 at 904464: (0, 1)
+  next request for child 1 at 904464: (34, 35)
+  next request for child 2 at 904464: (0, 1)
+  indices signed twice: {'child 0': [0]}   <-- REUSE
+
+(2b) whole store lost; cut writes a protected floor for every key at or below the highest initialized child
+  child 0: sign 3 slots at 904320 -> (0, 3); child 1: sign 1 slot at 904320 -> (0, 1)
+  cursor store loses every entry; protected bound survives: 904320
+  mode 1 cut, cursor := C(U) = 34, written for children []
+  next request for child 0 at 904464: (34, 35)
+  next request for child 1 at 904464: (34, 35)
+  next request for child 2 at 904464: (0, 1)
+  indices signed twice: none
+

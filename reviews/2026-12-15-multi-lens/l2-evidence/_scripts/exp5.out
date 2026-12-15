@@ -1,0 +1,10 @@
+1. The recovery byte is part of the registered identity
+   recovery byte 0: decodes, identifier 855b6915efda54a2...
+   recovery byte 1: decodes, identifier 44ec834916dd5a11...
+2. Mode 1 record: the outcome is set by caller-supplied flags
+   scheme_permits=True,  device_lost=False                    -> 34
+   scheme_permits=False, device_lost=False                    -> refused: no stateful recovery
+   scheme_permits=True,  device_lost=True                     -> refused: new seed required
+3. Mode 0 record
+   scheme_permits=True,  device_lost=False                    -> refused: no stateful recovery
+   scheme_permits=True,  device_lost=True                     -> refused: new seed required

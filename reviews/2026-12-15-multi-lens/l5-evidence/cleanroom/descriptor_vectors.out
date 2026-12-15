@@ -1,0 +1,17 @@
+| # | descriptor pair | L43 rule violated | reference `descriptors()` | byte rules + BIP 380 checksum | byte rules only |
+|---:|---|---|---|---|---|
+| 0 | valid pair longer than 255 bytes each (376 and 376) | none | accept 5d4276dd4841c727 | accept 5d4276dd4841c727 | accept 5d4276dd4841c727 |
+| 1 | empty receive | length 1..65535 | reject (descriptor framing) | reject (descriptor-length) | reject (descriptor-length) |
+| 2 | receive of 65536 bytes | length 1..65535 | reject (descriptor framing) | reject (descriptor-length) | reject (descriptor-length) |
+| 3 | receive of 65535 bytes, no checksum | valid checksum | accept 07dd382530c0bb04 | reject (descriptor-checksum) | accept 07dd382530c0bb04 |
+| 4 | space in receive | bytes 0x21..0x7e | reject (descriptor framing) | reject (descriptor-charset) | reject (descriptor-charset) |
+| 5 | byte 0x7f in receive | bytes 0x21..0x7e | reject (descriptor framing) | reject (descriptor-charset) | reject (descriptor-charset) |
+| 6 | non-ASCII in receive | bytes 0x21..0x7e | reject ('ascii' codec can't encode c) | reject (descriptor-charset) | reject (descriptor-charset) |
+| 7 | identical pair | receive and change differ | reject (same descriptor) | reject (descriptor-equal) | reject (descriptor-equal) |
+| 8 | receive without checksum | valid checksum | accept b24ac4dd17798b4f | reject (descriptor-checksum) | accept b24ac4dd17798b4f |
+| 9 | receive with a wrong checksum | valid checksum | accept b3b0ec83986f831c | reject (descriptor-checksum) | accept b3b0ec83986f831c |
+| 10 | receive with a BIP 393 annotation, checksum valid | no annotations | accept 4e4327d77331aec7 | accept 4e4327d77331aec7 | accept 4e4327d77331aec7 |
+| 11 | receive with an extended private key, checksum valid | no private keys | accept b1423beb5b7c15ff | accept b1423beb5b7c15ff | accept b1423beb5b7c15ff |
+
+long receive: wsh(sortedmulti(2,xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8/0/*,xpub68Gmy5EdvgibQVfPdqkBBCHxA5htiqg55crXYuXoQRKfDBFA1WEjWgP6LHhwBZeNK1VTsfTFUHCdrfp1bgwQ9xv5ski8PX9rL2dZXvgGDnw/0/*,xpub6ASuArnXKPbfEwhqN6e3mwBcDTgzisQN1wXN9BJcM47sSikHjJf3UFHKkNAWbWMiGj7Wf5uMash7SyYq527Hqck2AxYysAA7xmALppuCkwQ/0/*))#mwez7kx8
+long change : wsh(sortedmulti(2,xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8/1/*,xpub68Gmy5EdvgibQVfPdqkBBCHxA5htiqg55crXYuXoQRKfDBFA1WEjWgP6LHhwBZeNK1VTsfTFUHCdrfp1bgwQ9xv5ski8PX9rL2dZXvgGDnw/1/*,xpub6ASuArnXKPbfEwhqN6e3mwBcDTgzisQN1wXN9BJcM47sSikHjJf3UFHKkNAWbWMiGj7Wf5uMash7SyYq527Hqck2AxYysAA7xmALppuCkwQ/1/*))#rwk692sc

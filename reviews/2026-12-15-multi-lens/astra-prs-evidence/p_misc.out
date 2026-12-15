@@ -1,0 +1,29 @@
+== l1-safety-3: 'truncated to the height range' (PR #2 line 165, unchanged wording) ==
+upper end of the first credit interval: 4295867294 (above 2^32 - 1)
+   U as computed          = 4295867294: cut refused (integer range)
+   U clamped to 2^32 - 1  = 4294967295: cut 4
+   U low 32 bits          =     899998: cut 0
+
+== a SHRINCS-shaped key with four slots: exhaustion, retirement and what the reference still answers ==
+four reservations made; cursor 4 = N; fifth reservation: refused (insufficient signing slots)
+recover() with the surviving binding: refused (exhausted) -> draft line 232: 'the caller must persist retirement'
+retired binding, reserve(): refused (missing or conflicting authority)
+retired binding, recover(): refused (missing or conflicting authority)
+missing binding, reserve(): refused (missing or conflicting authority)
+payment policy for a 200,000 sat payment, no binding consulted: debit() -> 200000
+functions of the reference that take a binding: ['check_binding', 'recover', 'reserve']
+
+== a crash between the two writes of step 3, cursor written first ==
+reserve at 904320 from cursor 33: successor 34, bound to write 904320
+cursor 34 is written, power fails, the bound write is lost (U stays 904176 with C(U) = 33 )
+   after restart, reserve at     904320 from the intact cursor 34: refused (insufficient signing slots)
+   after restart, reserve at     904464 from the intact cursor 34: refused (cursor contradicts protected bound)
+   after restart, reserve at     905760 from the intact cursor 34: refused (cursor contradicts protected bound)
+   after restart, reserve at 4294967295 from the intact cursor 34: refused (cursor contradicts protected bound)
+   bound written first instead (U = 904320 , cursor stays 33): reserve at 904320 -> 34
+
+== exceptions of recover(): one type, four meanings ==
+   exhausted (C(U) = N)                : ValueError('exhausted')
+   wrong key_id passed by the caller   : ValueError('missing or conflicting authority')
+   scheme_permits False                : ValueError('no stateful recovery')
+   device_lost True                    : ValueError('new seed required')

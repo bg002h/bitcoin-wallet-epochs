@@ -1,0 +1,10 @@
+| rule removed from `descriptors()` | unmodified suite + published vectors.json |
+|---|---|
+| receive and change may be identical | survives (14 tests OK) |
+| no length rule (empty and >65535 accepted until to_bytes fails) | survives (14 tests OK) |
+| empty descriptor accepted | survives (14 tests OK) |
+| no character rule (space, control and DEL accepted) | survives (14 tests OK) |
+| space accepted (0x20..0x7e) | survives (14 tests OK) |
+| DEL accepted (0x21..0x7f) | survives (14 tests OK) |
+
+descriptor-rule mutants surviving: 6 of 6
