@@ -32,15 +32,25 @@ The words MUST, MUST NOT, SHOULD and MAY have their meanings in [RFC 2119](https
 
 ### Scope and units
 
-An **epoch** is one registered receive/change policy and its signing rules. A wallet can have several independent pools, each with its own sequence of epochs. A **pool** is a named set of registrations that one signer holds for funds with one purpose. The owner names the pool when enrolling a record. Epoch numbers are not compared across pools or across signers. Changing the epoch number gives no authority over previous outputs.
+An **epoch** is one registered receive/change policy and its signing rules. It is a policy generation, not a span of time. A wallet can have several independent pools, each with its own sequence of epochs. A **pool** is a named set of registrations that one signer holds for funds with one purpose. The owner names the pool when enrolling a record. Epoch numbers are not compared across pools or across signers. Changing the epoch number gives no authority over previous outputs.
 
-A **slot** is one index in the one-time signing space of one actual secret key. A key used in several inputs, descriptors, devices, processes or networks still has only one such space. A signer MUST reject conflicting registrations or aliases that could allocate independently from the same space. If the scheme cannot establish the required key identity, the signer MUST decline stateful use.
+A **slot** is one index in the one-time signing space of one actual secret key. A key used in several inputs, descriptors, devices, processes or networks still has only one such space. A signer MUST reject conflicting registrations or aliases that could allocate independently from the same space. It MUST refuse a registration that would give a key it already holds a second cursor. If the scheme cannot establish the required key identity, the signer MUST decline stateful use.
+
+This document covers key types in which each signature uses one index of a one-time space and a repeated index is fatal. It defines no accounting for few-time or budgeted components, whose state is a count of signatures and which may be designed for use from several devices.
 
 The **cursor** of a key is the smallest index that has never been reserved or skipped. A signer MUST NOT decrease the cursor and MUST NOT allocate an index below it. The value one past the last index means exhausted.
 
 A signer MUST keep one cursor for each actual key. A descriptor that derives many keys has many cursors. The binding of a key (see Registration) is also the record that the key has been initialized. The signer MUST durably create it before the first reservation under the key, in storage that does not fail together with the cursor store. For a descriptor that derives many keys, the binding data of the registration and the highest initialized child index are enough: a key above that index has not been used by this signer, and a key at or below it that has no trusted cursor has a lost cursor. A cursor that is missing, unreadable or unauthenticated is a lost cursor. It is never zero. If the record of initialized keys is itself missing or unreadable, every key covered by the registration has a lost cursor.
 
 The allowance is counted separately for each actual key. With a ranged descriptor every derived key is a separate actual key with its own slot space, cursor and ceiling. A pool with K keys can therefore use K times as many indices as the per-key ceiling allows, and this record sets no limit on K. The signer keeps durable state for every derived key it has signed with. The allowance bounds a pool as a whole only when one stateful key controls every output of the pool.
+
+**Signer**: the hardware or software that holds the secret keys, the cursors and the registrations, and that enforces the rules of this document. A **device** is a signer in its own hardware. **Host**: software that prepares transactions and talks to the signer. The signer does not trust it. **Wallet**: the host and its signers together, as the owner sees them. **Owner**: the person who controls the signer.
+
+**Session**: the time during which one signer process holds the only right to reserve slots for a key. It ends at power loss, reset or explicit close.
+
+**Admitted height**: a tip height H that a signer has used in a reservation check `n + k <= C(H)` or as the bound of a recovery cut. **Protected bound**: a value U kept by the signer that never decreases and is at least every admitted height.
+
+**Protected** state is state that stays correct against a party that can read, copy, replace or roll back every store outside the signer's protected memory.
 
 ### Interchange format
 
@@ -205,11 +215,11 @@ When the lost store held several cursors, the cut covers every initialized key w
 
 #### Loss and migration
 
-Where key material may be exposed, a wallet MUST treat that signing material and its synchronized copies as exposed. It MUST provision a fresh independent seed for the replacement, verify its backup, and exclude exposed keys and their descendants from all successor paths, including delayed and change paths. Other independently held co-signers may remain. The wallet MUST verify an owner-controlled spending path on the destination. An epoch change derived solely from an exposed ancestor is insufficient.
+Where key material may be exposed, a wallet MUST treat that signing material and its synchronized copies as exposed. It MUST provision a fresh independent seed for the replacement, have the owner confirm a restore test of the new backup, and exclude exposed keys and their descendants from all successor paths, including delayed and change paths. Other independently held co-signers may remain. The wallet MUST verify an owner-controlled spending path on the destination. An epoch change derived solely from an exposed ancestor is insufficient.
 
-The wallet MUST stop issuing old addresses and track affected receive and change outputs. It MUST report migration per outpoint. A migrated outpoint requires a reviewed transaction consuming that exact outpoint, verified successor destinations for the funds being moved, accounted fees, and at least the greater of the source and destination depth settings in the accepted chain. An unexplained spend is a separate condition. Broadcast alone is pending.
+The wallet MUST stop issuing old addresses and track affected receive and change outputs. It MUST report migration per outpoint. A migrated outpoint requires a transaction the owner approved on the signer and that consumes that exact outpoint, verified successor destinations for the funds being moved, accounted fees, and at least the greater of the source and destination depth settings in the accepted chain. An unexplained spend is a separate condition. Broadcast alone is pending.
 
-The wallet MUST reopen affected status after a reorganization that invalidates those conditions and flag later deposits to retired addresses. It MUST scope any completion statement to its verified inventory. Until the sweep succeeds a competing spend may win. If no usable path remains, the wallet MUST report that fact.
+The wallet MUST reopen affected status after a reorganization that invalidates those conditions and flag later deposits to retired addresses. It MUST scope any completion statement to the outpoints the wallet has found for the registered descriptors up to its scan height. Until the sweep succeeds a competing spend may win. If no usable path remains, the wallet MUST report that fact.
 
 The guarantee is limited to spending the migrated funds on the accepted chain. A lost device can continue creating signatures with its old keys. A successful migration does not remotely erase it.
 

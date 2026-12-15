@@ -10,7 +10,7 @@ A signer produces a partial signature using one-time index 33. Its battery dies 
 
 Now change just one detail. The battery dies immediately before signing. The backup and chain look identical. A wallet that blindly uses 33 again cannot distinguish these histories.
 
-The [draft](bip-XXXX.md) requires durable reservation before signing. A failed attempt may waste a slot. It must never return that slot to the available pool.
+The [draft](bip-XXXX.md) requires durable reservation before signing. A failed attempt may waste a slot. It must never make that slot available again.
 
 ## Can a calendar help?
 
