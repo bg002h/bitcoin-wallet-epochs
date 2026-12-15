@@ -249,6 +249,12 @@ class Signing(unittest.TestCase):
         self.assertEqual(reserve(H, unsafe, binding=stale), old)
         self.assertGreater(A.recover(ORIGINAL, **BOUNDS), old.first)
 
+    def test_stale_cursor_restore(self):
+        # A restored backup supplies an old cursor. The pure transition hands
+        # out the SAME range again. Only a durable, rollback-proof cursor
+        # outside this function prevents that.
+        self.assertEqual(reserve(H, 31, (0, 1)), reserve(H, 31, (0, 1)))
+
     def test_binding_shape(self):
         # A mode 0 record takes a binding without a bound, never one with a bound.
         with self.assertRaises(ValueError):
