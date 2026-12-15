@@ -67,7 +67,7 @@ A signer MUST additionally parse both descriptors under BIP 380 before it author
 
 The ordered pair MUST be supplied at registration. A device MAY retrieve either descriptor from an authenticated local copy. Implementations MUST use the exact exported bytes. They MUST NOT trim, sort, re-spell hardened markers, add or drop key origin information, normalize derivation paths or recompute the checksum. Equivalent scripts can have different registration identifiers.
 
-All integers are unsigned, big-endian. Offsets start at zero. Concatenation is denoted by `||`. For an ASCII tag `t` define
+All integers are unsigned, big-endian. Offsets start at zero. Concatenation is denoted by `||`. T is the tagged hash of [BIP 340](https://bips.dev/340/). For an ASCII tag `t` define
 
 ```
 T(t, x)  = SHA256(SHA256(t) ||
@@ -260,7 +260,7 @@ With 500,000 satoshis of inputs, 250,000 of verified change, a payment of 249,00
 
 ## Rationale and alternatives
 
-**Why a separate record?** [BIP 388](https://bips.dev/388/) addresses wallet policy registration. [Draft BIP 393](https://github.com/bitcoin/bips/blob/master/bip-0393.mediawiki) describes recovery annotations whose unknown keys readers must ignore. Silently ignoring a signing restriction would be unsafe. A separate identifier lets the signing device make support mandatory for an enrolled policy. A conventional descriptor still describes the outputs.
+**Why a separate record?** [BIP 388](https://bips.dev/388/) addresses wallet policy registration. [Draft BIP 393](https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0393.mediawiki) describes recovery annotations whose unknown keys readers must ignore. Silently ignoring a signing restriction would be unsafe. A separate identifier lets the signing device make support mandatory for an enrolled policy. A conventional descriptor still describes the outputs.
 
 **Why count slots?** A transaction cap limits individual debits. Timelocks govern the earliest time a spending path can be used. Neither counts signatures made offline. Even a wallet spending once a year can exceed an annual average in one afternoon. The schedule makes a bound on the one-time indices of each key enforceable by a cooperating signer. It bounds a pool only when the pool has a single stateful key. It counts no signature made through a path that uses no index.
 
@@ -298,7 +298,7 @@ The [Python reference](bip-XXXX/epoch.py) implements the codec, the byte rules a
 
 Call `debit` with all locally classified inputs. For each key with fresh work, pass `reserve` the verified height and the distinct operation numbers from the approved plan. Persist the returned successor and binding before signing. `recover` requires the surviving binding. It raises `Exhausted`, a subclass of `ValueError`, when the cut lands on N. The caller must then persist retirement of stateful use. A retired binding refuses `reserve` and `recover`. The example does not model a stateless operation. The example supplies no validation service, persistent storage or authentication mechanism.
 
-The first record encodes the schedule in the worked example. Its full identifier is `5b9e5ddb639dc831511997f677961a57a1c55965f2d7eda1773b58dec744b0ba`. The trailing check bytes repeat the first four bytes of this value solely for corruption detection.
+For a quick interoperability check, the first record in vectors.json (regtest, epoch 7, debit limit 250,000, depth 6, recovery mode 1, with the two descriptors given there) has identifier `5b9e5ddb639dc831511997f677961a57a1c55965f2d7eda1773b58dec744b0ba`. Its check bytes `5b9e5ddb` are the first four bytes of that identifier and detect only accidental corruption. It encodes the schedule in the worked example and uses mode 1 because the example shows a mode 1 cut.
 
 The [vectors](bip-XXXX/vectors.json) include independent regtest records, malformed encodings, descriptor pairs and ceiling boundaries. Every invalid record except the two length cases is exactly 112 bytes, differs from the first valid record in one field, and carries recomputed check bytes unless the check is the field under test. Each names the single rule it violates. The conventional descriptors exercise the byte format only. They provide no stateful cryptography. Never send funds to these example keys. Numeric fields named `last` and expected ceilings are decimal strings in JSON for exact representation. Each ceiling vector is `[zero-based record index, height, result]`. Each entry of `invalid` has the record in `wire`, the violated `rule` and a free-text `reason`. Each entry of `descriptor_pairs` has a `comment`, `receive` (or `receive_repeat`, a string and the number of times it is repeated, between the optional `receive_prefix` and `receive_suffix`), `change`, the `rule` it violates, the decision of the byte rules in `codec` and, where given, the expected `policy`.
 
@@ -307,12 +307,13 @@ The [tests](bip-XXXX/test_epoch.py) include changed records, missing or retired 
 ## References
 
 * [BIP 65](https://bips.dev/65/), [BIP 68](https://bips.dev/68/), [BIP 112](https://bips.dev/112/) and [BIP 113](https://bips.dev/113/) define the relevant lock semantics.
-* [BIP 174](https://bips.dev/174/) describes the stages of a partially signed Bitcoin transaction. [BIP 382](https://bips.dev/382/) defines the sample descriptor type.
+* [BIP 174](https://bips.dev/174/) describes the roles that handle a partially signed Bitcoin transaction. [BIP 382](https://bips.dev/382/) defines the sample descriptor type.
 * The [Bitcoin developer guide](https://developer.bitcoin.org/devguide/operating_modes.html#simplified-payment-verification-spv) describes the limits of header and inclusion evidence. [Bitcoin Core's finality check](https://github.com/bitcoin/bitcoin/blob/v30.0/src/validation.cpp#L148-L168) shows the candidate height and median-time calculation, and [its lock functions](https://github.com/bitcoin/bitcoin/blob/v30.0/src/consensus/tx_verify.cpp#L17-L110) the absolute and relative lock rules.
 * [RFC 8554, section 9.2](https://www.rfc-editor.org/rfc/rfc8554.html#section-9.2) discusses reliable storage for a related stateful signature scheme.
 * McGrew, Kampanakis, Fluhrer, Gazdag, Butin and Buchmann, [State Management for Hash-Based Signatures](https://eprint.iacr.org/2016/357) (section 5, a state reservation strategy), and the IETF draft [Hash-based Signatures: State and Backup Management](https://www.ietf.org/archive/id/draft-ietf-pquip-hbs-state-04.txt) (section 5.8, time-based state management, and section 5.9, interval-based approaches) describe the reservation of state ahead of use.
 * Bitcoin Core v30.0 defines the [block header fields](https://github.com/bitcoin/bitcoin/blob/v30.0/src/primitives/block.h#L21-L38), [target limit](https://github.com/bitcoin/bitcoin/blob/v30.0/src/pow.cpp#L56-L85), [header timestamp checks](https://github.com/bitcoin/bitcoin/blob/v30.0/src/validation.cpp#L4191-L4210) and [signet configuration](https://github.com/bitcoin/bitcoin/blob/v30.0/src/kernel/chainparams.cpp#L442-L487).
 * [BIP 54](https://bips.dev/54/) describes how timestamps can lower difficulty and proposes the two timestamp rules used under Chain evidence.
+* [BIP 340](https://bips.dev/340/) defines the tagged hash. [BIP 388](https://bips.dev/388/) and [BIP 389](https://bips.dev/389/) define the receive and change pair of a wallet policy. [BIP 325](https://bips.dev/325/) defines the shared signet genesis block. [BIP 341](https://bips.dev/341/) defines a signature hash that commits to all input amounts.
 
 ## Copyright
 
