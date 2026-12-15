@@ -20,7 +20,7 @@ If the **same device** loses its exact cursor but retains the original protected
 
 Three counterexamples narrow the claim.
 
-* A chain reorganization can lower today's height below a height the signer used yesterday.
+* The height a signer is shown today can be lower than a height it used yesterday. The node it asks may be behind, or the chain may have reorganized.
 * Two restored devices can independently choose 34. A verified header cannot decide which one owns the next signature.
 * With 256 slots and four available at the start, the recovery ceiling reaches capacity after 252 intervals. A low-volume signer may still have most slots left, yet the calendar can no longer recover them safely.
 

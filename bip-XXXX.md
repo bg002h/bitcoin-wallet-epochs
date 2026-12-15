@@ -107,7 +107,7 @@ else:
 
 Credit accumulates without a write at each block. The signer's next index advances only by irreversible reservation or the recovery operation below. Unused credit permits bursts. The ceiling limits total allocations since the origin. It does not enforce a rolling spending rate or a minimum delay between two signatures.
 
-Reserving k consecutive slots (k > 0) at cursor n requires `n + k <= C(H)`. It consumes exactly `[n, n+k)`. If a reorganization reduces the ceiling below the current cursor, the signer MUST keep the cursor and suspend further stateful reservations until credit is available. It MUST NOT reinterpret the new chain as evidence that an old signature disappeared.
+Reserving k consecutive slots (k > 0) at cursor n requires `n + k <= C(H)`. It consumes exactly `[n, n+k)`. If the accepted tip height falls so that the ceiling is below the current cursor (a lagging or different node, an invalidated block, or a reorganization onto a branch with more work and fewer blocks), the signer MUST keep the cursor and suspend further stateful reservations until credit is available. It MUST NOT reinterpret the new chain as evidence that an old signature disappeared.
 
 ### Signing and interruption
 
@@ -196,11 +196,11 @@ A savings pool starts at height 900,000 with four credits, adds one every 144 bl
 | 904,320 | 34 | At cursor 31, reserve 31 and 32 for two inputs. Persist 33. |
 | 904,320 | 34 | Power fails before the PSBT returns. Only 33 remains available now. |
 | 904,320 | 34 | A new signing attempt consumes 33. Persist 34. |
-| 904,319 | 33 | A reorganization reduces credit. Keep cursor 34 and protected height at least 904,320. |
+| 904,319 | 33 | The accepted tip drops one block: the signer now asks a node that is one block behind. Keep cursor 34 and protected height at least 904,320. |
 | 904,463 | 34 | No further credit yet. |
 | 904,464 | 35 | Index 34 becomes eligible. |
 
-If the cursor alone was lost after the fourth row, an eligible mode 1 signer retaining the original protected binding and U = 904,320 would also restart at 34. Using the reorganized tip 904,319 instead would repeat index 33. Keeping U but changing the period to 1,440 would give a cut of 7. The identifier mismatch requires refusal before computing that cut. Losing the device requires a new seed in either mode.
+If the cursor alone was lost after the fourth row, an eligible mode 1 signer retaining the original protected binding and U = 904,320 would also restart at 34. Using the lower tip 904,319 instead would set the cursor to 33, and the next reservation would repeat index 33. Keeping U but changing the period to 1,440 would give a cut of 7. The identifier mismatch requires refusal before computing that cut. Losing the device requires a new seed in either mode.
 
 With 500,000 satoshis of inputs, 250,000 of verified change, a payment of 249,000 and a fee of 1,000, debit is 250,000. A cap of 250,000 permits that payment. Increasing the fee by one satoshi at the expense of change exceeds the cap.
 
@@ -223,7 +223,7 @@ With 500,000 satoshis of inputs, 250,000 of verified change, a payment of 249,00
 * An implementation must account for cloned sessions, rollback of host files, ambiguous storage failures, loss of power after allocation, and signing from multiple devices. The wire format provides no durable storage or mutual exclusion.
 * Only devices enforcing the policy are constrained by it. Another holder of the seed may ignore device policy. The debit cap is per transaction, with no aggregate value or velocity guarantee. A time lock does not expire another spending path.
 * The record, descriptors and identifiers can correlate addresses, reveal holdings and disclose recovery plans. The schedule, debit cap and migration depth are plaintext, revealing policy choices even before a payment. Exchange them privately. Do not publish them on chain. The four check bytes detect accidental corruption. They cannot authenticate a record.
-* An accepted inflated height can release credit early and raise the protected recovery bound permanently. A later cut may forfeit every remaining index. A lower tip can also be an honest reorganization. Keep the historical bound separate from current eligibility.
+* An accepted inflated height can release credit early and raise the protected recovery bound permanently. A later cut may forfeit every remaining index. A lower tip can be honest: a different or lagging node, an invalidated block or, across a difficulty adjustment, a branch with more work and fewer blocks. Keep the historical bound separate from current eligibility.
 * Repeated interruptions after approval can consume capacity even with exact batch sizing. A signer SHOULD surface abandoned reservations to the owner before retrying. They cannot be reclaimed.
 * Manufactured headers require work on mainnet. Difficulty can change, subject to the network target limit, so header count alone cannot price that work. Timestamps that pass the median and future-time checks still let a forged chain lower its difficulty at every retarget, so those checks alone do not price it either. A verifier without a trusted time reference cannot apply the future-time check at all. An authentic but incomplete prefix can be supplied at negligible cost. A fixed fiat threshold cannot replace validation or freshness checks.
 * Choosing a short credit interval can exhaust the usefulness of mode 1 recovery long before the signer consumes its capacity. A saturated ceiling does not by itself exhaust an intact cursor.

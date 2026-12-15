@@ -190,8 +190,9 @@ class Signing(unittest.TestCase):
         self.assertEqual(starts, [34, 34])
 
     def test_understated_high_water_mark(self):
-        # An old signer saw H. A later reorg shows H - 1. Omitting the high
-        # water mark would let the replacement allocate the same slot.
+        # An old signer saw H. A later view shows H - 1, from a node that is one
+        # block behind. Omitting the high water mark would let the replacement
+        # allocate the same slot.
         old = reserve(H, 33)
         stale = enrolled(A, H - 1)
         unsafe = A.recover(stale, **BOUNDS)
