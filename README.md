@@ -28,15 +28,15 @@ The [reference codec](bip-XXXX/epoch.py) uses only the Python standard library. 
 python3 -B bip-XXXX/test_epoch.py -v
 ```
 
-The [Lean model](bip-XXXX/Epoch.lean) has no dependencies beyond Lean 4.36.0 and its standard library. Run the following commands from the repository root in a disposable checkout.
+The [Lean model](bip-XXXX/Epoch.lean) has no dependencies beyond Lean 4.36.0 and its standard library. Run the following command from the repository root in a disposable checkout.
 
 ```sh
-cd bip-XXXX
-lean -DwarningAsError=true -o Epoch.olean Epoch.lean
+cd bip-XXXX && rm -f Epoch.olean &&
+lean -DwarningAsError=true -o Epoch.olean Epoch.lean &&
 LEAN_PATH=. leanchecker --verbose Epoch
 ```
 
-The proof establishes index ordering and checks recovery against the enrolled identity in a serialized model. The [transition examples](bip-XXXX/test_epoch.py) use a synthetic protected binding, verified input classifications and an approved signing plan. None of the code authenticates a node, provides protected storage, generates signatures or parses descriptors beyond their byte rules and checksum. The conventional public keys in the codec vectors are well known. **Never send funds to them.**
+The proof establishes index ordering in a serialized model. The model's cut compares the enrolled key, network, record and status with the request. The ordering result rests on the record alone: the model has one history, so key and network cannot matter in it. The [transition examples](bip-XXXX/test_epoch.py) use a synthetic protected binding, verified input classifications and an approved signing plan. None of the code authenticates a node, provides protected storage, generates signatures or parses descriptors beyond their byte rules and checksum. The conventional public keys in the codec vectors are well known. **Never send funds to them.**
 
 ## Review
 

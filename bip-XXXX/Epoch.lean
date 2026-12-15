@@ -1,4 +1,3 @@
-import Std
 namespace Epoch
 
 /-- Mathematical arithmetic, including the successor of a 64-bit maximum. -/
@@ -65,6 +64,15 @@ theorem mustWait (s : Schedule) {u now : Nat}
   intro no
   exact Nat.not_lt_of_ge (monotone s no) canCommit
 
+/-- After a cut at `u` the next index is `bound s u`, and a commit at height
+    `h` needs `bound s u < bound s h`. So no commit is possible at any
+    height at or below the cut. This ties `mustWait` to a history. -/
+theorem noCommitAtOrBelowCut (s : Schedule) {u h : Nat} (hu : h ≤ u) :
+    ¬ (bound s u < bound s h) := by
+  intro canCommit
+  have := mustWait s canCommit
+  omega
+
 /-- Abstract identities. The protected entry comes from the signer, not the
     request. The schedule lookup assumes one schedule per authenticated ID. -/
 structure Binding where
@@ -113,5 +121,6 @@ example : bound (schedules 1) 904320 = 7 ∧
 #print axioms monotone
 #print axioms invariant
 #print axioms mustWait
+#print axioms noCommitAtOrBelowCut
 #print axioms checkedCutSafe
 end Epoch
