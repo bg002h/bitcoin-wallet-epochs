@@ -20,11 +20,13 @@ This is a wallet interoperability proposal. It changes no consensus rule, adds n
 
 ## Motivation
 
-A wallet signs a payment, loses power before returning the partially signed transaction, and reopens from yesterday's backup. The blockchain looks exactly as it would if the user had never signed. For a scheme with one-time signing keys, the two histories require different treatment.
+A wallet signs a payment, loses power before returning the partially signed transaction, and reopens from yesterday's backup. The blockchain looks exactly as it would if the user had never signed. For a scheme with one-time signing keys the two histories differ in what may be signed next, and chain data cannot tell them apart. A signer therefore has to treat the index as used in both.
 
 A second problem arises when a wallet has several pools of funds. Everyday spending, scheduled savings and long-term inheritance can have very different demands for signatures. A single transaction may need multiple signatures. Replacements and abandoned attempts consume capacity even when no bitcoin moves.
 
-Wallets should be able to exchange the rules for these pools, recognize an incompatible restore, and explain what remains spendable. Reviewers comparing post-quantum proposals also need to know how each proposal behaves when the state normally used for smaller signatures disappears.
+A schedule tied to block height serves two purposes. It rations the one-time capacity of a key, so that a faulty or hostile host cannot use it up at once. And every index used so far lies below the ceiling of some past height, so a signer that still holds an upper bound on those heights can skip every used index after losing its exact cursor.
+
+Wallets should be able to exchange the rules for these pools, recognize a restore that does not match the registered record (see Registration), and report what remains spendable and by which path (see Recovery, and Loss and migration). Reviewers comparing post-quantum proposals also need to know how each proposal behaves when the state normally used for smaller signatures disappears.
 
 ## Specification
 
