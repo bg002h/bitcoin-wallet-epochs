@@ -42,4 +42,6 @@ The proof establishes index ordering in a serialized model. The model's cut comp
 
 [Open an issue](https://github.com/bg002h/bitcoin-wallet-epochs/issues) with a proposed rule, a reproducible counterexample using synthetic data, or an alternative encoding. Please keep seed words, descriptors from real wallets, PSBTs and wallet identifiers private.
 
-Prepared by bg002h with AI assistance from Codex (Astra 6.3 daybreak blue). [BSD 2-Clause](LICENSE).
+The record of the first multi-lens review, with its reports, briefs and evidence, is in [reviews/2026-12-15-multi-lens](reviews/2026-12-15-multi-lens/README.md).
+
+Prepared by bg002h with AI assistance from Codex (Astra 6.3 daybreak blue) and Claude Code (Claude Fable 5.2). [BSD 2-Clause](LICENSE).
