@@ -38,6 +38,8 @@ A **slot** is one index in the one-time signing space of one actual secret key. 
 
 The **cursor** is the smallest index still eligible for reservation. Indices below it can never be allocated again. The value one past the last index means exhausted.
 
+A signer MUST keep one cursor for each actual key. A descriptor that derives many keys has many cursors. The binding of a key (see Registration) is also the record that the key has been initialized. The signer MUST durably create it before the first reservation under the key, in storage that does not fail together with the cursor store. For a descriptor that derives many keys, the binding data of the registration and the highest initialized child index are enough: a key above that index has not been used by this signer, and a key at or below it that has no trusted cursor has a lost cursor. A cursor that is missing, unreadable or unauthenticated is a lost cursor. It is never zero. If the record of initialized keys is itself missing or unreadable, every key covered by the registration has a lost cursor.
+
 ### Interchange format
 
 An export consists of the record and the exact public receive and change descriptors, in that order. The three items may travel separately. Each descriptor MUST be a supported [BIP 380](https://bips.dev/380/) output descriptor including its valid eight-character checksum. Version 1 accepts printable non-space ASCII bytes `0x21` through `0x7e`, with no annotations or private keys. Each string is 1 through 65,535 bytes. Receive and change MUST differ. Signers MUST validate descriptor semantics and ensure unambiguous change classification before authorizing the policy.
@@ -152,7 +154,7 @@ Exporters SHOULD select mode 0 by default. The mode byte is always present. Both
 | Event | Required action |
 |---|---|
 | Restart with intact, trusted state and exclusive control | Discard interrupted work and continue at the committed cursor. |
-| Lost or untrusted cursor, device still controlled | Mode 0 disables stateful use of the affected key. Mode 1 permits the procedure below only if all conditions hold. |
+| Lost or untrusted cursor, device still controlled | Mode 0 disables stateful use of every key whose cursor is lost. Mode 1 permits the procedure below only if all conditions hold. |
 | Exhaustion | Retire stateful use of that key. Never wrap, decrease or reset the cursor. |
 | Lost or potentially copied signing device | Require a new independent seed and migration. Neither mode authorizes restoration of the old stateful signing space. |
 
@@ -173,6 +175,8 @@ The signer MUST protect the binding and U as one consistent per-key state, indep
 For example, a controller that cannot be cloned can persist the key identity, network context, full record identifier, active status and maximum admitted height together. Before releasing any slots it can raise U to the last height of the admitted credit interval, or to 4,294,967,295 if that height is larger. It never reduces the value modulo 2^32. This precommitment only bounds a future cut. It grants no additional signing credit and reserves no extra slots. A height alone is not a bound on indices: the same height gives a lower ceiling under a record with a later start, a longer period, a smaller initial value or a smaller rate.
 
 After checking the binding, the signer MUST compute C(U) under that exact record. It MUST refuse the cut if any trusted evidence contradicts the bound, for example a record of a reservation or a cut at a height above U. Otherwise it MUST durably set the cursor to C(U), or to the larger value, not above N, that the key type's descriptor specification requires for alignment, preserving the binding and never decreasing U, before opening the new session. When the new cursor equals N the key is exhausted. Otherwise a subsequent stateful signature requires a height H for which C(H) exceeds the new cursor. The recovery procedure discards unused credit.
+
+When the lost store held several cursors, the cut covers every initialized key whose binding survives. A key whose binding is missing is not recovered. Where one stored U serves several keys, the signer MUST durably set the cursor of every one of them to C(U), for instance by writing C(U) once as a protected floor that each of those keys starts from. A key starts at zero after a cut only if the surviving record shows that it was never initialized.
 
 **Why the cut works.** Every old index i was admitted at some h with `i < C(h)`. Since `h <= U` and C is monotone, `i < C(U)`. Every new index is at least C(U). This argument requires the stated upper bound, one schedule for every old index and for the cut, and serialized ownership. A cut restores no other one-time state the scheme keeps, such as signatures already made by upper-layer keys of a multi-tree scheme. Two copies given the same U can both select C(U). Advancing the clock faster cannot resolve that conflict.
 
