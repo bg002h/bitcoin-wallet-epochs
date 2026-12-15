@@ -14,7 +14,7 @@
 
 This proposal defines a 112-byte record that binds a pair of public Bitcoin output descriptors to a signing policy for one wallet epoch. It specifies how a signer reserves one-time signature indices, how it behaves after an interruption, and when a replacement wallet may report funds as migrated.
 
-The record contains no live signing counter. A block-height schedule can limit how many indices an intact signer may use. Under additional assumptions, that limit also bounds how far a signer must advance after losing its local cursor. Loss of the signing device always requires a new seed under this proposal.
+The record contains no live signing counter. A block-height schedule can limit how many indices an intact signer may use from each key. Under additional assumptions, that limit also bounds how far a signer must advance after losing its local cursor. Loss of the signing device always requires a new seed under this proposal.
 
 This is a wallet interoperability proposal. It changes no consensus rule, adds no signature algorithm and requires no on-chain metadata.
 
@@ -39,6 +39,8 @@ A **slot** is one index in the one-time signing space of one actual secret key. 
 The **cursor** is the smallest index still eligible for reservation. Indices below it can never be allocated again. The value one past the last index means exhausted.
 
 A signer MUST keep one cursor for each actual key. A descriptor that derives many keys has many cursors. The binding of a key (see Registration) is also the record that the key has been initialized. The signer MUST durably create it before the first reservation under the key, in storage that does not fail together with the cursor store. For a descriptor that derives many keys, the binding data of the registration and the highest initialized child index are enough: a key above that index has not been used by this signer, and a key at or below it that has no trusted cursor has a lost cursor. A cursor that is missing, unreadable or unauthenticated is a lost cursor. It is never zero. If the record of initialized keys is itself missing or unreadable, every key covered by the registration has a lost cursor.
+
+The allowance is counted separately for each actual key. With a ranged descriptor every derived key is a separate actual key with its own slot space, cursor and ceiling. A pool with K keys can therefore use K times as many indices as the per-key ceiling allows, and this record sets no limit on K. The signer keeps durable state for every derived key it has signed with. The allowance bounds a pool as a whole only when one stateful key controls every output of the pool.
 
 ### Interchange format
 
@@ -194,7 +196,7 @@ The guarantee is limited to spending the migrated funds on the accepted chain. A
 
 ## Worked example
 
-A savings pool starts at height 900,000 with four credits, adds one every 144 blocks and permits 65,536 indices per key. The heights below count blocks. Their calendar dates are uncertain.
+A savings pool whose outputs all use one stateful key starts at height 900,000 with four credits for that key, adds one every 144 blocks and permits 65,536 indices. The heights below count blocks. Their calendar dates are uncertain.
 
 | Tip height | Ceiling | Event for one key |
 |---:|---:|---|
@@ -214,7 +216,7 @@ With 500,000 satoshis of inputs, 250,000 of verified change, a payment of 249,00
 
 **Why a separate record?** [BIP 388](https://bips.dev/388/) addresses wallet policy registration. [Draft BIP 393](https://github.com/bitcoin/bips/blob/master/bip-0393.mediawiki) describes recovery annotations whose unknown keys readers must ignore. Silently ignoring a signing restriction would be unsafe. A separate identifier lets the signing device make support mandatory for an enrolled policy. A conventional descriptor still describes the outputs.
 
-**Why count slots?** A transaction cap limits individual debits. Timelocks govern the earliest time a spending path can be used. Neither counts signatures made offline. Even a wallet spending once a year can exceed an annual average in one afternoon. The schedule makes the bound enforceable by a cooperating signer.
+**Why count slots?** A transaction cap limits individual debits. Timelocks govern the earliest time a spending path can be used. Neither counts signatures made offline. Even a wallet spending once a year can exceed an annual average in one afternoon. The schedule makes a bound on the one-time indices of each key enforceable by a cooperating signer. It bounds a pool only when the pool has a single stateful key.
 
 **Why retain a protected bound?** Mode 1 supplements an exact cursor with a coarser upper bound that may survive its loss. The trade is lost capacity and possibly a wait for the next interval. The scheme's own state rules take precedence.
 
