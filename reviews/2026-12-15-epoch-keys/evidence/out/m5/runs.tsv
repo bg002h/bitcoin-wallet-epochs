@@ -1,0 +1,574 @@
+C0	benign	holds	48	0
+C0	rollback	FAILS	21	3
+C1	benign	holds	213	0
+C1	forged tip	holds	1044	0
+C1	reorg 1	holds	371	0
+C1	reorg 2	holds	548	0
+C1	rollback	FAILS	26	3
+C1	stale host	holds	219	0
+C1	forged tip + reorg 1	holds	1044	0
+C1	forged tip + reorg 2	holds	1044	0
+C1	stale host + forged tip	holds	1056	0
+C1	stale host + reorg 1	holds	381	0
+C1	stale host + reorg 2	holds	560	0
+C1	stale host + forged tip + reorg 1	holds	1056	0
+C1	stale host + forged tip + reorg 2	holds	1056	0
+C1x	benign	holds	501	0
+C1x	forged tip	FAILS	183	3
+C1x	old alive	FAILS	1534	9
+C1x	reorg 1	holds	1047	0
+C1x	reorg 2	FAILS	64	3
+C1x	rollback	FAILS	30	3
+C1x	stale host	FAILS	121	5
+C1x	two live	FAILS	218	5
+C2	benign	holds	114	0
+C2	old alive	holds	664	0
+C2	rng repeat	FAILS	88	4
+C2	rollback	FAILS	23	3
+C2	two live	holds	1104	0
+E0	benign	holds	213	0
+E0	forged tip	holds	1044	0
+E0	reorg 1	holds	371	0
+E0	reorg 2	holds	548	0
+E0	rollback	FAILS	26	3
+E0	stale host	holds	219	0
+E0	forged tip + reorg 1	holds	1044	0
+E0	forged tip + reorg 2	holds	1044	0
+E0	stale host + forged tip	holds	1056	0
+E0	stale host + reorg 1	holds	381	0
+E0	stale host + reorg 2	holds	560	0
+E0	stale host + forged tip + reorg 1	holds	1056	0
+E0	stale host + forged tip + reorg 2	holds	1056	0
+E1	benign	holds	356	0
+E1	forged tip	FAILS	158	3
+E1	old alive	FAILS	251	7
+E1	reorg 1	FAILS	67	4
+E1	reorg 2	FAILS	57	3
+E1	rollback	FAILS	26	3
+E1	stale host	FAILS	95	5
+E1	two live	FAILS	142	5
+E1m	benign	holds	316	0
+E1m	forged tip	FAILS	163	3
+E1m	old alive	FAILS	902	9
+E1m	reorg 1	holds	664	0
+E1m	reorg 2	FAILS	56	3
+E1m	rollback	FAILS	26	3
+E1m	stale host	FAILS	108	5
+E1m	two live	FAILS	172	5
+E2	benign	holds	501	0
+E2	forged tip	FAILS	183	3
+E2	old alive	FAILS	1534	9
+E2	reorg 1	holds	1047	0
+E2	reorg 2	FAILS	64	3
+E2	rollback	FAILS	30	3
+E2	stale host	FAILS	121	5
+E2	two live	FAILS	218	5
+E3	benign	holds	371	0
+E3	forged tip	FAILS	261	4
+E3	old alive	holds	2875	0
+E3	reorg 1	holds	766	0
+E3	reorg 2	FAILS	114	4
+E3	rollback	FAILS	29	3
+E3	stale host	FAILS	213	6
+E3	two live	FAILS	384	6
+E3	old alive + reorg 1	holds	5689	0
+E3b	benign	holds	398	0
+E3b	forged tip	FAILS	214	4
+E3b	old alive	FAILS	2545	15
+E3b	reorg 1	holds	709	0
+E3b	reorg 2	FAILS	108	4
+E3b	rollback	FAILS	29	3
+E3b	stale host	FAILS	200	6
+E3b	two live	FAILS	395	6
+E3n	benign	FAILS	30	3
+E4	benign	holds	259	0
+E4	forged tip	holds	1616	0
+E4	old alive	holds	11411	0
+E4	reorg 1	holds	513	0
+E4	reorg 2	holds	802	0
+E4	rng repeat	holds	873	0
+E4	rollback	FAILS	26	3
+E4	stale host	holds	383	0
+E4	two live	holds	39776	0
+E4	old alive + forged tip	holds	389148	0
+E4	forged tip + reorg 1	holds	1616	0
+E4	forged tip + reorg 2	holds	1616	0
+E4	forged tip + rng repeat	FAILS	1043	4
+E4	stale host + forged tip	holds	1920	0
+E4	two live + forged tip	LIMIT	3000003	0
+E4	old alive + reorg 1	holds	24167	0
+E4	old alive + reorg 2	holds	22896	0
+E4	old alive + rng repeat	holds	17076	0
+E4	old alive + stale host	holds	167794	0
+E4	reorg 1 + rng repeat	holds	2065	0
+E4	stale host + reorg 1	holds	711	0
+E4	two live + reorg 1	holds	500661	0
+E4	reorg 2 + rng repeat	FAILS	215	4
+E4	stale host + reorg 2	holds	1050	0
+E4	two live + reorg 2	holds	1324742	0
+E4	stale host + rng repeat	FAILS	346	6
+E4	two live + rng repeat	FAILS	776	6
+E4	two live + stale host	holds	167861	0
+E4	old alive + forged tip + reorg 1	holds	196101	0
+E4	old alive + forged tip + reorg 2	holds	81737	0
+E4	old alive + stale host + forged tip	holds	3172817	0
+E4	stale host + forged tip + reorg 1	holds	1920	0
+E4	two live + forged tip + reorg 1	LIMIT	3000003	0
+E4	stale host + forged tip + reorg 2	holds	1920	0
+E4	two live + forged tip + reorg 2	LIMIT	3000003	0
+E4	two live + stale host + forged tip	LIMIT	3000003	0
+E4	old alive + reorg 1 + rng repeat	FAILS	1990	9
+E4	old alive + stale host + reorg 1	holds	354999	0
+E4	old alive + stale host + reorg 2	holds	375226	0
+E4	two live + stale host + reorg 1	holds	1600214	0
+E4	two live + stale host + reorg 2	LIMIT	3000001	0
+E5	benign	holds	171	0
+E5	forged tip	holds	1230	0
+E5	old alive	holds	1903	0
+E5	reorg 1	holds	342	0
+E5	reorg 2	holds	558	0
+E5	rng repeat	holds	640	0
+E5	rollback	FAILS	25	3
+E5	stale host	holds	336	0
+E5	two live	holds	9740	0
+E5	old alive + forged tip	holds	156896	0
+E5	forged tip + reorg 1	holds	1230	0
+E5	forged tip + reorg 2	holds	1230	0
+E5	forged tip + rng repeat	FAILS	354	4
+E5	stale host + forged tip	holds	1416	0
+E5	two live + forged tip	holds	2529975	0
+E5	old alive + reorg 1	holds	3651	0
+E5	old alive + reorg 2	holds	4695	0
+E5	old alive + rng repeat	holds	3588	0
+E5	old alive + stale host	holds	36188	0
+E5	reorg 1 + rng repeat	holds	1460	0
+E5	stale host + reorg 1	holds	528	0
+E5	two live + reorg 1	holds	103350	0
+E5	reorg 2 + rng repeat	FAILS	145	4
+E5	stale host + reorg 2	holds	744	0
+E5	two live + reorg 2	holds	388195	0
+E5	stale host + rng repeat	FAILS	273	6
+E5	two live + rng repeat	FAILS	591	6
+E5	two live + stale host	holds	111048	0
+E5	old alive + forged tip + reorg 1	holds	80563	0
+E5	old alive + forged tip + reorg 2	holds	36917	0
+E5	old alive + stale host + forged tip	holds	956152	0
+E5	stale host + forged tip + reorg 1	holds	1416	0
+E5	two live + forged tip + reorg 1	holds	2529975	0
+E5	stale host + forged tip + reorg 2	holds	1416	0
+E5	two live + forged tip + reorg 2	holds	2529975	0
+E5	two live + stale host + forged tip	LIMIT	3000002	0
+E5	old alive + reorg 1 + rng repeat	holds	7392	0
+E5	old alive + stale host + reorg 1	holds	40585	0
+E5	old alive + stale host + reorg 2	holds	35870	0
+E5	two live + stale host + reorg 1	holds	473020	0
+E5	two live + stale host + reorg 2	holds	1112414	0
+E5b	benign	holds	193	0
+E5b	forged tip	holds	761	0
+E5b	old alive	holds	2148	0
+E5b	reorg 1	holds	304	0
+E5b	reorg 2	holds	429	0
+E5b	rng repeat	holds	665	0
+E5b	rollback	FAILS	25	3
+E5b	stale host	holds	275	0
+E5b	two live	holds	15132	0
+E5b	old alive + forged tip	holds	19621	0
+E5b	forged tip + reorg 1	holds	761	0
+E5b	forged tip + reorg 2	holds	761	0
+E5b	forged tip + rng repeat	FAILS	305	4
+E5b	stale host + forged tip	holds	849	0
+E5b	two live + forged tip	holds	542883	0
+E5b	old alive + reorg 1	holds	2481	0
+E5b	old alive + reorg 2	holds	2523	0
+E5b	old alive + rng repeat	holds	3834	0
+E5b	old alive + stale host	holds	9635	0
+E5b	reorg 1 + rng repeat	holds	1319	0
+E5b	stale host + reorg 1	holds	392	0
+E5b	two live + reorg 1	holds	64250	0
+E5b	reorg 2 + rng repeat	FAILS	139	4
+E5b	stale host + reorg 2	holds	517	0
+E5b	two live + reorg 2	holds	150663	0
+E5b	stale host + rng repeat	FAILS	260	6
+E5b	two live + rng repeat	FAILS	602	6
+E5b	two live + stale host	holds	47105	0
+E5b	old alive + forged tip + reorg 1	holds	11178	0
+E5b	old alive + forged tip + reorg 2	holds	6399	0
+E5b	old alive + stale host + forged tip	holds	52708	0
+E5b	stale host + forged tip + reorg 1	holds	849	0
+E5b	two live + forged tip + reorg 1	holds	542883	0
+E5b	stale host + forged tip + reorg 2	holds	849	0
+E5b	two live + forged tip + reorg 2	holds	542883	0
+E5b	two live + stale host + forged tip	holds	745295	0
+E5b	old alive + reorg 1 + rng repeat	FAILS	1723	12
+E5b	old alive + stale host + reorg 1	holds	9009	0
+E5b	old alive + stale host + reorg 2	holds	8069	0
+E5b	two live + stale host + reorg 1	holds	132970	0
+E5b	two live + stale host + reorg 2	holds	264090	0
+E5d	benign	holds	678	0
+E5d	forged tip	holds	950	0
+E5d	old alive	holds	16332	0
+E5d	reorg 1	holds	790	0
+E5d	reorg 2	holds	842	0
+E5d	rng repeat	FAILS	109	4
+E5d	rollback	FAILS	28	3
+E5d	stale host	holds	766	0
+E5d	two live	holds	410510	0
+E5d	old alive + forged tip	holds	27170	0
+E5d	forged tip + reorg 1	holds	950	0
+E5d	forged tip + reorg 2	holds	950	0
+E5d	stale host + forged tip	holds	1038	0
+E5d	two live + forged tip	holds	1027226	0
+E5d	old alive + reorg 1	holds	12136	0
+E5d	old alive + reorg 2	holds	7532	0
+E5d	old alive + stale host	holds	55280	0
+E5d	stale host + reorg 1	holds	878	0
+E5d	two live + reorg 1	holds	677482	0
+E5d	stale host + reorg 2	holds	930	0
+E5d	two live + reorg 2	holds	769160	0
+E5d	two live + stale host	holds	689442	0
+E5d	old alive + forged tip + reorg 1	holds	15244	0
+E5d	old alive + forged tip + reorg 2	holds	8508	0
+E5d	old alive + stale host + forged tip	holds	67458	0
+E5d	stale host + forged tip + reorg 1	holds	1038	0
+E5d	two live + forged tip + reorg 1	holds	1027226	0
+E5d	stale host + forged tip + reorg 2	holds	1038	0
+E5d	two live + forged tip + reorg 2	holds	1027226	0
+E5d	two live + stale host + forged tip	holds	1327618	0
+E5d	old alive + stale host + reorg 1	holds	36372	0
+E5d	old alive + stale host + reorg 2	holds	23102	0
+E5d	two live + stale host + reorg 1	holds	934286	0
+E5d	two live + stale host + reorg 2	holds	1066144	0
+E5m0	benign	holds	189	0
+E5m0	forged tip	holds	1320	0
+E5m0	old alive	holds	4211	0
+E5m0	reorg 1	holds	351	0
+E5m0	reorg 2	holds	570	0
+E5m0	rng repeat	holds	692	0
+E5m0	rollback	FAILS	25	3
+E5m0	stale host	holds	285	0
+E5m0	two live	holds	13738	0
+E5m0	old alive + forged tip	holds	621853	0
+E5m0	forged tip + reorg 1	holds	1320	0
+E5m0	forged tip + reorg 2	holds	1320	0
+E5m0	forged tip + rng repeat	FAILS	355	4
+E5m0	stale host + forged tip	holds	1416	0
+E5m0	two live + forged tip	LIMIT	3000001	0
+E5m0	old alive + reorg 1	holds	6958	0
+E5m0	old alive + reorg 2	holds	8310	0
+E5m0	old alive + rng repeat	holds	7152	0
+E5m0	old alive + stale host	holds	45781	0
+E5m0	reorg 1 + rng repeat	FAILS	164	5
+E5m0	stale host + reorg 1	holds	447	0
+E5m0	two live + reorg 1	holds	126581	0
+E5m0	reorg 2 + rng repeat	FAILS	150	4
+E5m0	stale host + reorg 2	holds	666	0
+E5m0	two live + reorg 2	holds	448090	0
+E5m0	stale host + rng repeat	FAILS	236	6
+E5m0	two live + rng repeat	FAILS	491	6
+E5m0	two live + stale host	holds	64866	0
+E5m0	old alive + forged tip + reorg 1	holds	283638	0
+E5m0	old alive + forged tip + reorg 2	holds	105935	0
+E5m0	old alive + stale host + forged tip	holds	1677237	0
+E5m0	stale host + forged tip + reorg 1	holds	1416	0
+E5m0	two live + forged tip + reorg 1	LIMIT	3000001	0
+E5m0	stale host + forged tip + reorg 2	holds	1416	0
+E5m0	two live + forged tip + reorg 2	LIMIT	3000001	0
+E5m0	two live + stale host + forged tip	LIMIT	3000001	0
+E5m0	old alive + stale host + reorg 1	holds	57060	0
+E5m0	old alive + stale host + reorg 2	holds	57392	0
+E5m0	two live + stale host + reorg 1	holds	300681	0
+E5m0	two live + stale host + reorg 2	holds	822038	0
+E5n	benign	holds	346	0
+E5n	forged tip	holds	1934	0
+E5n	old alive	holds	13370	0
+E5n	reorg 1	holds	552	0
+E5n	reorg 2	holds	839	0
+E5n	rng repeat	FAILS	98	4
+E5n	rollback	FAILS	27	3
+E5n	stale host	holds	416	0
+E5n	two live	holds	77329	0
+E5n	old alive + forged tip	holds	953046	0
+E5n	forged tip + reorg 1	holds	1934	0
+E5n	forged tip + reorg 2	holds	1934	0
+E5n	stale host + forged tip	holds	2004	0
+E5n	two live + forged tip	LIMIT	3000001	0
+E5n	old alive + reorg 1	holds	13388	0
+E5n	old alive + reorg 2	holds	11756	0
+E5n	old alive + stale host	holds	60622	0
+E5n	stale host + reorg 1	holds	622	0
+E5n	two live + reorg 1	holds	421198	0
+E5n	stale host + reorg 2	holds	909	0
+E5n	two live + reorg 2	holds	1275481	0
+E5n	two live + stale host	holds	164940	0
+E5n	old alive + forged tip + reorg 1	holds	429404	0
+E5n	old alive + forged tip + reorg 2	holds	157318	0
+E5n	old alive + stale host + forged tip	holds	2417980	0
+E5n	stale host + forged tip + reorg 1	holds	2004	0
+E5n	two live + forged tip + reorg 1	LIMIT	3000001	0
+E5n	stale host + forged tip + reorg 2	holds	2004	0
+E5n	two live + forged tip + reorg 2	LIMIT	3000001	0
+E5n	two live + stale host + forged tip	LIMIT	3000002	0
+E5n	old alive + stale host + reorg 1	holds	70192	0
+E5n	old alive + stale host + reorg 2	holds	69440	0
+E5n	two live + stale host + reorg 1	holds	653852	0
+E5n	two live + stale host + reorg 2	holds	1779643	0
+H0	benign	FAILS	4	1
+H1	benign	FAILS	13	2
+H2	benign	holds	215	0
+H2	forged tip	holds	2872	0
+H2	reorg 1	holds	528	0
+H2	reorg 2	holds	1252	0
+H2	rollback	FAILS	33	3
+H2	stale host	holds	231	0
+H2	forged tip + reorg 1	holds	2872	0
+H2	forged tip + reorg 2	holds	2872	0
+H2	stale host + forged tip	holds	2944	0
+H2	stale host + reorg 1	holds	560	0
+H2	stale host + reorg 2	holds	1316	0
+H2	stale host + forged tip + reorg 1	holds	2944	0
+H2	stale host + forged tip + reorg 2	holds	2944	0
+H3	benign	holds	1016	0
+H3	forged tip	holds	39420	0
+H3	reorg 1	holds	3900	0
+H3	reorg 2	holds	14256	0
+H3	rollback	FAILS	47	3
+H3	stale host	holds	1148	0
+H3	forged tip + reorg 1	holds	39420	0
+H3	forged tip + reorg 2	holds	39420	0
+H3	stale host + forged tip	holds	40824	0
+H3	stale host + reorg 1	holds	4296	0
+H3	stale host + reorg 2	holds	15444	0
+H3	stale host + forged tip + reorg 1	holds	40824	0
+H3	stale host + forged tip + reorg 2	holds	40824	0
+H3r	benign	holds	2372	0
+H3r	forged tip	FAILS	879	3
+H3r	old alive	FAILS	320	5
+H3r	reorg 1	FAILS	140	3
+H3r	reorg 2	FAILS	271	3
+H3r	rollback	FAILS	51	3
+H3r	stale host	FAILS	181	4
+H3r	two live	FAILS	228	4
+H4	benign	holds	240	0
+H4	forged tip	holds	2460	0
+H4	old alive	holds	2057	0
+H4	reorg 1	holds	1078	0
+H4	reorg 2	holds	1922	0
+H4	rng repeat	holds	1133	0
+H4	rollback	FAILS	40	3
+H4	stale host	holds	300	0
+H4	two live	holds	119546	0
+H4	old alive + forged tip	holds	124026	0
+H4	forged tip + reorg 1	holds	2460	0
+H4	forged tip + reorg 2	holds	2460	0
+H4	forged tip + rng repeat	FAILS	3225	4
+H4	stale host + forged tip	holds	2676	0
+H4	two live + forged tip	LIMIT	3000001	0
+H4	old alive + reorg 1	holds	4516	0
+H4	old alive + reorg 2	holds	1922	0
+H4	old alive + rng repeat	FAILS	1320	6
+H4	old alive + stale host	holds	32105	0
+H4	reorg 1 + rng repeat	FAILS	619	4
+H4	stale host + reorg 1	holds	1258	0
+H4	two live + reorg 1	LIMIT	3000002	0
+H4	reorg 2 + rng repeat	FAILS	1645	4
+H4	stale host + reorg 2	holds	2138	0
+H4	two live + reorg 2	LIMIT	3000006	0
+H4	stale host + rng repeat	FAILS	637	5
+H4	two live + rng repeat	FAILS	983	5
+H4	two live + stale host	holds	329758	0
+H4	old alive + forged tip + reorg 1	holds	7690	0
+H4	old alive + forged tip + reorg 2	holds	2460	0
+H4	old alive + stale host + forged tip	holds	2983246	0
+H4	stale host + forged tip + reorg 1	holds	2676	0
+H4	two live + forged tip + reorg 1	LIMIT	3000001	0
+H4	stale host + forged tip + reorg 2	holds	2676	0
+H4	two live + forged tip + reorg 2	LIMIT	3000001	0
+H4	two live + stale host + forged tip	LIMIT	3000006	0
+H4	old alive + stale host + reorg 1	holds	42784	0
+H4	old alive + stale host + reorg 2	holds	2138	0
+H4	two live + stale host + reorg 1	LIMIT	3000004	0
+H4	two live + stale host + reorg 2	LIMIT	3000002	0
+Y1	benign	holds	356	0
+Y1	date future	FAILS	158	3
+Y1	date past	FAILS	95	5
+Y1	old alive	FAILS	251	7
+Y1	rollback	FAILS	26	3
+Y1	two live	FAILS	142	5
+Y2	benign	holds	401	0
+Y2	date future	FAILS	268	4
+Y2	date past	FAILS	185	6
+Y2	old alive	holds	5715	0
+Y2	rollback	FAILS	29	3
+Y2	two live	FAILS	329	6
+Y2n	benign	FAILS	30	3
+Y2nt	benign	holds	494	0
+Y2nt	date future	FAILS	1050	6
+Y2nt	date past	FAILS	453	8
+Y2nt	old alive	FAILS	442	7
+Y2nt	rollback	FAILS	31	3
+Y2nt	two live	FAILS	47	3
+Y2nt	unseen sigs	FAILS	45	3
+Y2t	benign	holds	401	0
+Y2t	date future	FAILS	1069	6
+Y2t	date past	FAILS	576	10
+Y2t	old alive	holds	5715	0
+Y2t	rollback	FAILS	29	3
+Y2t	two live	FAILS	329	6
+Y2t	unseen sigs	holds	1214	0
+Y2t	old alive + unseen sigs	holds	40514	0
+Y3	benign	holds	371	0
+Y3	date future	holds	521	0
+Y3	date past	holds	371	0
+Y3	forged tip	holds	521	0
+Y3	old alive	holds	2875	0
+Y3	reorg 1	holds	521	0
+Y3	reorg 2	holds	521	0
+Y3	rollback	FAILS	29	3
+Y3	stale host	holds	371	0
+Y3	two live	FAILS	384	6
+Y3	date past + date future	holds	521	0
+Y3	forged tip + date future	FAILS	261	4
+Y3	old alive + date future	holds	4683	0
+Y3	reorg 1 + date future	holds	928	0
+Y3	reorg 2 + date future	FAILS	145	4
+Y3	stale host + date future	holds	521	0
+Y3	forged tip + date past	holds	521	0
+Y3	old alive + date past	holds	2875	0
+Y3	reorg 1 + date past	holds	521	0
+Y3	reorg 2 + date past	holds	521	0
+Y3	stale host + date past	FAILS	219	6
+Y3	old alive + forged tip	holds	4683	0
+Y3	forged tip + reorg 1	holds	521	0
+Y3	forged tip + reorg 2	holds	521	0
+Y3	stale host + forged tip	holds	521	0
+Y3	old alive + reorg 1	holds	3748	0
+Y3	old alive + reorg 2	holds	2794	0
+Y3	old alive + stale host	holds	2875	0
+Y3	stale host + reorg 1	holds	521	0
+Y3	stale host + reorg 2	holds	521	0
+Y3	old alive + date past + date future	holds	4683	0
+Y3	reorg 1 + date past + date future	holds	928	0
+Y3	old alive + reorg 1 + date future	holds	7331	0
+Y3	old alive + stale host + date future	holds	4683	0
+Y3	stale host + reorg 1 + date future	holds	928	0
+Y3	old alive + forged tip + date past	holds	4683	0
+Y3	forged tip + reorg 1 + date past	holds	521	0
+Y3	forged tip + reorg 2 + date past	holds	521	0
+Y3	old alive + reorg 1 + date past	holds	3748	0
+Y3	old alive + reorg 2 + date past	holds	2794	0
+Y3	old alive + forged tip + reorg 1	holds	3748	0
+Y3	old alive + forged tip + reorg 2	holds	2794	0
+Y3	old alive + stale host + forged tip	holds	4683	0
+Y3	stale host + forged tip + reorg 1	holds	521	0
+Y3	stale host + forged tip + reorg 2	holds	521	0
+Y3	old alive + stale host + reorg 1	holds	3748	0
+Y3	old alive + stale host + reorg 2	holds	2794	0
+Y4	benign	holds	171	0
+Y4	date future	holds	243	0
+Y4	date past	holds	171	0
+Y4	forged tip	holds	243	0
+Y4	old alive	holds	1903	0
+Y4	reorg 1	holds	243	0
+Y4	reorg 2	holds	243	0
+Y4	rng repeat	holds	640	0
+Y4	rollback	FAILS	25	3
+Y4	stale host	holds	171	0
+Y4	two live	holds	9740	0
+Y4	date past + date future	holds	243	0
+Y4	forged tip + date future	holds	1230	0
+Y4	old alive + date future	holds	3260	0
+Y4	reorg 1 + date future	holds	414	0
+Y4	reorg 2 + date future	holds	654	0
+Y4	rng repeat + date future	holds	892	0
+Y4	stale host + date future	holds	243	0
+Y4	two live + date future	holds	30097	0
+Y4	forged tip + date past	holds	243	0
+Y4	old alive + date past	holds	1903	0
+Y4	reorg 1 + date past	holds	243	0
+Y4	reorg 2 + date past	holds	243	0
+Y4	rng repeat + date past	holds	640	0
+Y4	stale host + date past	holds	336	0
+Y4	two live + date past	holds	9740	0
+Y4	old alive + forged tip	holds	3260	0
+Y4	forged tip + reorg 1	holds	243	0
+Y4	forged tip + reorg 2	holds	243	0
+Y4	forged tip + rng repeat	holds	892	0
+Y4	stale host + forged tip	holds	243	0
+Y4	two live + forged tip	holds	30097	0
+Y4	old alive + reorg 1	holds	2458	0
+Y4	old alive + reorg 2	holds	1666	0
+Y4	old alive + rng repeat	holds	3588	0
+Y4	old alive + stale host	holds	1903	0
+Y4	reorg 1 + rng repeat	holds	892	0
+Y4	stale host + reorg 1	holds	243	0
+Y4	two live + reorg 1	holds	30097	0
+Y4	reorg 2 + rng repeat	holds	892	0
+Y4	stale host + reorg 2	holds	243	0
+Y4	two live + reorg 2	holds	30097	0
+Y4	stale host + rng repeat	holds	640	0
+Y4	two live + rng repeat	FAILS	591	6
+Y4	two live + stale host	holds	9740	0
+Y4	forged tip + date past + date future	holds	1230	0
+Y4	old alive + date past + date future	holds	3260	0
+Y4	reorg 1 + date past + date future	holds	414	0
+Y4	reorg 2 + date past + date future	holds	654	0
+Y4	rng repeat + date past + date future	holds	892	0
+Y4	stale host + date past + date future	holds	408	0
+Y4	two live + date past + date future	holds	30097	0
+Y4	old alive + forged tip + date future	holds	156896	0
+Y4	forged tip + reorg 1 + date future	holds	1230	0
+Y4	forged tip + reorg 2 + date future	holds	1230	0
+Y4	forged tip + rng repeat + date future	FAILS	354	4
+Y4	stale host + forged tip + date future	holds	1230	0
+Y4	two live + forged tip + date future	holds	2529975	0
+Y4	old alive + reorg 1 + date future	holds	4839	0
+Y4	old alive + reorg 2 + date future	holds	5985	0
+Y4	old alive + rng repeat + date future	holds	5700	0
+Y4	old alive + stale host + date future	holds	3260	0
+Y4	reorg 1 + rng repeat + date future	holds	1752	0
+Y4	stale host + reorg 1 + date future	holds	414	0
+Y4	two live + reorg 1 + date future	holds	172378	0
+Y4	reorg 2 + rng repeat + date future	FAILS	189	4
+Y4	stale host + reorg 2 + date future	holds	654	0
+Y4	two live + reorg 2 + date future	holds	589441	0
+Y4	stale host + rng repeat + date future	holds	892	0
+Y4	two live + stale host + date future	holds	30097	0
+Y4	old alive + forged tip + date past	holds	3260	0
+Y4	forged tip + reorg 1 + date past	holds	243	0
+Y4	forged tip + reorg 2 + date past	holds	243	0
+Y4	forged tip + rng repeat + date past	holds	892	0
+Y4	stale host + forged tip + date past	holds	408	0
+Y4	two live + forged tip + date past	holds	30097	0
+Y4	old alive + reorg 1 + date past	holds	2458	0
+Y4	old alive + reorg 2 + date past	holds	1666	0
+Y4	old alive + rng repeat + date past	holds	3588	0
+Y4	old alive + stale host + date past	holds	36188	0
+Y4	reorg 1 + rng repeat + date past	holds	892	0
+Y4	stale host + reorg 1 + date past	holds	408	0
+Y4	two live + reorg 1 + date past	holds	30097	0
+Y4	reorg 2 + rng repeat + date past	holds	892	0
+Y4	stale host + reorg 2 + date past	holds	408	0
+Y4	two live + reorg 2 + date past	holds	30097	0
+Y4	stale host + rng repeat + date past	FAILS	284	6
+Y4	two live + stale host + date past	holds	111048	0
+Y4	old alive + forged tip + reorg 1	holds	2458	0
+Y4	old alive + forged tip + reorg 2	holds	1666	0
+Y4	old alive + forged tip + rng repeat	holds	5700	0
+Y4	old alive + stale host + forged tip	holds	3260	0
+Y4	forged tip + reorg 1 + rng repeat	holds	892	0
+Y4	stale host + forged tip + reorg 1	holds	243	0
+Y4	two live + forged tip + reorg 1	holds	30097	0
+Y4	forged tip + reorg 2 + rng repeat	holds	892	0
+Y4	stale host + forged tip + reorg 2	holds	243	0
+Y4	two live + forged tip + reorg 2	holds	30097	0
+Y4	stale host + forged tip + rng repeat	holds	892	0
+Y4	two live + stale host + forged tip	holds	30097	0
+Y4	old alive + reorg 1 + rng repeat	holds	4616	0
+Y4	old alive + stale host + reorg 1	holds	2458	0
+Y4	old alive + reorg 2 + rng repeat	holds	3525	0
+Y4	old alive + stale host + reorg 2	holds	1666	0
+Y4	old alive + stale host + rng repeat	holds	3588	0
+Y4	stale host + reorg 1 + rng repeat	holds	892	0
+Y4	two live + stale host + reorg 1	holds	30097	0
+Y4	stale host + reorg 2 + rng repeat	holds	892	0
+Y4	two live + stale host + reorg 2	holds	30097	0

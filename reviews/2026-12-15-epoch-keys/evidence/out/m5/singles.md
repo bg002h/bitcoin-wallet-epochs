@@ -1,0 +1,32 @@
+| id | benign | old alive | two live | stale host | forged tip | reorg 1 | reorg 2 | rng repeat | date past | date future | unseen sigs | rollback |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C0 | ok | - | - | - | - | - | - | - | - | - | - | **FAILS** |
+| C1 | ok | - | - | ok | ok | ok | ok | - | - | - | - | **FAILS** |
+| C1x | ok | **FAILS** | **FAILS** | **FAILS** | **FAILS** | ok | **FAILS** | - | - | - | - | **FAILS** |
+| C2 | ok | ok | ok | - | - | - | - | **FAILS** | - | - | - | **FAILS** |
+| E0 | ok | - | - | ok | ok | ok | ok | - | - | - | - | **FAILS** |
+| E1 | ok | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | - | - | - | - | **FAILS** |
+| E1m | ok | **FAILS** | **FAILS** | **FAILS** | **FAILS** | ok | **FAILS** | - | - | - | - | **FAILS** |
+| E2 | ok | **FAILS** | **FAILS** | **FAILS** | **FAILS** | ok | **FAILS** | - | - | - | - | **FAILS** |
+| E3 | ok | ok | **FAILS** | **FAILS** | **FAILS** | ok | **FAILS** | - | - | - | - | **FAILS** |
+| E3n | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** |
+| E4 | ok | ok | ok | ok | ok | ok | ok | ok | - | - | - | **FAILS** |
+| E5 | ok | ok | ok | ok | ok | ok | ok | ok | - | - | - | **FAILS** |
+| E5b | ok | ok | ok | ok | ok | ok | ok | ok | - | - | - | **FAILS** |
+| E3b | ok | **FAILS** | **FAILS** | **FAILS** | **FAILS** | ok | **FAILS** | - | - | - | - | **FAILS** |
+| E5m0 | ok | ok | ok | ok | ok | ok | ok | ok | - | - | - | **FAILS** |
+| E5n | ok | ok | ok | ok | ok | ok | ok | **FAILS** | - | - | - | **FAILS** |
+| E5d | ok | ok | ok | ok | ok | ok | ok | **FAILS** | - | - | - | **FAILS** |
+| Y1 | ok | **FAILS** | **FAILS** | - | - | - | - | - | **FAILS** | **FAILS** | - | **FAILS** |
+| Y2 | ok | ok | **FAILS** | - | - | - | - | - | **FAILS** | **FAILS** | - | **FAILS** |
+| Y2n | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** |
+| Y2nt | ok | **FAILS** | **FAILS** | - | - | - | - | - | **FAILS** | **FAILS** | **FAILS** | **FAILS** |
+| Y2t | ok | ok | **FAILS** | - | - | - | - | - | **FAILS** | **FAILS** | ok | **FAILS** |
+| Y3 | ok | ok | **FAILS** | ok | ok | ok | ok | - | ok | ok | - | **FAILS** |
+| Y4 | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok | - | **FAILS** |
+| H0 | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** |
+| H1 | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** |
+| H2 | ok | - | - | ok | ok | ok | ok | - | - | - | - | **FAILS** |
+| H3 | ok | - | - | ok | ok | ok | ok | - | - | - | - | **FAILS** |
+| H3r | ok | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | - | - | - | - | **FAILS** |
+| H4 | ok | ok | ok | ok | ok | ok | ok | ok | - | - | - | **FAILS** |

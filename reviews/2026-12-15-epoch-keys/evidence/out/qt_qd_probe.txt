@@ -1,0 +1,21 @@
+== QT: fail-closed rule, TIME ONLY: counter = 2*height + input rank, mark, a restored signer waits, owner date checked against the chain, chain history checked
+   relevant atoms ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'date past', 'date future', 'unseen sigs', 'rollback']
+   ()                                               holds (23414 states)
+   ('two live',)                                    FAILS (642 states)
+   ('old alive',)                                   FAILS (1352 states)
+   ('stale host',)                                  holds (29258 states)
+   ('forged tip',)                                  holds (27176 states)
+   ('reorg 2',)                                     holds (27176 states)
+   ('date past',)                                   holds (29258 states)
+   ('date future',)                                 holds (27176 states)
+   ('unseen sigs',)                                 holds (2796198 states)
+   ('rollback',)                                    FAILS (51 states)
+== QD: QT in a subaccount the signer drew itself
+   relevant atoms ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rng repeat', 'date past', 'date future', 'unseen sigs', 'rollback']
+   ()                                               holds (2934 states)
+   ('rng repeat',)                                  holds (9260 states)
+   ('two live', 'rng repeat')                       FAILS (2944 states)
+   ('old alive', 'rng repeat')                      FAILS (7223 states)
+   ('stale host', 'rng repeat')                     holds (10268 states)
+   ('forged tip', 'rng repeat')                     holds (10466 states)
+   ('rollback',)                                    FAILS (41 states)

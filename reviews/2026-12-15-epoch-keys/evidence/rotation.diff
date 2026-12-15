@@ -1,0 +1,391 @@
+diff --git i/bip-XXXX/Epoch.lean w/bip-XXXX/Epoch.lean
+index e1396d0..2a476bd 100644
+--- i/bip-XXXX/Epoch.lean
++++ w/bip-XXXX/Epoch.lean
+@@ -110,8 +110,99 @@ example : bound (schedules 1) 904320 = 7 ∧
+     checkedCut schedules ⟨1, 2, 0⟩ ⟨1, 2, 1⟩ true 904320 = none ∧
+     checkedCut schedules ⟨1, 2, 0⟩ ⟨1, 2, 0⟩ true 904320 = some 34 := by decide
+ 
++/-- Rotation. The epoch number of a height on a grid of `span` blocks. -/
++def epochOf (span h : Nat) : Nat := h / span
++
++theorem epochMonotone (span : Nat) {a b : Nat} (ab : a ≤ b) :
++    epochOf span a ≤ epochOf span b := Nat.div_le_div_right ab
++
++/-- The first epoch a signer may open after a setup or a cut at height `h`. -/
++def firstOpen (span margin h : Nat) : Nat := epochOf span (h + margin) + 1
++
++/-- Two choices at least one span apart never give the same epoch. -/
++theorem apartDistinct {span margin a b : Nat} (pos : 0 < span)
++    (apart : a + span ≤ b) : firstOpen span margin a < firstOpen span margin b := by
++  unfold firstOpen epochOf
++  have step : (a + margin + span) / span = (a + margin) / span + 1 :=
++    Nat.add_div_right _ pos
++  have le : (a + margin + span) / span ≤ (b + margin) / span :=
++    Nat.div_le_div_right (by omega)
++  omega
++
++/-- One signer in one derivation domain. Variables: `first`, the lowest epoch
++    it may open, fixed at setup; the protected floor (one above the epoch
++    mark); the highest height it has admitted; a ghost log of opened epochs,
++    newest first. It opens an epoch only when an admitted height has reached
++    it. A cut after a lost cursor raises the floor past the epoch of a
++    height. Neither step reads a cursor, so both survive the loss of every
++    cursor. -/
++inductive Opened (span first : Nat) : Nat → Nat → List Nat → Prop where
++  | setup : Opened span first first 0 []
++  | openAt {floor high log e h} :
++      Opened span first floor high log → floor ≤ e → e ≤ epochOf span h →
++      Opened span first (e + 1) (max high h) (e :: log)
++  | cutAt {floor high log v} :
++      Opened span first floor high log →
++      Opened span first (max floor (epochOf span v + 1)) high log
++
++/-- Same signer: no epoch is opened twice, whatever heights it is shown.
++    Every opened epoch is at least `first` and at most the epoch of the
++    highest admitted height. -/
++theorem openedInvariant {span first floor high : Nat} {log : List Nat}
++    (path : Opened span first floor high log) :
++    first ≤ floor ∧ log.Pairwise (· > ·) ∧ (∀ k ∈ log, k < floor) ∧
++    (∀ k ∈ log, first ≤ k) ∧ ∀ k ∈ log, k ≤ epochOf span high := by
++  induction path with
++  | setup => simp
++  | @openAt floor high log e h _ above reached ih =>
++    obtain ⟨low, distinct, below, least, most⟩ := ih
++    refine ⟨by omega, List.pairwise_cons.mpr ⟨?_, distinct⟩, ?_, ?_, ?_⟩
++    · intro k hk
++      have := below k hk
++      omega
++    · intro k hk
++      rcases List.mem_cons.mp hk with rfl | hk
++      · omega
++      · have := below k hk
++        omega
++    · intro k hk
++      rcases List.mem_cons.mp hk with rfl | hk
++      · omega
++      · exact least k hk
++    · intro k hk
++      rcases List.mem_cons.mp hk with rfl | hk
++      · exact Nat.le_trans reached (epochMonotone span (Nat.le_max_right high h))
++      · exact Nat.le_trans (most k hk) (epochMonotone span (Nat.le_max_left high h))
++  | @cutAt floor high log v _ ih =>
++    obtain ⟨low, distinct, below, least, most⟩ := ih
++    refine ⟨by omega, distinct, ?_, least, most⟩
++    intro k hk
++    have := below k hk
++    omega
++
++/-- Two signers of one domain. The premises are the whole time rule:
++    `covered` says that `v` is at least every height the earlier signer ever
++    admitted, so it has stopped and `v` is not stale; `later` says that the
++    new signer starts after the epoch of `v`. Nothing in this model lets a
++    signer establish `covered` from a seed and a chain. -/
++theorem restoreDisjoint {span v f1 f2 fl1 fl2 h1 h2 : Nat} {l1 l2 : List Nat}
++    (old : Opened span f1 fl1 h1 l1) (new : Opened span f2 fl2 h2 l2)
++    (covered : h1 ≤ v) (later : epochOf span v < f2) :
++    ∀ k ∈ l1, k ∉ l2 := by
++  intro k in1 in2
++  have top := (openedInvariant old).2.2.2.2 k in1
++  have bottom := (openedInvariant new).2.2.2.1 k in2
++  have := epochMonotone span covered
++  omega
++
++example : epochOf 2016 905183 = 448 ∧ epochOf 2016 905184 = 449 ∧
++    firstOpen 2016 100 904320 = 449 ∧ firstOpen 2016 100 905084 = 450 := by decide
++
+ #print axioms monotone
+ #print axioms invariant
+ #print axioms mustWait
+ #print axioms checkedCutSafe
++#print axioms openedInvariant
++#print axioms restoreDisjoint
++#print axioms apartDistinct
+ end Epoch
+diff --git i/bip-XXXX/epoch.py w/bip-XXXX/epoch.py
+index 7c16651..4aabe14 100644
+--- i/bip-XXXX/epoch.py
++++ w/bip-XXXX/epoch.py
+@@ -70,6 +70,67 @@ class Reservation:
+     binding: Binding
+ 
+ 
++@dataclass(frozen=True)
++class Lineage:
++    """Local protected state for the keys of one derivation domain. Never imported.
++
++    own is True only if this signer drew the domain with its own random number
++    generator, or generated the seed, within the lifetime of this state.
++    epoch is the one rotation epoch whose keys may sign with one-time state.
++    A Python object cannot establish provenance or prevent rollback.
++    """
++    domain: bytes
++    own: bool
++    epoch: int
++
++    def __post_init__(self):
++        if type(self.domain) is not bytes or not self.domain or type(self.own) is not bool:
++            raise ValueError("missing domain")
++        unsigned(self.epoch, 0, U32)
++
++
++def rotation_epoch(height, span):
++    """The rotation epoch that contains a height. One span for every signer of a seed."""
++    return unsigned(height, 0, U32) // unsigned(span, 1, U32)
++
++
++def first_open_epoch(height, span, margin):
++    """Lowest epoch a signer may open after a setup or a cut at a validated height.
++
++    The epoch that contains height + margin is skipped: an earlier signer may
++    have used it.
++    """
++    return rotation_epoch(unsigned(height, 0, U32 - unsigned(margin, 0, U32)) + margin, span) + 1
++
++
++def rotate(lineage, height, span, margin):
++    """After a loss of cursors with the lineage intact. Commit the result before use.
++
++    Opens the first epoch after the validated height. A lineage that is already
++    there or beyond has nothing to open yet: sign without one-time state.
++    """
++    if not isinstance(lineage, Lineage) or lineage.own is not True:
++        raise ValueError("no own domain")
++    after = first_open_epoch(height, span, margin)
++    if after <= lineage.epoch:
++        raise ValueError("no later epoch to open yet")
++    return replace(lineage, epoch=after)
++
++
++def qualifies(lineage, *, domain, epoch, height, span, cursors_intact):
++    """Fail closed. True only if a key of (domain, epoch) may sign with one-time state.
++
++    height is the validated height, None when the signer has none. False means:
++    use a signing path that needs no one-time state, or refuse.
++    """
++    return (isinstance(lineage, Lineage) and lineage.own is True
++            and type(domain) is bytes and domain == lineage.domain
++            and type(epoch) is int and epoch == lineage.epoch
++            and cursors_intact is True
++            and type(height) is int and 0 <= height <= U32
++            and rotation_epoch(height, span) >= epoch)
++
++
+ @dataclass(frozen=True)
+ class Epoch:
+     genesis: bytes
+@@ -126,6 +187,12 @@ class Epoch:
+                 or self.identifier() != registered):
+             raise ValueError("registration mismatch")
+ 
++    def check_rotation(self, lineage, span):
++        """The record of a rotating wallet is that of the open epoch and starts with it."""
++        if (not isinstance(lineage, Lineage) or self.epoch != lineage.epoch
++                or self.start != self.epoch * unsigned(span, 1, U32)):
++            raise ValueError("record is not of the open epoch")
++
+     def ceiling(self, height):
+         unsigned(height, 0, U32)
+         if height < self.start:
+diff --git i/bip-XXXX/test_epoch.py w/bip-XXXX/test_epoch.py
+index 9a59048..344582a 100644
+--- i/bip-XXXX/test_epoch.py
++++ w/bip-XXXX/test_epoch.py
+@@ -4,7 +4,8 @@ import json
+ from pathlib import Path
+ import unittest
+ 
+-from epoch import Binding, Epoch, MAX_SATS, U32, U64, descriptors
++from epoch import (Binding, Epoch, Lineage, MAX_SATS, U32, U64, descriptors,
++                   first_open_epoch, qualifies, rotate, rotation_epoch)
+ 
+ VECTORS = json.loads(Path(__file__).with_name("vectors.json").read_text())
+ GOOD = VECTORS["valid"]
+@@ -212,5 +213,90 @@ class Signing(unittest.TestCase):
+                     self.assertTrue(seen.isdisjoint(range(floor, size)))
+ 
+ 
++SPAN, MARGIN = 2016, 100
++DOMAIN = b"drawn by this signer"
++
++
++class Rotation(unittest.TestCase):
++    def test_vectors(self):
++        for height, span, margin, epoch, first in VECTORS["rotation"]:
++            self.assertEqual(rotation_epoch(height, span), epoch)
++            self.assertEqual(first_open_epoch(height, span, margin), first)
++        for bad in [(-1, SPAN, 0), (U32 + 1, SPAN, 0), (U32, SPAN, 1), (H, 0, 0), (H, SPAN, -1), (True, SPAN, 0)]:
++            with self.subTest(bad), self.assertRaises(ValueError):
++                first_open_epoch(*bad)
++
++    def test_new_signer_waits_for_its_epoch(self):
++        mine = Lineage(DOMAIN, True, first_open_epoch(H, SPAN, MARGIN))
++        self.assertEqual(mine.epoch, 449)
++        ask = dict(domain=DOMAIN, epoch=449, span=SPAN, cursors_intact=True)
++        self.assertFalse(qualifies(mine, height=H, **ask))
++        self.assertFalse(qualifies(mine, height=449 * SPAN - 1, **ask))
++        self.assertTrue(qualifies(mine, height=449 * SPAN, **ask))
++        # The allowance gives the same wait: no slot exists before the record starts.
++        record = replace(A, epoch=449, start=449 * SPAN, recovery=0)
++        record.check_rotation(mine, SPAN)
++        binding = Binding(**KEY, record_id=record.identifier(), active=True, upper_height=None)
++        with self.assertRaisesRegex(ValueError, "insufficient"):
++            reserve(449 * SPAN - 1, 0, record=record, binding=binding)
++        self.assertEqual(reserve(449 * SPAN, 0, record=record, binding=binding).successor, 1)
++        for other in (replace(record, start=H), replace(record, epoch=450, start=450 * SPAN)):
++            with self.assertRaisesRegex(ValueError, "open epoch"):
++                other.check_rotation(mine, SPAN)
++
++    def test_every_doubt_is_stateless(self):
++        mine = Lineage(DOMAIN, True, 449)
++        good = dict(domain=DOMAIN, epoch=449, height=449 * SPAN, span=SPAN, cursors_intact=True)
++        self.assertTrue(qualifies(mine, **good))
++        doubts = {
++            "height unknown": dict(height=None), "height not an integer": dict(height=True),
++            "height out of range": dict(height=U32 + 1), "epoch not begun": dict(height=449 * SPAN - 1),
++            "key of an earlier epoch": dict(epoch=448), "key of a later epoch": dict(epoch=450),
++            "key of another domain": dict(domain=b"drawn by another signer"),
++            "cursors lost": dict(cursors_intact=False), "cursors unknown": dict(cursors_intact=None),
++        }
++        for name, change in doubts.items():
++            with self.subTest(name):
++                self.assertFalse(qualifies(mine, **{**good, **change}))
++        for name, lineage in [("no lineage", None), ("domain not drawn here", Lineage(DOMAIN, False, 449)),
++                              ("another lineage", Lineage(b"other", True, 449)),
++                              ("lineage moved on", Lineage(DOMAIN, True, 450))]:
++            with self.subTest(name):
++                self.assertFalse(qualifies(lineage, **good))
++
++    def test_cut_opens_the_epoch_after_the_height(self):
++        mine = Lineage(DOMAIN, True, 449)
++        cut = rotate(mine, 449 * SPAN + 5, SPAN, MARGIN)
++        self.assertEqual(cut.epoch, 450)
++        self.assertEqual(rotate(mine, 460 * SPAN, SPAN, MARGIN).epoch, 461)
++        ask = dict(domain=DOMAIN, height=460 * SPAN, span=SPAN, cursors_intact=True)
++        self.assertTrue(qualifies(cut, epoch=450, **ask))
++        self.assertFalse(qualifies(cut, epoch=449, **ask))
++        # A second loss before the clock has moved on opens nothing. The epoch
++        # mark never runs ahead of the height, so a later signer cannot land on it.
++        for height in (449 * SPAN + 5, 450 * SPAN - MARGIN - 1):
++            with self.assertRaisesRegex(ValueError, "no later epoch"):
++                rotate(cut, height, SPAN, MARGIN)
++        self.assertEqual(rotate(cut, 450 * SPAN - MARGIN, SPAN, MARGIN).epoch, 451)
++        with self.assertRaisesRegex(ValueError, "no later epoch"):
++            rotate(Lineage(DOMAIN, True, 470), 460 * SPAN, SPAN, MARGIN)
++        with self.assertRaisesRegex(ValueError, "own domain"):
++            rotate(Lineage(DOMAIN, False, 449), 460 * SPAN, SPAN, MARGIN)
++
++    def test_height_alone_separates_nothing(self):
++        # Two signers restored from one seed are shown the same height.
++        first, second = (Lineage(d, True, first_open_epoch(H, SPAN, MARGIN)) for d in (b"draw 1", b"draw 2"))
++        self.assertEqual(first.epoch, second.epoch)
++        ask = dict(epoch=first.epoch, height=first.epoch * SPAN, span=SPAN, cursors_intact=True)
++        self.assertTrue(qualifies(first, domain=b"draw 1", **ask))
++        self.assertTrue(qualifies(second, domain=b"draw 2", **ask))
++        self.assertFalse(qualifies(second, domain=b"draw 1", **ask))
++        # A stale height gives a later signer the epoch of an earlier one. The
++        # functions cannot tell: only the drawn domain keeps the keys apart.
++        later = H + 5 * SPAN
++        self.assertEqual(first_open_epoch(later, SPAN, MARGIN), first.epoch + 5)
++        self.assertEqual(first_open_epoch(later - 5 * SPAN, SPAN, MARGIN), first.epoch)
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git i/bip-XXXX/vectors.json w/bip-XXXX/vectors.json
+index ab4f361..c9c2822 100644
+--- i/bip-XXXX/vectors.json
++++ w/bip-XXXX/vectors.json
+@@ -1,5 +1,5 @@
+ {
+-  "note": "Independent codec cases only. The regtest public keys are well known. Never fund them. Fields.last and ceiling results are decimal strings for exact uint64 handling.",
++  "note": "Independent codec cases only. The regtest public keys are well known. Never fund them. Fields.last and ceiling results are decimal strings for exact uint64 handling. Rotation rows are height, span, margin, epoch of the height, first epoch that may be opened.",
+   "valid": [
+     {
+       "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+@@ -121,6 +121,85 @@
+       "18446744069414584320"
+     ]
+   ],
++  "rotation": [
++    [
++      904320,
++      2016,
++      100,
++      448,
++      449
++    ],
++    [
++      905083,
++      2016,
++      100,
++      448,
++      449
++    ],
++    [
++      905084,
++      2016,
++      100,
++      448,
++      450
++    ],
++    [
++      905183,
++      2016,
++      100,
++      448,
++      450
++    ],
++    [
++      905184,
++      2016,
++      100,
++      449,
++      450
++    ],
++    [
++      904320,
++      2016,
++      0,
++      448,
++      449
++    ],
++    [
++      0,
++      1,
++      0,
++      0,
++      1
++    ],
++    [
++      2015,
++      2016,
++      0,
++      0,
++      1
++    ],
++    [
++      2016,
++      2016,
++      0,
++      1,
++      2
++    ],
++    [
++      904320,
++      144,
++      6,
++      6280,
++      6281
++    ],
++    [
++      4294967295,
++      2016,
++      0,
++      2130440,
++      2130441
++    ]
++  ],
+   "invalid": [
+     {
+       "reason": "truncated",
