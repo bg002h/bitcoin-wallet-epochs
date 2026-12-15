@@ -82,7 +82,7 @@ policy   = T("WalletEpoch/Descriptors", frame(receive) || frame(change))
 
 The identifier is `T("WalletEpoch/Record", record[0:108])` using a half-open byte range. Byte strings are shown in lowercase hexadecimal in the vectors. When the record is exchanged as text it MUST be written as 224 lowercase hexadecimal characters with no prefix or separator. The binary record is the interchange object. No string prefix or PSBT field is allocated.
 
-A decoder MUST reject any other length, magic, version, reserved value or recovery mode, a bad check, a zero period or depth, and a debit limit above 2,100,000,000,000,000 satoshis. Let `N = last + 1`. Both initial and rate MUST be in `[1, N]`. Implementations MUST represent exhaustion even when N is 2^64. Arithmetic MUST be exact or checked and saturating at N. An unsupported range MUST be rejected.
+Let `N = last + 1`. A decoder MUST reject any other length, magic, version, reserved value or recovery mode, a bad check, a zero period or depth, a debit limit above 2,100,000,000,000,000 satoshis, and an initial or rate outside `[1, N]`. An encoder MUST NOT emit a record that a decoder is required to reject. A decoder MUST accept every record that passes these rules; the limits of a particular signature scheme are applied at registration, not by the decoder. Tip heights are integers from 0 through 4,294,967,295, and an implementation MUST reject a height outside that range. Arithmetic MUST be exact or checked and saturating at N. Within the height range `initial + rate * periods` is at most 2^64 - 2^32, so unsigned 64-bit arithmetic is exact. Only `N = last + 1` can need a 65th bit, and comparing against `last` avoids it.
 
 ### Registration
 

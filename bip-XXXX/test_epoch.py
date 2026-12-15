@@ -112,6 +112,13 @@ class Signing(unittest.TestCase):
             record = RECORDS[case]
             self.assertEqual(record.ceiling(height), int(result))
 
+    def test_height_range(self):
+        # Tip heights are 0 through 2^32 - 1. Anything else is refused, not clamped.
+        for height in [-1, U32 + 1, 904_320.0, None]:
+            with self.subTest(height=height), self.assertRaises(ValueError):
+                A.ceiling(height)
+        self.assertEqual(A.ceiling(U32), 65536)
+
     def test_psbt_abort_and_retry(self):
         # Two input signatures under the same key. Power fails after commit.
         committed = reserve(H, 31, (0, 1), binding=enrolled(A, H - 144))
