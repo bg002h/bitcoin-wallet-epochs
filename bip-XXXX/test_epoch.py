@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from epoch import Binding, Epoch, MAX_SATS, U32, U64, descriptors
+from epoch import Binding, Epoch, Exhausted, MAX_SATS, U32, U64, descriptors
 
 VECTORS = json.loads(Path(__file__).with_name("vectors.json").read_text())
 GOOD = VECTORS["valid"]
@@ -149,10 +149,10 @@ class Signing(unittest.TestCase):
             flags = {**BOUNDS, k: not BOUNDS[k]}
             with self.assertRaises(ValueError):
                 A.recover(ORIGINAL, **flags)
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "no stateful recovery"):
             B.recover(enrolled(B, None), **BOUNDS)
         full = replace(B, recovery=1)
-        with self.assertRaisesRegex(ValueError, "exhausted"):
+        with self.assertRaises(Exhausted):
             full.recover(enrolled(full, H), **BOUNDS)
 
     def test_final_slot(self):
@@ -197,6 +197,39 @@ class Signing(unittest.TestCase):
         unsafe = A.recover(stale, **BOUNDS)
         self.assertEqual(reserve(H, unsafe, binding=stale), old)
         self.assertGreater(A.recover(ORIGINAL, **BOUNDS), old.first)
+
+    def test_binding_shape(self):
+        # A mode 0 record takes a binding without a bound, never one with a bound.
+        with self.assertRaises(ValueError):
+            reserve(H, 0, record=B, binding=enrolled(B, H))
+        for bad in [dict(key_id=b""), dict(network=b""), dict(upper_height=U32 + 1),
+                    dict(upper_height=-1)]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                replace(ORIGINAL, **bad)
+        # active is the constant True, not any truthy value.
+        with self.assertRaises(ValueError):
+            reserve(H, 0, binding=replace(ORIGINAL, active=1))
+        with self.assertRaises(ValueError):
+            reserve(H, -1)
+
+    def test_exhaustion_is_its_own_error(self):
+        # A cut that lands on N is reported apart from a refused recovery, so a
+        # caller can durably retire the key.
+        tiny = replace(A, last=3)
+        with self.assertRaises(Exhausted):
+            tiny.recover(enrolled(tiny, H), **BOUNDS)
+        # A refusal for any other reason is not an instruction to retire the key.
+        for flags in [dict(scheme_permits=False), dict(exclusive=False), dict(device_lost=True)]:
+            with self.subTest(flags=flags):
+                with self.assertRaises(ValueError) as refused:
+                    tiny.recover(enrolled(tiny, H), **{**BOUNDS, **flags})
+                self.assertNotIsInstance(refused.exception, Exhausted)
+
+    def test_debit_ranges(self):
+        with self.assertRaises(ValueError):
+            A.debit([(300_000, A.identifier()), (-100_000, A.identifier())], 0)
+        with self.assertRaises(ValueError):
+            A.debit([(200_000, A.identifier())], 200_001)
 
     def test_small_domains(self):
         for size in range(1, 10):

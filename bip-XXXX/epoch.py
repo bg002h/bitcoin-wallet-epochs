@@ -39,6 +39,10 @@ def unsigned(x, low, high):
     return x
 
 
+class Exhausted(ValueError):
+    """A recovery cut equal to N. The caller durably retires stateful use of the key."""
+
+
 @dataclass(frozen=True)
 class Binding:
     """Local protected state, never decoded from a wallet export.
@@ -177,7 +181,7 @@ class Epoch:
         self.check_binding(binding, key_id=key_id, network=network)
         floor = self.ceiling(binding.upper_height)
         if floor > self.last:
-            raise ValueError("exhausted")
+            raise Exhausted("exhausted")
         return floor
 
     def debit(self, inputs, verified_change):
