@@ -46,6 +46,11 @@ class Binding:
     key_id and network are opaque, independently established byte strings.
     The caller supplies the unique surviving binding for the actual key.
     A Python object cannot establish provenance or prevent rollback.
+
+    active False is a retired binding. reserve and recover refuse it for
+    good. A signature that uses no one-time index is still made under it,
+    with the same registration and payment checks. That operation is not
+    modelled here.
     """
     key_id: bytes
     network: bytes
