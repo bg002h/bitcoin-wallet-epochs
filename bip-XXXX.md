@@ -192,6 +192,8 @@ A device MAY additionally verify linked block headers from a trusted checkpoint 
 
 A verified chain prefix can establish that a minimum height was reached on that branch. A transaction inclusion proof can demonstrate that a specific sweep appears under a header, provided the verifier also fixes the depth of the Merkle tree, for example with a second proof for the coinbase transaction of the same block. Neither establishes that the supplied tip is the latest, that all blocks are valid or that an input remains unspent. After finalization a wallet MAY test local mempool acceptance without broadcasting. Fees, policy and conflicting spends can change after any check.
 
+Only one rule in this document assumes a reorganization depth. A migration is reported after the `depth` setting, and its status is reopened if a deeper reorganization undoes it (see Loss and migration). The rules for one-time indices assume no depth: the cursor never decreases and U covers heights on abandoned branches, so they hold after a reorganization of any depth. Next-block eligibility asks for one confirmation of each input and no further depth. If a reorganization later removes an input from the chain, the slot stays consumed. The export is never announced on chain. No reorganization can remove it, and no chain scan can find it: a wallet restored from its seed alone holds no record, no binding and no cursor.
+
 ### Recovery
 
 Exporters SHOULD select mode 0 by default. The mode byte is always present. Both modes distinguish five events.
