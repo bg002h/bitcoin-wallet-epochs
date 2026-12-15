@@ -35,7 +35,7 @@ lean -DwarningAsError=true -o Epoch.olean Epoch.lean
 LEAN_PATH=. leanchecker --verbose Epoch
 ```
 
-The proof establishes index ordering and checks recovery against the enrolled identity in a serialized model. The [transition examples](bip-XXXX/test_epoch.py) use a synthetic protected binding, verified input classifications and an approved signing plan. None of the code authenticates a node, provides protected storage, generates signatures or implements a full descriptor parser. The conventional public keys in the codec vectors are well known. **Never send funds to them.**
+The proof establishes index ordering and checks recovery against the enrolled identity in a serialized model. The [transition examples](bip-XXXX/test_epoch.py) use a synthetic protected binding, verified input classifications and an approved signing plan. None of the code authenticates a node, provides protected storage, generates signatures or parses descriptors beyond their byte rules and checksum. The conventional public keys in the codec vectors are well known. **Never send funds to them.**
 
 ## Review
 

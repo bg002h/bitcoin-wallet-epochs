@@ -19,8 +19,48 @@ def tagged(tag, message):
     return sha256(t + t + message).digest()
 
 
+INPUT_CHARSET = ("0123456789()[],'/*abcdefgh@:$%{}IJKLMNOPQRSTUVWXYZ&+-.;<=>?!^_|~"
+                 "ijklmnopqrstuvwxyzABCDEFGH`#\"\\ ")
+CHECKSUM_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
+GENERATOR = (0xf5dee51989, 0xa9fdca3312, 0x1bab10e32d, 0x3706b1677a, 0x644d626ffd)
+
+
+def checksum_ok(text):
+    """BIP 380 descsum_check: text ends in '#' and the eight checksum characters."""
+    if len(text) < 9 or text[-9] != "#":
+        return False
+    symbols, groups = [], []
+    for c in text[:-9]:
+        value = INPUT_CHARSET.find(c)
+        if value < 0:
+            return False
+        symbols.append(value & 31)
+        groups.append(value >> 5)
+        if len(groups) == 3:
+            symbols.append(groups[0] * 9 + groups[1] * 3 + groups[2])
+            groups = []
+    if groups:
+        symbols.append(groups[0] if len(groups) == 1 else groups[0] * 3 + groups[1])
+    for c in text[-8:]:
+        value = CHECKSUM_CHARSET.find(c)
+        if value < 0:
+            return False
+        symbols.append(value)
+    chk = 1
+    for value in symbols:
+        top = chk >> 35
+        chk = (chk & 0x7ffffffff) << 5 ^ value
+        for i, g in enumerate(GENERATOR):
+            if (top >> i) & 1:
+                chk ^= g
+    return chk == 1
+
+
 def descriptors(receive, change):
-    """Commit to two already validated, public, checksummed descriptor strings."""
+    """Commit to two public descriptor strings. Applies the byte rules only: the pair
+    differs, 1 to 65535 bytes each, bytes 0x21..0x7e, no '?' and a valid BIP 380
+    checksum. Nothing is parsed. Private keys, supported script types and disjoint
+    receive and change scripts are the signer's checks."""
     if receive == change:
         raise ValueError("same descriptor")
     pair = bytearray()
@@ -28,6 +68,8 @@ def descriptors(receive, change):
         b = text.encode("ascii")
         if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
             raise ValueError("descriptor framing")
+        if "?" in text or not checksum_ok(text):
+            raise ValueError("descriptor checksum or annotation")
         pair.extend(len(b).to_bytes(2, "big"))
         pair.extend(b)
     return tagged("WalletEpoch/Descriptors", pair)

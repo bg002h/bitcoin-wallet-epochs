@@ -44,9 +44,16 @@ The allowance is counted separately for each actual key. With a ranged descripto
 
 ### Interchange format
 
-An export consists of the record and the exact public receive and change descriptors, in that order. The three items may travel separately. Each descriptor MUST be a supported [BIP 380](https://bips.dev/380/) output descriptor including its valid eight-character checksum. Version 1 accepts printable non-space ASCII bytes `0x21` through `0x7e`, with no annotations or private keys. Each string is 1 through 65,535 bytes. Receive and change MUST differ. Signers MUST validate descriptor semantics and ensure unambiguous change classification before authorizing the policy.
+An export is three byte strings: the 112-byte record, the receive descriptor and the change descriptor. This document defines no container and no transmission order for them. A transport MUST deliver each byte string unmodified and MUST identify which descriptor is receive and which is change.
 
-The ordered pair must be supplied at registration. A device may retrieve either descriptor from an authenticated local copy. Use the exact exported bytes. Do not trim, sort, normalize derivation paths or change checksum spelling. Equivalent scripts can have different registration identifiers.
+Each descriptor MUST be a [BIP 380](https://bips.dev/380/) output descriptor with its eight-character checksum. Version 1 accepts only bytes `0x21` through `0x7e`. Each string, including `#` and its checksum, is at most 65,535 bytes. The two byte strings MUST differ. Before computing or comparing `policy`, every implementation MUST reject a descriptor string whose BIP 380 checksum does not verify, or which contains the byte `0x3f` (`?`, the annotation delimiter of draft BIP 393). An implementation that only stores or forwards an export MAY treat the two strings as opaque bytes.
+
+A signer MUST additionally parse both descriptors under BIP 380 before it authorizes the policy. It MUST reject a pair in which any key expression is a private key (a WIF key or an extended private key), in which an extended key carries the BIP 32 version bytes of another network (`xpub` on mainnet, `tpub` on every other network), or whose script type it does not implement. Receive and change MUST produce disjoint sets of output scripts. A signer MUST verify this before it authorizes the policy and MUST reject a pair it cannot verify. Byte inequality of the two strings is necessary and not sufficient.
+
+* If neither descriptor is ranged, the signer derives every script of both descriptors and rejects the pair if a script appears in both.
+* If either descriptor is ranged, the pair MUST be the two descriptors obtained from one [BIP 388](https://bips.dev/388/) wallet policy by taking, in every key expression, the first alternative of its `/<M;N>/*` step for receive and the second for change (the [BIP 389](https://bips.dev/389/) expansion, in that order), each written with its own checksum. The BIP 388 rules on distinct keys and disjoint `{M, N}` sets apply. A signer rejects every other ranged pair.
+
+The ordered pair MUST be supplied at registration. A device MAY retrieve either descriptor from an authenticated local copy. Implementations MUST use the exact exported bytes. They MUST NOT trim, sort, re-spell hardened markers, add or drop key origin information, normalize derivation paths or recompute the checksum. Equivalent scripts can have different registration identifiers.
 
 All integers are unsigned, big-endian. Offsets start at zero. Concatenation is denoted by `||`. For an ASCII tag `t` define
 
@@ -73,7 +80,7 @@ policy   = T("WalletEpoch/Descriptors", frame(receive) || frame(change))
 | 107 | 1 | reserved | Zero |
 | 108 | 4 | check | First four bytes of the record identifier |
 
-The identifier is `T("WalletEpoch/Record", record[0:108])` using a half-open byte range. Byte strings are shown in lowercase hexadecimal in the vectors. The binary record is the interchange object. No string prefix or PSBT field is allocated.
+The identifier is `T("WalletEpoch/Record", record[0:108])` using a half-open byte range. Byte strings are shown in lowercase hexadecimal in the vectors. When the record is exchanged as text it MUST be written as 224 lowercase hexadecimal characters with no prefix or separator. The binary record is the interchange object. No string prefix or PSBT field is allocated.
 
 A decoder MUST reject any other length, magic, version, reserved value or recovery mode, a bad check, a zero period or depth, and a debit limit above 2,100,000,000,000,000 satoshis. Let `N = last + 1`. Both initial and rate MUST be in `[1, N]`. Implementations MUST represent exhaustion even when N is 2^64. Arithmetic MUST be exact or checked and saturating at N. An unsupported range MUST be rejected.
 
@@ -249,13 +256,13 @@ This draft assigns no descriptor for a post-quantum key. It does not imply suppo
 
 ## Reference implementation and test vectors
 
-The [Python reference](bip-XXXX/epoch.py) implements the codec and pure transitions. A caller independently authenticates the registration and chain view, resolves every input and actual key, validates the payment, and serializes access. `Binding` represents the resulting protected state for one key. It is never an export field. The example uses an absent upper height in mode 0 and can initialize U to zero at trusted creation in mode 1.
+The [Python reference](bip-XXXX/epoch.py) implements the codec, the byte rules and the commitment for a descriptor pair, and pure transitions. It does not parse descriptors and does not implement a signing device. A caller independently authenticates the registration and chain view, resolves every input and actual key, validates the payment, and serializes access. `Binding` represents the resulting protected state for one key. It is never an export field. The example uses an absent upper height in mode 0 and can initialize U to zero at trusted creation in mode 1.
 
 Call `debit` with all locally classified inputs. For each key with fresh work, pass `reserve` the verified height and the distinct operation numbers from the approved plan. Persist the returned successor and binding before signing. `recover` requires the surviving binding. It raises `Exhausted`, a subclass of `ValueError`, when the cut lands on N. The caller must then persist retirement of stateful use. A retired binding refuses `reserve` and `recover`. The example does not model a stateless operation. The example supplies no validation service, persistent storage or authentication mechanism.
 
 The first record encodes the schedule in the worked example. Its full identifier is `5b9e5ddb639dc831511997f677961a57a1c55965f2d7eda1773b58dec744b0ba`. The trailing check bytes repeat the first four bytes of this value solely for corruption detection.
 
-The [vectors](bip-XXXX/vectors.json) include independent regtest records, malformed encodings and ceiling boundaries. The two conventional public-key descriptors exercise the byte format only. They provide no stateful cryptography. Never send funds to these example keys. Numeric fields named `last` and expected ceilings are decimal strings in JSON for exact representation. Each ceiling vector is `[zero-based record index, height, result]`.
+The [vectors](bip-XXXX/vectors.json) include independent regtest records, malformed encodings, descriptor pairs and ceiling boundaries. The conventional descriptors exercise the byte format only. They provide no stateful cryptography. Never send funds to these example keys. Numeric fields named `last` and expected ceilings are decimal strings in JSON for exact representation. Each ceiling vector is `[zero-based record index, height, result]`. Each entry of `descriptor_pairs` has a `comment`, `receive` (or `receive_repeat`, a string and the number of times it is repeated, between the optional `receive_prefix` and `receive_suffix`), `change`, the `rule` it violates, the decision of the byte rules in `codec` and, where given, the expected `policy`.
 
 The [tests](bip-XXXX/test_epoch.py) include changed records, missing or retired bindings, mixed inputs, stale restores, duplicate sessions, interruptions, saturation and fork changes. The [Lean model](bip-XXXX/Epoch.lean) proves monotonicity, strict index ordering and the necessary wait after a cut. A batch is modeled as consecutive single-index commits. `checkedCutSafe` shows that a successful check preserves the enrolled history and skips every earlier reservation. It assumes a unique schedule per authenticated identifier, one serialized history per key that starts unused, and a protected bound that never decreases, covers that history and is advanced no later than each commit. It does not establish those facts for a device.
 

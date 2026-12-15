@@ -4,11 +4,14 @@ import json
 from pathlib import Path
 import unittest
 
-from epoch import Binding, Epoch, Exhausted, MAX_SATS, U32, U64, descriptors
+from epoch import Binding, Epoch, Exhausted, MAX_SATS, U32, U64, checksum_ok, descriptors
 
 VECTORS = json.loads(Path(__file__).with_name("vectors.json").read_text())
 GOOD = VECTORS["valid"]
 A, B, LARGE = [Epoch.decode(bytes.fromhex(v["wire"])) for v in GOOD]
+PAIR_ERROR = {"length 1..65535": "descriptor framing",
+              "bytes 0x21..0x7e": "descriptor framing|ascii",
+              "receive and change differ": "same descriptor"}
 H = 904_320
 NEXT = H + 144
 KEY = dict(key_id=b"key A", network=b"regtest")
@@ -45,6 +48,36 @@ class Wire(unittest.TestCase):
         for v in VECTORS["invalid"]:
             with self.subTest(v["reason"]), self.assertRaises(ValueError):
                 Epoch.decode(bytes.fromhex(v["wire"]))
+
+    def test_descriptor_rules(self):
+        # The byte rules of the "Interchange format" section for the two strings.
+        self.assertTrue(checksum_ok("raw(deadbeef)#89f8spxm"))  # BIP 380 test vectors
+        for bad in ["raw(deadbeef)", "raw(deadbeef)#", "raw(deadbeef)#89f8spxmx",
+                    "raw(deadbeef)#89f8spx", "raw(deedbeef)#89f8spxm", "raw(deedbeef)##9f8spxm",
+                    "raw(\u00dc)#00000000"]:
+            self.assertFalse(checksum_ok(bad), bad)
+        # Not in BIP 380: upper case, and another character where '#' belongs.
+        self.assertFalse(checksum_ok("raw(deadbeef)#89F8SPXM"))
+        self.assertFalse(checksum_ok("raw(deadbeef)!89f8spxm"))
+        r, c = GOOD[0]["receive"], GOOD[0]["change"]
+        self.assertNotEqual(descriptors(c, r), descriptors(r, c))  # order matters
+        for v in VECTORS["descriptor_pairs"]:
+            receive = v.get("receive")
+            if receive is None:
+                text, count = v["receive_repeat"]
+                receive = v.get("receive_prefix", "") + text * count + v.get("receive_suffix", "")
+            with self.subTest(v["comment"]):
+                if v["codec"] == "accept":
+                    policy = descriptors(receive, v["change"])
+                    if "policy" in v:
+                        self.assertEqual(policy.hex(), v["policy"])
+                else:
+                    error = PAIR_ERROR.get(v["rule"], "descriptor checksum or annotation")
+                    with self.assertRaisesRegex(ValueError, error):
+                        descriptors(receive, v["change"])
+        for pair in [(r, c + " "), (r, c + "\t"), (r + "\x7f", c), (r, "")]:
+            with self.assertRaises(ValueError):
+                descriptors(*pair)
 
     def test_full_binding(self):
         r, c = GOOD[0]["receive"], GOOD[0]["change"]
