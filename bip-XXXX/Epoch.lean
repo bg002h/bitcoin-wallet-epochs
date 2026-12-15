@@ -1,0 +1,76 @@
+import Std
+namespace Epoch
+
+/-- Mathematical arithmetic, including the successor of a 64-bit maximum. -/
+structure Schedule where
+  start : Nat
+  period : Nat
+  initial : Nat
+  rate : Nat
+  last : Nat
+  pos : 0 < period
+
+def bound (s : Schedule) (h : Nat) : Nat :=
+  if h < s.start then 0 else
+  min (s.last + 1) (s.initial + s.rate * ((h - s.start) / s.period))
+
+theorem monotone (s : Schedule) {a b : Nat} (ab : a ≤ b) :
+    bound s a ≤ bound s b := by
+  unfold bound
+  by_cases ha : a < s.start
+  · simp [ha]
+  have hb : ¬ b < s.start := by omega
+  simp only [ha, hb, ↓reduceIte]
+  have d := Nat.div_le_div_right (c := s.period) (Nat.sub_le_sub_right ab s.start)
+  have := Nat.mul_le_mul_left s.rate d
+  omega
+
+/-- One actual key with one serialized authority. Variables are next index,
+    the protected height, then a ghost log of consumed indices, newest first.
+    Even abandoned reservations count. Recovery can only read a height at
+    least as high as the old one. Neither the cursor nor the protected
+    height can be reset by supplying a backup or a stale chain. -/
+inductive History (s : Schedule) : Nat → Nat → List Nat → Prop where
+  | fresh : History s 0 0 []
+  | commit {n high log h} :
+      History s n high log → n < bound s h →
+      History s (n + 1) (max high h) (n :: log)
+  | cut {n high log u} :
+      History s n high log → high ≤ u →
+      History s (bound s u) u log
+
+theorem invariant {s : Schedule} {n high : Nat} {log : List Nat}
+    (path : History s n high log) :
+    n ≤ bound s high ∧ log.Pairwise (· > ·) ∧ ∀ j ∈ log, j < n := by
+  induction path with
+  | fresh => simp
+  | @commit n high log h _ inside ih =>
+    obtain ⟨_, distinct, prior⟩ := ih
+    refine ⟨Nat.le_trans inside (monotone s (Nat.le_max_right high h)),
+      List.pairwise_cons.mpr ⟨prior, distinct⟩, ?_⟩
+    intro j hj
+    rcases List.mem_cons.mp hj with rfl | hj
+    · omega
+    · have := prior j hj
+      omega
+  | cut _ le ih =>
+    obtain ⟨limit, distinct, prior⟩ := ih
+    refine ⟨Nat.le_refl _, distinct, ?_⟩
+    intro j hj
+    exact Nat.lt_of_lt_of_le (prior j hj) (Nat.le_trans limit (monotone s le))
+
+theorem mustWait (s : Schedule) {u now : Nat}
+    (canCommit : bound s u < bound s now) : u < now := by
+  apply Nat.lt_of_not_ge
+  intro no
+  exact Nat.not_lt_of_ge (monotone s no) canCommit
+
+/-- A check on the example, including the boundary between periods. -/
+def demo : Schedule := ⟨900000, 144, 4, 1, 65535, by decide⟩
+example : bound demo 904320 = 34 ∧ bound demo 904463 = 34 ∧
+    bound demo 904464 = 35 := by decide
+
+#print axioms monotone
+#print axioms invariant
+#print axioms mustWait
+end Epoch

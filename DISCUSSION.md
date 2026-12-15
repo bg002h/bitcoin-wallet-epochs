@@ -1,0 +1,48 @@
+# What happens to the first signature after recovery?
+
+**A question for Bitcoin's post-quantum debate**
+
+When comparing signature proposals, ask each one to demonstrate the first safe spend after a failed signing attempt, a restored backup and a lost device. Measure the recovery witness and the cost of moving funds alongside the ordinary signature.
+
+## A payment that never appeared on chain
+
+A signer produces a partial signature using one-time index 33. Its battery dies before the PSBT reaches the host. An older backup says 33 is next. A chain rescan finds no payment.
+
+Now change just one detail. The battery dies immediately before signing. The backup and chain look identical. A wallet that blindly uses 33 again cannot distinguish these histories.
+
+The [draft](bip-XXXX.md) requires durable reservation before signing. A failed attempt may waste a slot. It must never return that slot to the available pool.
+
+## Can a calendar help?
+
+Imagine a savings wallet that typically signs once a month. Give it four initial signing slots per key and one more per 144 blocks. By the end of 30 intervals, it has permission to consume at most 34 indices, numbered 0 through 33. If it has used only three, it can still handle a burst of requests.
+
+If the **same device** loses its exact cursor but retains an independently protected record that no later interval was ever admitted, it could skip to 34 and wait for the next credit. This requires a compatible signature scheme, a hard ceiling on every allocation, and proof that no other session can use the key. The [Lean model](bip-XXXX/Epoch.lean) makes those assumptions explicit.
+
+Three counterexamples narrow the claim.
+
+* A chain reorganization can lower today's height below a height the signer used yesterday.
+* Two restored devices can independently choose 34. A verified header cannot decide which one owns the next signature.
+* With 256 slots and four available at the start, the recovery ceiling reaches capacity after 252 intervals. A low-volume signer may still have most slots left, yet the calendar can no longer recover them safely.
+
+For a lost device, the proposed rule is simpler. Use a fresh seed. Sweep through an available independent recovery path and verify the destination and confirmations. A routine renewal of an heir timelock cannot revoke an old signing ancestor.
+
+## What should different pools of money require?
+
+| Pool | Main design question |
+|---|---|
+| Everyday spending | Can the signer handle bursts, fee replacements and concurrent requests? |
+| Checking | How many attempts can be abandoned without blocking the next payment? |
+| Savings | Is waiting for another interval acceptable after a controlled recovery? |
+| Retirement or inheritance | Can the owner or heirs recover years later without the original device, online service or current counter? |
+
+A wallet can assign different policies to these pools. On-chain maturity controls when funds become spendable. Signer limits govern offline attempts. A debit cap limits one transaction. Each addresses a different risk.
+
+## Questions for reviewers
+
+1. Should version 1 include bounded recovery at all, or should every loss of trusted state require an independent fallback?
+2. What mechanism keeps a coarse bound intact when the exact cursor is lost, and what does that mechanism cost on real hardware?
+3. What are the witness size, fees, recovery delay and backup requirements for a wallet with 1, 10 and 100 affected outputs?
+4. Should a hardware signer insist on next-block eligibility by default, and how should it authenticate current input data when air-gapped?
+5. Can two independent implementations exchange this policy without either silently relaxing a restriction?
+
+[Draft BIP 360](https://bips.dev/360/) concerns an output construction. [Draft BIP 361](https://bips.dev/361/) discusses migration and legacy signature sunset. This wallet draft takes no position on activating either. The goal is to make recovery behavior part of the comparison before choosing a signature system.
