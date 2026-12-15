@@ -14,7 +14,7 @@
 
 This proposal defines a 112-byte record that binds a pair of public Bitcoin output descriptors to a signing policy for one wallet epoch. It specifies how a signer reserves one-time signature indices, how it behaves after an interruption, and when a replacement wallet may report funds as migrated.
 
-The record contains no live signing counter. A block-height schedule can limit how many indices an intact signer may use from each key. Under additional assumptions, that limit also bounds how far a signer must advance after losing its local cursor. Loss of the signing device always requires a new seed under this proposal.
+The record contains no live signing counter. A block-height schedule can limit how many indices an intact signer may use from each key. Under additional assumptions, that limit also bounds how far a signer must advance after losing its local cursor. A signer that may be in another party's hands always requires a new seed under this proposal. A signer that is erased, destroyed or replaced requires fresh keys for further stateful use.
 
 This is a wallet interoperability proposal. It changes no consensus rule, adds no signature algorithm and requires no on-chain metadata.
 
@@ -98,7 +98,7 @@ A signer MUST enforce the actual scheme's limits, including `N` no larger than t
 
 A successor within one pool MUST use a greater epoch number without wrapping and a separately authorized registration. The signer MUST show the pool name with the record at enrollment and MUST store it with the registration. Two registrations are in the same pool exactly when their stored names are byte-identical. A signer MUST refuse to enroll a record into a pool that already holds a different record with an equal or greater epoch number. Records of one pool are therefore enrolled in increasing order of their epoch numbers. Version 1 binds each one-time space to one identifier for its lifetime. The signer MUST reject enrollment under a different identifier even if the epoch number increases. A successor therefore needs distinct stateful keys. Repeating an identical enrollment MUST NOT reset state or reactivate a retired key. When a signer holds no binding for a key and cannot establish that the key is genuinely fresh (see below), enrollment MUST create the binding as retired: it holds no cursor and no bound, and it MUST NOT be accepted for a reservation or a recovery cut.
 
-Registering a successor does not change the rules for old outputs. An intact signer may retain the old registration to spend them under its original limits. Retirement MUST be irreversible for that signing space. A signing space is retired by exhaustion, by a cursor loss that is not recovered under mode 1, or by the owner's instruction through the channel used for enrollment. A key that is not genuinely fresh is retired from its enrollment. A request from the host MUST NOT retire a space. The signer MUST durably record a retirement before it deletes the cursor or the bound of that space and before it reports the retirement to anyone. The record survives a restart, so the report can be repeated. Retired records can be kept for observation. Device loss always invokes the loss procedure below.
+Registering a successor does not change the rules for old outputs. An intact signer may retain the old registration to spend them under its original limits. Retirement MUST be irreversible for that signing space. A signing space is retired by exhaustion, by a cursor loss that is not recovered under mode 1, or by the owner's instruction through the channel used for enrollment. A key that is not genuinely fresh is retired from its enrollment. A request from the host MUST NOT retire a space. The signer MUST durably record a retirement before it deletes the cursor or the bound of that space and before it reports the retirement to anyone. The record survives a restart, so the report can be repeated. Retired records can be kept for observation. Possible exposure of key material always invokes the loss procedure below.
 
 A restored or imported record MUST NOT be taken as evidence of a never-used key. Only trusted creation of a genuinely fresh key permits initializing its cursor to zero.
 
@@ -162,16 +162,17 @@ A verified chain prefix can establish that a minimum height was reached on that 
 
 ### Recovery
 
-Exporters SHOULD select mode 0 by default. The mode byte is always present. Both modes distinguish four events.
+Exporters SHOULD select mode 0 by default. The mode byte is always present. Both modes distinguish five events.
 
 | Event | Required action |
 |---|---|
 | Restart with intact, trusted state and exclusive control | Discard interrupted work and continue at the committed cursor. |
-| Lost or untrusted cursor, device still controlled | Mode 0 disables stateful use of every key whose cursor is lost. Mode 1 permits the procedure below only if all conditions hold. |
+| Cursor lost or untrusted on a signer that still holds the keys and was not erased or re-initialized | Mode 0 disables stateful use of every key whose cursor is lost. Mode 1 permits the procedure below only if all conditions hold. |
+| Keys restored or imported into a signer that holds no state for them, key material not exposed (an erased signer is re-initialized, a destroyed or discarded signer is replaced, or a further signer is added) | That signer enrolls every such key as retired (see Registration). Mode 1 is unavailable. The fallback below (a stateless operation of those keys where the scheme provides one, or a separate authorized recovery path) remains permitted. A new seed is not required. Further stateful use needs fresh keys, created as Registration requires. Deriving again a key that an earlier signer could have used is not creation of a fresh key. |
 | Exhaustion | Retire stateful use of that key. Never wrap, decrease or reset the cursor. |
-| Lost or potentially copied signing device | Require a new independent seed and migration. Neither mode authorizes restoration of the old stateful signing space. |
+| Key material possibly exposed (the signer is missing, stolen, or copied outside the owner's control) | Require a new independent seed and migration. Neither mode authorizes restoration of the old stateful signing space. |
 
-Stateful use of a key is **disabled** when the signer reserves nothing under it because its cursor is lost. It is **retired** when that is permanent and durably recorded as Registration requires. Under mode 0 a key with a lost cursor is retired. Under mode 1 it stays disabled until a cut succeeds, and is retired if none can.
+Stateful use of a key is **disabled** when the signer reserves nothing under it because its cursor is lost. It is **retired** when that is permanent and durably recorded as Registration requires. Under mode 0 a key with a lost cursor is retired. Under mode 1 it stays disabled until a cut succeeds, and is retired if none can. A cursor read from a backup is untrusted, however recent the backup: it cannot show that nothing was reserved after it was made.
 
 When stateful use of a key is disabled or retired, a wallet MAY use an independently safe stateless operation of that key permitted by the signature scheme, within that operation's own signature limit, or a separate authorized recovery path. Switching algorithms MUST NOT bypass the registration or payment policy: a stateless signature is made under the key's binding, active or retired, with the same registration checks, chain evidence and transaction policy, and it MUST NOT reserve or use a one-time index. If the binding itself is lost, those checks apply after the record has been enrolled again as Registration requires. If no authorized path remains, the wallet MUST decline signing. Before it issues a receive address, a wallet SHOULD build a transaction that spends through its recovery path and show the owner its size and fee. No independent recovery path is created by this record.
 
@@ -197,7 +198,7 @@ When the lost store held several cursors, the cut covers every initialized key w
 
 #### Loss and migration
 
-A wallet MUST treat the lost device's signing material and synchronized copies as exposed. It MUST provision a fresh independent seed for the replacement, verify its backup, and exclude exposed keys and their descendants from all successor paths, including delayed and change paths. Other independently held co-signers may remain. The wallet MUST verify an owner-controlled spending path on the destination. An epoch change derived solely from an exposed ancestor is insufficient.
+Where key material may be exposed, a wallet MUST treat that signing material and its synchronized copies as exposed. It MUST provision a fresh independent seed for the replacement, verify its backup, and exclude exposed keys and their descendants from all successor paths, including delayed and change paths. Other independently held co-signers may remain. The wallet MUST verify an owner-controlled spending path on the destination. An epoch change derived solely from an exposed ancestor is insufficient.
 
 The wallet MUST stop issuing old addresses and track affected receive and change outputs. It MUST report migration per outpoint. A migrated outpoint requires a reviewed transaction consuming that exact outpoint, verified successor destinations for the funds being moved, accounted fees, and at least the greater of the source and destination depth settings in the accepted chain. An unexplained spend is a separate condition. Broadcast alone is pending.
 
@@ -219,7 +220,7 @@ A savings pool whose outputs all use one stateful key starts at height 900,000 w
 | 904,463 | 34 | No further credit yet. |
 | 904,464 | 35 | Index 34 becomes eligible. |
 
-If the cursor alone was lost after the fourth row, an eligible mode 1 signer retaining the original protected binding and U = 904,320 would also restart at 34. Using the lower tip 904,319 instead would set the cursor to 33, and the next reservation would repeat index 33. Keeping U but changing the period to 1,440 would give a cut of 7. The identifier mismatch requires refusal before computing that cut. Losing the device requires a new seed in either mode.
+If the cursor alone was lost after the fourth row, an eligible mode 1 signer retaining the original protected binding and U = 904,320 would also restart at 34. Using the lower tip 904,319 instead would set the cursor to 33, and the next reservation would repeat index 33. Keeping U but changing the period to 1,440 would give a cut of 7. The identifier mismatch requires refusal before computing that cut. A signer that may be in another party's hands requires a new seed in either mode.
 
 With 500,000 satoshis of inputs, 250,000 of verified change, a payment of 249,000 and a fee of 1,000, debit is 250,000. A cap of 250,000 permits that payment. Increasing the fee by one satoshi at the expense of change exceeds the cap.
 
@@ -233,9 +234,11 @@ With 500,000 satoshis of inputs, 250,000 of verified change, a payment of 249,00
 
 **Why is retirement a durable record?** A signer that stops stateful signing for a key gives up an authority that must never return. An old cursor that comes back is how an index gets used twice. So the signer first records durably that it gave the authority up, then deletes its state, then says so. Whoever relies on the retirement waits for that statement. This is the order discussed for handing SHRINCS state from one device to another ([Delving Bitcoin topic 3666, posts 15 and 16](https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/15)). This version defines no such hand-off. A later one can build on the retired status: the giving signer retires the space and confirms that to one named receiver, and the receiver reserves nothing before it holds the confirmation. A lost confirmation leaves both signers on the stateless path, which is safe.
 
+**Where do fresh keys come from after a restore?** A signer restored from its seed holds the old keys and none of their state. Those keys stay usable through the fallback. Stateful signing needs keys that no earlier signer could have used. One way to get such keys from the same seed is a subaccount: the signer draws a new random identifier and derives new keys below it. This is proposed for SHRINCS on Delving Bitcoin ([topic 2158, post 21](https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/21), and [topic 3666](https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666)). That proposal is still changing, and this document does not depend on it. It asks only that a fresh key be created as Registration requires.
+
 **Why exclude a mnemonic counter?** A 256-slot key has 257 cursor positions including exhaustion, which fit in nine bits. Even a perfectly authenticated short phrase can be old. A printed identifier can help find the correct policy. It cannot authorize the next slot.
 
-**Why separate migration from renewal?** A scheduled change in heir eligibility can leave a signing ancestor unchanged. Recovery after device loss must remove the old authority. The on-chain cost of moving funds and the space required for the recovery witness belong in any cost comparison.
+**Why separate migration from renewal?** A scheduled change in heir eligibility can leave a signing ancestor unchanged. Recovery after a possible exposure of key material must remove the old authority. The on-chain cost of moving funds and the space required for the recovery witness belong in any cost comparison.
 
 ## Security and privacy considerations
 

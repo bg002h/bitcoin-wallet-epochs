@@ -24,7 +24,7 @@ Three counterexamples narrow the claim.
 * Two restored devices can independently choose 34. A verified header cannot decide which one owns the next signature.
 * With 256 slots and four available at the start, the recovery ceiling reaches capacity after 252 intervals. A low-volume signer may still have most slots left, yet the calendar can no longer recover them safely.
 
-For a lost device, the proposed rule is simpler. Use a fresh seed. Sweep through an available independent recovery path and verify the destination and confirmations. A routine renewal of an heir timelock cannot revoke an old signing ancestor.
+For a device that may be in another party's hands, the proposed rule is simpler. Use a fresh seed. Sweep through an available independent recovery path and verify the destination and confirmations. A routine renewal of an heir timelock cannot revoke an old signing ancestor.
 
 ## What should different pools of money require?
 

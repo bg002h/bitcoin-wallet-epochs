@@ -219,6 +219,9 @@ class Epoch:
 
         scheme_permits: the descriptor specification of the key type states that
         bounded recovery is permitted. A signer checks that at registration.
+        device_lost: the key material may be exposed (the signer is missing,
+        stolen or copied). Keys restored into a signer that holds no state for
+        them have no active binding, and check_binding refuses them.
         """
         if device_lost is not False:
             raise ValueError("new seed required")

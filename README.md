@@ -14,7 +14,8 @@ A 112-byte record accompanies the wallet's public receive and change descriptors
 |---|---|
 | Power loss after a reservation | Discard allocated slots and keep the durable successor. |
 | Cursor lost, device still controlled | Default to an independent safe fallback or refuse. Experimental recovery requires the original protected key and policy binding, its surviving height bound and exclusive control. |
-| Lost or potentially copied device | Create a new seed and track the migration of each affected output. |
+| Keys restored into a signer that holds no state for them (erased or replaced device, keys not exposed) | The old keys sign only through the fallback. Further stateful use needs fresh keys. |
+| Key material possibly exposed (device missing, stolen or copied) | Create a new seed and track the migration of each affected output. |
 | Old device signs after migration | On the accepted chain the swept inputs are already spent. The new outputs exclude the lost keys. |
 
 The central research question is whether a signer can preserve the original binding and a coarse upper bound more reliably than its exact cursor. If they can be rolled back together, the experimental recovery mode gives no advantage. A block height or a few words on paper cannot, by themselves, prove which indices remain unused.
