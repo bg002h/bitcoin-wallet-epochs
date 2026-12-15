@@ -70,27 +70,34 @@ The ordered pair MUST be supplied at registration. A device MAY retrieve either 
 All integers are unsigned, big-endian. Offsets start at zero. Concatenation is denoted by `||`. For an ASCII tag `t` define
 
 ```
-T(t, x)  = SHA256(SHA256(t) || SHA256(t) || x)
+T(t, x)  = SHA256(SHA256(t) ||
+                  SHA256(t) || x)
 frame(x) = uint16(len(x)) || x
-policy   = T("WalletEpoch/Descriptors", frame(receive) || frame(change))
+policy   = T(
+  "WalletEpoch/Descriptors",
+  frame(receive) || frame(change))
 ```
 
-| Offset | Bytes | Field | Meaning |
-|---:|---:|---|---|
-| 0 | 4 | magic | Hex `57534501`, ASCII WSE followed by version byte 1 |
-| 4 | 32 | genesis | Genesis block hash in the byte order of the displayed block hash, leftmost byte first |
-| 36 | 32 | policy | Descriptor commitment above |
-| 68 | 4 | epoch | Local epoch number |
-| 72 | 4 | start | First eligible tip height |
-| 76 | 4 | period | Blocks per credit interval |
-| 80 | 4 | initial | Number of slots available at start |
-| 84 | 4 | rate | Additional slots per complete interval |
-| 88 | 8 | last | Largest permitted index, inclusive |
-| 96 | 8 | max_debit | Per-transaction debit cap in satoshis, zero for no cap |
-| 104 | 2 | depth | Minimum confirmations for reporting migration |
-| 106 | 1 | recovery | 0 for conservative recovery, 1 for bounded recovery |
-| 107 | 1 | reserved | Zero |
-| 108 | 4 | check | First four bytes of the record identifier |
+Byte ranges are half-open.
+
+| Bytes | Field | Meaning |
+|---|---|---|
+| 0:4 | magic | Hex `57534501`, ASCII WSE followed by version byte 1 |
+| 4:36 | genesis | Genesis block hash in the byte order of the displayed block hash, leftmost byte first |
+| 36:68 | policy | Descriptor commitment above |
+| 68:72 | epoch | Local epoch number |
+| 72:76 | start | First eligible tip height |
+| 76:80 | period | Blocks per credit interval |
+| 80:84 | initial | Number of slots available at start |
+| 84:88 | rate | Additional slots per complete interval |
+| 88:96 | last | Largest permitted index, inclusive |
+| 96:104 | max_debit | Per-transaction debit cap in satoshis, zero for no cap |
+| 104:106 | depth | Minimum confirmations for reporting migration |
+| 106:107 | recovery | 0 for conservative recovery, 1 for bounded recovery |
+| 107:108 | reserved | Zero |
+| 108:112 | check | First four bytes of the record identifier |
+
+On mainnet the genesis field is `000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f`.
 
 The identifier is `T("WalletEpoch/Record", record[0:108])` using a half-open byte range. Byte strings are shown in lowercase hexadecimal in the vectors. When the record is exchanged as text it MUST be written as 224 lowercase hexadecimal characters with no prefix or separator. The binary record is the interchange object. No string prefix or PSBT field is allocated.
 
@@ -122,10 +129,12 @@ For the validated tip height H established under [Chain evidence](#chain-evidenc
 
 ```
 if H < start:
-    C(H) = 0
+  C(H) = 0
 else:
-    periods = floor((H - start) / period)
-    C(H) = min(N, initial + rate * periods)
+  periods = floor((H - start)
+                  / period)
+  C(H) = min(N, initial
+                + rate * periods)
 ```
 
 Credit accumulates without a write at each block. A signer MUST NOT change the cursor except by an irreversible reservation or by the recovery operation below. Unused credit permits bursts. The ceiling limits total allocations since `start`. It does not enforce a rolling spending rate or a minimum delay between two signatures.
@@ -162,7 +171,9 @@ A signer MAY support a separately authorized deferred-payment operation. The sig
 For ordinary and deferred payments the signer MUST independently establish that every input belongs to the same registered epoch and that signatures commit to all inputs and outputs. If any input is foreign, unknown or ambiguous, the signer MUST refuse the entire request before reserving any slots. This includes a request to sign only a subset of inputs. A different interface MUST NOT allow the same enrolled key to sign the mixed transaction. A signer MUST NOT sign with a covered key except as an ordinary payment, a deferred payment or another operation that the owner separately authorizes (a signed message, a [BIP 322](https://bips.dev/322/) proof, a proof of reserves). Every such signature that uses a one-time index reserves its slot through the procedure above. The signer MUST take the amount and output script of every input from data it can authenticate: the chain view, the full previous transaction whose hash equals the input's outpoint txid, or a signature hash that commits to the amounts and scripts of all inputs, as [BIP 341](https://bips.dev/341/) does. An amount supplied only in `PSBT_IN_WITNESS_UTXO` for a version 0 witness input is not authenticated. Compute
 
 ```
-debit = sum(input amounts) - sum(outputs independently verified as change)
+debit = sum(input amounts)
+      - sum(outputs independently
+            verified as change)
 ```
 
 Only change independently verified as wallet-controlled under the registered change policy qualifies: an output whose script the signer derives from the registered change descriptor. A label or address-book entry that names an output as the owner's does not make it change. Debit includes the fee. Amounts are integers in satoshis. A signer MUST refuse if the input total exceeds 2,100,000,000,000,000 or if verified change exceeds the input total. If max_debit is nonzero, the signer MUST refuse when debit is greater than max_debit. A debit equal to max_debit is permitted. A self-payment to a receive address counts as a debit. A migration to another policy is an external debit. Where an independent recovery path is needed to move a larger balance, it must have been provided for in the original spending policy. Registering a new epoch cannot bypass a limit on the old signer.
