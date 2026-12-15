@@ -8,7 +8,12 @@ from epoch import Binding, Epoch, Exhausted, MAX_SATS, U32, U64, checksum_ok, de
 
 VECTORS = json.loads(Path(__file__).with_name("vectors.json").read_text())
 GOOD = VECTORS["valid"]
-A, B, LARGE = [Epoch.decode(bytes.fromhex(v["wire"])) for v in GOOD]
+RECORDS = [Epoch.decode(bytes.fromhex(v["wire"])) for v in GOOD]
+A, B, LARGE = RECORDS[:3]
+RULE_ERROR = {"length": "record length", "check": "checksum",
+              "magic": "unsupported version or reserved byte",
+              "version": "unsupported version or reserved byte",
+              "reserved": "unsupported version or reserved byte"}
 PAIR_ERROR = {"length 1..65535": "descriptor framing",
               "bytes 0x21..0x7e": "descriptor framing|ascii",
               "receive and change differ": "same descriptor"}
@@ -45,8 +50,13 @@ class Wire(unittest.TestCase):
             x.match(x.genesis, v["receive"], v["change"], bytes.fromhex(v["id"]))
 
     def test_rejections(self):
+        # Only the two length cases may differ from 112 bytes. Every other wire
+        # must reach the rule it names and be refused for that reason.
         for v in VECTORS["invalid"]:
-            with self.subTest(v["reason"]), self.assertRaises(ValueError):
+            if v["rule"] != "length":
+                self.assertEqual(len(bytes.fromhex(v["wire"])), 112, v["reason"])
+            error = RULE_ERROR.get(v["rule"], "integer range")
+            with self.subTest(v["reason"]), self.assertRaisesRegex(ValueError, error):
                 Epoch.decode(bytes.fromhex(v["wire"]))
 
     def test_descriptor_rules(self):
@@ -99,7 +109,7 @@ class Wire(unittest.TestCase):
 class Signing(unittest.TestCase):
     def test_boundaries(self):
         for case, height, result in VECTORS["ceilings"]:
-            record = [A, B, LARGE][case]
+            record = RECORDS[case]
             self.assertEqual(record.ceiling(height), int(result))
 
     def test_psbt_abort_and_retry(self):
