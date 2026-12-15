@@ -1,0 +1,13 @@
+vectors.json: keys and counts                ok  (5 checks)  valid 7, ceilings 25, invalid 18, descriptor pairs 15
+valid records rebuilt from fields            ok  (70 checks)
+invalid wires: one named rule each           ok  (69 checks)  lengths [111, 112, 113]
+ceilings                                     ok  (26 checks)
+descriptor pairs: byte rules                 ok  (50 checks)
+worked example and numbers in the draft      ok  (52 checks)
+record table                                 ok  (3 checks)
+constants quoted from other documents        ok  (11 checks)
+cited line ranges and quoted rules           ok  (7 checks)
+forum posts the draft cites                  ok  (7 checks)
+DISCUSSION.md, README.md, Epoch.lean         ok  (9 checks)
+code blocks at most 60 characters wide       ok  (32 checks)  widest line 59
+recompute: all 341 checks in 12 groups passed

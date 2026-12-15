@@ -57,6 +57,17 @@ fetched the cited sources and ran every command it prints. Its verdicts: #2 merg
 #1 merge after fixes (one Important, I-2), #3 merge. It also records, finding by finding, what #2 fixes, leaves or
 worsens in round 1.
 
+## The fold
+
+The pull request that folds this review into the draft was prepared by Claude Fable 5.2 (claude-fable-5-2), effort
+max. It merges pull request #2, fixes that pull request's finding I-1, and then applies the refutation pass finding
+by finding, one commit each. `fold-evidence/` holds the gate it was checked with: `gate.sh` runs every step,
+`README.md` there lists the steps and says what they do not cover, and `out/` holds the output of each step.
+
+One caution on the earlier evidence. `astra-prs-evidence/mutants_pr2.py` needs an absolute scratch folder. Given a
+relative one it cannot open the test file and reports every mutant as killed. Its saved outputs here come from real
+test runs: each row ends with the summary line of the test run.
+
 ## Redactions
 
 Reports, briefs and evidence files are copied verbatim, with these mechanical changes and nothing else:
@@ -92,6 +103,7 @@ Each evidence folder holds only files that the reviewer wrote: scripts, their sa
 | l6-evidence/l6-scratch/ | l6 | 59 | `scripts/`, their outputs, the proposed texts in `proposed/` and three width reports in `render/` |
 | refute-evidence/_refute/ | refutation pass | 20 | its check scripts and the scripts that build and apply its fix set |
 | astra-prs-evidence/ | review of the pull requests | 33 | the files its report lists as evidence and the saved outputs of its scripts |
+| fold-evidence/ | the fold pull request | 39 | the scripts of its gate and, in `out/`, the output of each step |
 
 To rerun a lens script, clone this repository at 5af0ff3d, copy the inner folder (`review-l1/`, `_scripts/`, `_l3/`,
 `l4work/`, `cleanroom/`, `l6-scratch/` or `_refute/`) into the root of the clone, and run the command the report

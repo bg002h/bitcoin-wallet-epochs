@@ -1,0 +1,31 @@
+test_batch_tracks_fresh_operations (__main__.Signing) ... ok
+test_binding_shape (__main__.Signing) ... ok
+test_bound_cannot_contradict_cursor (__main__.Signing) ... ok
+test_boundaries (__main__.Signing) ... ok
+test_debit_includes_fee (__main__.Signing) ... ok
+test_debit_ranges (__main__.Signing) ... ok
+test_decline (__main__.Signing) ... ok
+test_exhaustion_is_its_own_error (__main__.Signing) ... ok
+test_false_exclusivity (__main__.Signing) ... ok
+test_final_slot (__main__.Signing) ... ok
+test_full_id_even_when_check_bytes_match (__main__.Signing) ... ok
+test_governing_record_survives_cursor_loss (__main__.Signing) ... ok
+test_height_range (__main__.Signing) ... ok
+test_psbt_abort_and_retry (__main__.Signing) ... ok
+test_recovery (__main__.Signing) ... ok
+test_reorg (__main__.Signing) ... ok
+test_small_domains (__main__.Signing) ... ok
+test_stale_cursor_restore (__main__.Signing) ... ok
+test_understated_high_water_mark (__main__.Signing) ... ok
+test_unusable_authority (__main__.Signing) ... ok
+test_whole_payment_membership (__main__.Signing) ... ok
+test_descriptor_rules (__main__.Wire) ... ok
+test_examples (__main__.Wire) ... ok
+test_full_binding (__main__.Wire) ... ok
+test_reject_unencodable (__main__.Wire) ... ok
+test_rejections (__main__.Wire) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.055s
+
+OK

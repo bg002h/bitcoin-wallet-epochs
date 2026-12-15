@@ -1,0 +1,8 @@
+none (unmodified)                                    builds
+checkedCutSafe concludes n < next                    rejected, 1 errors, first: Epoch.lean:105:38: error: Application type mismatch: The arg
+checkedCutSafe without the covering bound            rejected, 1 errors, first: Epoch.lean:104:38: error: Application type mismatch: The arg
+checkedCut without the identity comparison           rejected, 5 errors, first: Epoch.lean:84:44: error: Variable name `stored` is not expli
+example expects a cut of 35                          rejected, 1 errors, first: Epoch.lean:119:73: error: Tactic `decide` proved that the pr
+History.cut without high ≤ u                         rejected, 2 errors, first: Epoch.lean:59:74: error: Application type mismatch: The argu
+noCommitAtOrBelowCut for heights above the cut       rejected, 1 errors, first: Epoch.lean:74:2: error: omega could not prove the goal:
+lean mutants: 6, rejected: 6

@@ -1,0 +1,59 @@
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/check_output.py readme-blocks ../gate-work
+PASS 01-readme-blocks: readme blocks: 2 written
+# readme-block-1.sh is command block 1 of README.md:
+#   python3 -B bip-XXXX/test_epoch.py -v
+$ bash ../gate-work/readme-block-1.sh
+PASS 02-tests: Ran 26 tests in 0.049s
+$ python3.10 -B bip-XXXX/test_epoch.py -v
+PASS 03-tests-python-min: Ran 26 tests in 0.055s
+# readme-block-2.sh is command block 2 of README.md:
+#   cd bip-XXXX && rm -f Epoch.olean &&
+#   lean -DwarningAsError=true -o Epoch.olean Epoch.lean &&
+#   LEAN_PATH=. leanchecker --verbose Epoch
+$ bash ../gate-work/readme-block-2.sh
+PASS 04-lean: replaying Epoch
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/check_output.py lean-axioms ../gate-work/out/04-lean.out
+PASS 05-lean-axioms: axioms: 5 theorems (monotone, invariant, mustWait, noCommitAtOrBelowCut, checkedCutSafe) depend only on ['Quot.sound', 'propext']
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/lean_mutants.py bip-XXXX ../gate-work/lean
+PASS 06-lean-mutants: lean mutants: 6, rejected: 6
+$ bash reviews/2026-12-15-multi-lens/fold-evidence/fetch_sources.sh ../gate-sources
+PASS 07-fetch-sources: fetched: 20 files, 0 failed
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/recompute.py . ../gate-sources
+PASS 08-recompute: recompute: all 341 checks in 12 groups passed
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/controls.py . ../gate-sources ../gate-work/controls
+PASS 09-recompute-controls: controls: 5, refused: 5
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/links_control.py ../gate-work/link-controls
+PASS 10-link-controls: link controls: 7 broken, refused: 7; 3 good, accepted: 3
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/links.py . ../gate-work/links
+PASS 11-links: links: 47 distinct, 38 fetched, 0 failed
+$ python3 -B reviews/2026-12-15-multi-lens/l3-evidence/_l3/scripts/a1_fix_check.py . 200000
+PASS 12-l3-1-rule-trials-run: boundid_reuse                0
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/check_output.py trials-rule ../gate-work/out/12-l3-1-rule-trials-run.out
+PASS 13-l3-1-rule-trials: l3-1 rule trials: 200000 trials; a height alone reuses in 931 (control); a bound tied to the record identifier reuses in 0 and refuses 99259
+$ python3 -B reviews/2026-12-15-multi-lens/astra-prs-evidence/p_a1_fix_check.py ../gate-work/main . 200000
+PASS 14-l3-1-reference-trials-run: pr2_reuse                          0
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/check_output.py trials-reference ../gate-work/out/14-l3-1-reference-trials-run.out
+PASS 15-l3-1-reference-trials: l3-1 reference trials: 180550 histories, 103307 cuts accepted, 103307 reservations after a cut, reuse 0; control (rule at 5af0ff3) reuses in 931 of 196255
+$ python3 -B reviews/2026-12-15-multi-lens/astra-prs-evidence/modelcheck_pr2.py . 14
+PASS 16-model-check-run:     {'states': 551, 'reservations': 1568, 'cuts': 179, 'p1_signed_twice': 0, 'p2_cut_below_signed': 0, 'p3_stuck': 6}
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/check_output.py model-check ../gate-work/out/16-model-check-run.out
+PASS 17-model-check: model check: 6 runs, signed twice 0, cut below a signed index 0, stuck with the bound written first 0
+$ bash reviews/2026-12-15-multi-lens/astra-prs-evidence/printed/timewarp.sh
+PASS 18-headers-without-bip54: accepted at height 10336608 ; target at the limit: True
+$ bash reviews/2026-12-15-multi-lens/astra-prs-evidence/printed/timewarp.sh bip54
+PASS 19-headers-with-bip54: rejected: first block of a period more than 7200 s below its predecessor at height 901152 ; target at the limit: False
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/differential_fold.py . ../gate-work/differential 24 1000000 20261215
+PASS 20-differential: differential: decode 24000000, encode 6000000, ceiling 190592445, policy 1200000 (14999 accepted), debit 16589610 cases; disagreements 0; debit_range_divergence 0; policy_strict_divergence 0
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/differential_fold.py . ../gate-work/differential-controls 8 20000 20261215 controls
+PASS 21-differential-controls: differential controls: 9, detected: 9
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/mutants.py bip-XXXX ../gate-work/mutants
+PASS 22-mutants: mutants: 62, surviving: 0, not applicable: 0
+$ python3 -B reviews/2026-12-15-multi-lens/astra-prs-evidence/mutants_pr2.py . <work>/mutants-pr2
+PASS 23-mutants-pr2-list-run: mutants 41  killed 41  survived 0
+$ python3 -I -B reviews/2026-12-15-multi-lens/fold-evidence/check_output.py mutants-pr2 ../gate-work/out/23-mutants-pr2-list-run.out
+PASS 24-mutants-pr2-list: mutants of the review of PR #2: 41 killed by failing tests, 41 rows
+$ typos --config ../gate-sources/bips-typos.toml bip-XXXX.md README.md DISCUSSION.md bip-XXXX
+PASS 25-typos: exit status 0, 0 lines of output
+$ git diff --check 5af0ff3d1d4fb6b00b9a3cfcbd5ed3d479da5bf0 HEAD -- bip-XXXX.md README.md DISCUSSION.md bip-XXXX reviews/2026-12-15-multi-lens/fold-evidence :\(exclude\)reviews/2026-12-15-multi-lens/fold-evidence/out
+PASS 26-whitespace: exit status 0, 0 lines of output
+gate: 26 steps, all passed; bip-XXXX.md ed0d37ee030c3603e7939d19f3e0edd728c6a7c3, bip-XXXX/ 8650668391cc14c9d0c96cac6f7317cb8f308089

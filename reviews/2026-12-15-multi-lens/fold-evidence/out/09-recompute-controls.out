@@ -1,0 +1,7 @@
+none (unaltered copy)                            recompute: all 341 checks in 12 groups passed
+one ceiling result raised by one                 refused in group 'ceilings'
+an invalid wire that breaks two rules            refused in group 'invalid wires: one named rule each'
+a valid record with another record's identifier  refused in group 'valid records rebuilt from fields'
+worked example: ceiling 35 at 904,320            refused in group 'worked example and numbers in the draft'
+a code line of 61 characters                     refused in group 'code blocks at most 60 characters wide'
+controls: 5, refused: 5

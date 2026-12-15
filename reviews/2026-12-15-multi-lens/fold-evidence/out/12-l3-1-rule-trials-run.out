@@ -1,0 +1,7 @@
+trials 200000
+height_reuse                 931
+ceiling_reuse                0
+boundid_reuse                0
+boundid_refused              99259
+height_same_record_reuse     0
+same_record_trials           96996
