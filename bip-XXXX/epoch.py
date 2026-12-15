@@ -215,7 +215,11 @@ class Epoch:
         return Reservation(next_index, successor, binding)
 
     def recover(self, binding, *, key_id, network, exclusive, scheme_permits, device_lost):
-        """Compute a cut only from surviving, independently protected state."""
+        """Compute a cut only from surviving, independently protected state.
+
+        scheme_permits: the descriptor specification of the key type states that
+        bounded recovery is permitted. A signer checks that at registration.
+        """
         if device_lost is not False:
             raise ValueError("new seed required")
         if self.recovery != 1 or exclusive is not True or scheme_permits is not True:
