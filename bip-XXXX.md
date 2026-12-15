@@ -166,6 +166,8 @@ Ordinary payments MUST be next-block eligible at the signer's accepted tip. The 
 
 A nonzero locktime alone does not imply a future payment.
 
+Open question: whether next-block eligibility should be a requirement or a default that the owner can change is not settled. See question 4 in [DISCUSSION.md](DISCUSSION.md).
+
 A signer MAY support a separately authorized deferred-payment operation. The signer MUST show which conditions are deferred. It MUST NOT sign until the user approves that exception for the specific transaction. Only lock conditions may be deferred: an absolute lock, a relative lock or coinbase maturity that is not yet satisfied. The existence, amount and epoch membership of every input may not be deferred. A deferred payment MUST NOT waive registration, debit limits, signature accounting or key exclusivity. The policy cannot tell when a user will broadcast a transaction that is already eligible.
 
 For ordinary and deferred payments the signer MUST independently establish that every input belongs to the same registered epoch and that signatures commit to all inputs and outputs. If any input is foreign, unknown or ambiguous, the signer MUST refuse the entire request before reserving any slots. This includes a request to sign only a subset of inputs. A different interface MUST NOT allow the same enrolled key to sign the mixed transaction. A signer MUST NOT sign with a covered key except as an ordinary payment, a deferred payment or another operation that the owner separately authorizes (a signed message, a [BIP 322](https://bips.dev/322/) proof, a proof of reserves). Every such signature that uses a one-time index reserves its slot through the procedure above. The signer MUST take the amount and output script of every input from data it can authenticate: the chain view, the full previous transaction whose hash equals the input's outpoint txid, or a signature hash that commits to the amounts and scripts of all inputs, as [BIP 341](https://bips.dev/341/) does. An amount supplied only in `PSBT_IN_WITNESS_UTXO` for a version 0 witness input is not authenticated. Compute
@@ -209,6 +211,8 @@ When stateful use of a key is disabled or retired, a wallet MAY use an independe
 #### Mode 1, bounded recovery
 
 This mode is experimental. A signer never infers from the text of a signature scheme that the scheme permits it. A key type may use mode 1 only if the specification that defines the descriptor for that key type states that bounded recovery under this document is permitted for it, and gives the cursor to use after a cut, including any alignment the scheme needs. No such specification exists at the time of writing, so no key type can use mode 1 yet. A signer MUST refuse to register a record whose recovery byte is 1 unless the descriptor specification of every stateful key type the record covers carries that statement. Mode 0 is available for every scheme.
+
+Open question: whether version 1 should include this mode at all. See question 1 in [DISCUSSION.md](DISCUSSION.md).
 
 A device that still has exclusive control but has lost its cursor MUST NOT perform this recovery unless it can establish all of the following.
 
