@@ -69,7 +69,8 @@ class Binding:
 
 @dataclass(frozen=True)
 class Reservation:
-    """Commit successor and binding together before using any slot."""
+    """Persist both before using any slot. The binding carries the bound: write
+    it no later than the successor, or both in one atomic commit."""
     first: int
     successor: int
     binding: Binding
