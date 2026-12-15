@@ -1,0 +1,5 @@
+transaction: {'inputs': [('epoch', 1000000000), ('foreign', 1000)], 'outputs': [('attacker', 999990000)], 'fee': 11000}
+the same payment without the foreign input:
+    refused by the reference debit(): debit cap
+reading A: REFUSED: an input is outside the registered epoch
+reading B: SIGNED outside the profile: debit check not run; 1000000000 sat of epoch funds leave in one transaction (cap 250000)

@@ -1,0 +1,19 @@
+== part 1: one accepted false height (record A, worked example) ==
+honest tip 904320: ceiling 34 of N=65536
+false tip +1 day   (144 blocks)      h=    904464: ceiling     35  slots released at once      1  | mode 1 later: cut lands at 35; next credit needs a real tip >= 904608
+false tip +1 year  (52,560 blocks)   h=    956880: ceiling    399  slots released at once    365  | mode 1 later: cut lands at 399; next credit needs a real tip >= 957024
+false tip +10 years                  h=   1429920: ceiling   3684  slots released at once   3650  | mode 1 later: cut lands at 3684; next credit needs a real tip >= 1430064
+false tip first height with C = N    h=  10336608: ceiling  65536  slots released at once  65502  | mode 1 later: recover() raises: exhausted
+false tip 2^32 - 1                   h=4294967295: ceiling  65536  slots released at once  65502  | mode 1 later: recover() raises: exhausted
+
+== part 2: work to manufacture m headers above a checkpoint ==
+m=      144 headers  left=   1:      36.8   left=1008:     144.0   left=2016:     144.0
+m=     2016 headers  left=   1:     504.8   left=1008:    1260.0   left=2016:    2016.0
+m=    52560 headers  left=   1:     673.0   left=1008:    1680.0   left=2016:    2688.0
+m=   525600 headers  left=   1:     673.0   left=1008:    1680.0   left=2016:    2688.0
+m=  9436608 headers  left=   1:     673.0   left=1008:    1680.0   left=2016:    2688.0
+limit as m grows (left=1)   : 673.0 ~ 1 + 2016/3 = 673.0
+limit as m grows (left=2016): 2688.0 ~ 2016 * 4/3 = 2688.0
+with a difficulty floor at 1 and checkpoint difficulty 1e14:
+   m = 9,436,608 (enough for C = N in record A), left=1   : 673.0000000938928
+   periods until the floor is reached                      : 24
