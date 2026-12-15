@@ -26,6 +26,10 @@ Three counterexamples narrow the claim.
 
 For a lost device, the proposed rule is simpler. Use a fresh seed. Sweep through an available independent recovery path and verify the destination and confirmations. A routine renewal of an heir timelock cannot revoke an old signing ancestor.
 
+## What can an owner independently check?
+
+A verified signature may identify the exact leaf used for one input. A user-confirmed date and a trusted earlier observation can also flag implausible heights. [Worked examples](bip-XXXX/evidence.md) cover private signing receipts, the difference between a leaf coordinate and a wallet counter, and a date check using an assumed average of 9 to 11 minutes per block. Neither observation proves that a slot is unused.
+
 ## What should different pools of money require?
 
 | Pool | Main design question |
