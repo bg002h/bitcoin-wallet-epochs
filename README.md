@@ -13,11 +13,11 @@ A 112-byte record accompanies the wallet's public receive and change descriptors
 | Event | Wallet behavior |
 |---|---|
 | Power loss after a reservation | Discard allocated slots and keep the durable successor. |
-| State lost, device still controlled | Default to an independent safe fallback or refuse. An experimental mode requires a protected upper bound and exclusive control. |
+| Cursor lost, device still controlled | Default to an independent safe fallback or refuse. Experimental recovery requires the original protected key and policy binding, its surviving height bound and exclusive control. |
 | Lost or potentially copied device | Create a new seed and track the migration of each affected output. |
 | Old device signs after migration | On the accepted chain the swept inputs are already spent. The new outputs exclude the lost keys. |
 
-The central research question is whether a signer can preserve a coarse upper bound more reliably than its exact cursor. If both can be rolled back together, the experimental recovery mode gives no advantage. A block height or a few words on paper cannot, by themselves, prove which indices remain unused.
+The central research question is whether a signer can preserve the original binding and a coarse upper bound more reliably than its exact cursor. If they can be rolled back together, the experimental recovery mode gives no advantage. A block height or a few words on paper cannot, by themselves, prove which indices remain unused.
 
 ## Reproduce the checks
 
@@ -35,7 +35,7 @@ lean -DwarningAsError=true -o Epoch.olean Epoch.lean
 LEAN_PATH=. leanchecker --verbose Epoch
 ```
 
-The proof establishes an index-ordering invariant in a serialized model. The tests include examples where the assumptions fail. None of the code generates signatures, stores keys, implements a full descriptor parser or talks to a Bitcoin node. The conventional public keys in the codec vectors are well known. **Never send funds to them.**
+The proof establishes index ordering and checks recovery against the enrolled identity in a serialized model. The [transition examples](bip-XXXX/test_epoch.py) use a synthetic protected binding, verified input classifications and an approved signing plan. None of the code authenticates a node, provides protected storage, generates signatures or implements a full descriptor parser. The conventional public keys in the codec vectors are well known. **Never send funds to them.**
 
 ## Review
 
