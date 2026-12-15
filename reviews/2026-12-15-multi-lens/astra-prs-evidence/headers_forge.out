@@ -1,0 +1,56 @@
+== A. transcription check against real mainnet retargets ==
+period 897120..899135: computed 0x17023774  real bits of 899136 0x17023774  match True
+period 899136..901151: computed 0x17023a04  real bits of 901152 0x17023a04  match True
+period 977760..979775: computed 0x17021709  real bits of 979776 0x17021709  match True
+period 687456..689471: computed 0x171398ce  real bits of 689472 0x171398ce  match True
+period 685440..687455: computed 0x170e1ef9  real bits of 687456 0x170e1ef9  match True
+
+checkpoint 900000: bits 0x17023774 time 1749188499 mtp 1749187351 headers left in its period 1151
+work of one checkpoint block 545393083915689192344796 hashes; one block at the target limit 4295032833 hashes
+
+== B. no clock (l3-8): cost in checkpoint blocks, with and without the target limit ==
+   m headers    left=1, no limit      left=1, limit     left=2016, limit
+         144        36.750000000       36.750000000        144.000000000
+        2016       504.750000000      504.750000000       2016.000000000
+       52560       673.000000000      673.000000000       2688.000000000
+      525600       673.000000000      673.000000004       2688.000000004
+     9436608       673.000000000      673.000000074       2688.000000074
+  4294067295       673.000000000      673.000033816       2688.000033816
+retargets until the target limit is reached (left=1): 24
+one header at the target limit = 7.875e-15 checkpoint blocks; 2^32 of them = 3.382e-05 checkpoint blocks
+
+== C. trusted clock, every mainnet header rule of v30.0 enforced (PR #2 line 136) ==
+trusted now = 1797363796 (real tip 980316); checkpoint age 557.6 days; honest gain 80316 blocks
+forged chain accepted up to height 10336608 rejection: None
+   cumulative work at forged height    980316:   1823.000 checkpoint blocks
+   cumulative work at forged height   1000000:   1823.000 checkpoint blocks
+   cumulative work at forged height   2000000:   1823.000 checkpoint blocks
+   cumulative work at forged height  10336608:   1823.000 checkpoint blocks
+   lowest target reached equals the target limit: True
+   by checkpoint age (same checkpoint data, clock moved): work to forge +100,000 headers
+   age   10 days: stopped at +24524 headers (budget, 200022 blocks spent)
+   age   13 days: stopped at +69506 headers (budget, 200006 blocks spent)
+   age   15 days:      19529.2 checkpoint blocks
+   age   21 days:       4225.1 checkpoint blocks
+   age   28 days:       2790.5 checkpoint blocks
+   age   56 days:       1823.0 checkpoint blocks
+   age   70 days:       1823.0 checkpoint blocks
+   age  365 days:       1823.0 checkpoint blocks
+
+== D. the same forger against a verifier that also applies the two BIP 54 timestamp rules ==
+forged chain accepted up to height 901151 rejection: bip54: first block of a period below previous time - 7200
+checkpoint age 161 half-weeks; the honest chain gained 39.8 periods
+cheapest forged chain of K periods under the added rules (checkpoint blocks of work):
+   K =  10 periods (+  20160 headers): 2688
+   K =  20 periods (+  40320 headers): 2689
+   K =  30 periods (+  60480 headers): 2802
+   K =  36 periods (+  72576 headers): 4756
+   K =  38 periods (+  76608 headers): 7623
+   K =  39 periods (+  78624 headers): 1.147e+04
+   K =  40 periods (+  80640 headers): 1.94e+04
+   K =  42 periods (+  84672 headers): 6.955e+04
+   K =  45 periods (+  90720 headers): 1.103e+06
+   K =  50 periods (+ 100800 headers): 1.057e+09
+   K =  60 periods (+ 120960 headers): 1.108e+15
+   K =  80 periods (+ 161280 headers): 1.219e+27
+exit 0

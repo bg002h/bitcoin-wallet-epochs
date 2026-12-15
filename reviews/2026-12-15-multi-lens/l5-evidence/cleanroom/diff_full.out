@@ -1,0 +1,57 @@
+workers=24 per_worker=1000000 base_seed=20261215 seconds=260.0
+  ceiling_cases                190592445
+  ceiling_max_when_n_2_64      18446744069414584320
+  ceiling_n_2_64               2237652
+  ceiling_rejected_heights     54519298
+  ceiling_saturated            47377750
+  debit_cases                  16589610
+  debit_range_divergence       2348501
+  decode_accept                8294805
+  decode_cases                 24000000
+  decode_reject                15705195
+  encode_cases                 6000000
+  policy_accept                745723
+  policy_cases                 1200000
+  policy_strict_divergence     696969
+categories: {"bitflip": 958993, "bitflip-recheck": 958808, "multi-fault": 2399704, "random-bytes": 479136, "raw-random-fields": 4322301, "single-fault": 7675192, "valid": 7205866}
+single-fault cases [cases, rejected for the expected rule by BOTH]:
+  len-short    [451611, 451611]
+  len-long     [450783, 450783]
+  len-rand     [450942, 450942]
+  magic        [451595, 451595]
+  version      [451588, 451588]
+  reserved     [451063, 451063]
+  recovery     [451512, 451512]
+  period0      [451854, 451854]
+  depth0       [451316, 451316]
+  initial0     [451311, 451311]
+  rate0        [451463, 451463]
+  initial>N    [451635, 451635]
+  rate>N       [451047, 451047]
+  debit>max    [451688, 451688]
+  check-flip   [450820, 450820]
+  check-rand   [452320, 452320]
+  check-zero   [452644, 452644]
+rejection matrix (clean-room code | reference message): count
+  POLICY descriptor-charset | UnicodeEncodeError:'ascii' codec can't enco 107360
+  POLICY descriptor-charset | ValueError:descriptor framing        185634
+  POLICY descriptor-charset | ValueError:same descriptor           13878
+  POLICY descriptor-equal | ValueError:same descriptor             79352
+  POLICY descriptor-length | ValueError:descriptor framing         64492
+  POLICY descriptor-length | ValueError:same descriptor            3561
+  POLICY ok | ok                                                   745723
+  check | checksum                                                 2239362
+  check | integer range                                            363311
+  check | unsupported version or reserved byte                     67377
+  depth | integer range                                            858977
+  initial | integer range                                          1210447
+  length | record length                                           1545002
+  magic | unsupported version or reserved byte                     1453072
+  max_debit | integer range                                        1455735
+  period | integer range                                           719493
+  rate | integer range                                             978441
+  recovery | integer range                                         2206855
+  reserved | unsupported version or reserved byte                  1506515
+  version | unsupported version or reserved byte                   1100608
+DISAGREEMENTS (excluding the two documented divergences counted above): 0
+exit=0

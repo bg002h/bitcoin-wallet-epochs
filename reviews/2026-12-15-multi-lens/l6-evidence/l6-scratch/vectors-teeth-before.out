@@ -1,0 +1,18 @@
+== <local>/l6/bip-XXXX/vectors.json
+  truncated                  111 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'length'  -> tests its rule
+  trailing byte              113 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'length'  -> tests its rule
+  wrong version              111 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'version'  -> DOES NOT test its rule
+  reserved byte              111 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'reserved'  -> DOES NOT test its rule
+  unknown recovery mode      111 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'recovery mode'  -> DOES NOT test its rule
+  zero depth                 110 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'zero depth'  -> DOES NOT test its rule
+  zero period                108 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'zero period'  -> DOES NOT test its rule
+  zero initial               108 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'initial not in [1, N]'  -> DOES NOT test its rule
+  zero rate                  108 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'rate not in [1, N]'  -> DOES NOT test its rule
+  initial exceeds capacity   104 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'initial not in [1, N]'  -> DOES NOT test its rule
+  amount over limit          104 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'debit limit'  -> DOES NOT test its rule
+  stale checksum             111 bytes  length-only decoder rejects  rules violated: ['length']  labelled rule: 'bad check'  -> DOES NOT test its rule
+  a decoder that checks only the length rejects 12 of 12 invalid vectors
+  vectors that do not test the rule in their label: 10 of 12
+  rules of line 74 with at least one vector that isolates them: ['length']
+  rules of line 74 with none: ['magic', 'version', 'reserved', 'recovery mode', 'bad check', 'zero period', 'zero depth', 'debit limit', 'initial not in [1, N]', 'rate not in [1, N]']
+

@@ -1,0 +1,43 @@
+== D = 30 days: nominal 3796..4960, padded 3540..5216 ==
+year  days  below nominal  above nominal  below padded  above padded
+2011   335             19            144             0           113
+2012   366              0              0             0             0
+2013   365              0            253             0           174
+2014   365              0            155             0            42
+2015   365              0              0             0             0
+2016   366              0              0             0             0
+2017   365              0              0             0             0
+2018   365             10              2             0             0
+2019   365              0              0             0             0
+2020   366              0              0             0             0
+2021   365             34              0            16             0
+2022   365              0              0             0             0
+2023   365              0              0             0             0
+2024   366              0              0             0             0
+2025   365              0              0             0             0
+2026   349              0              0             0             0
+all   5798             63            554            16           329
+smallest gain 3457 blocks in the 30 days ending 2021-07-04: 12.50 minutes per block
+largest gain 6673 blocks in the 30 days ending 2011-05-30: 6.47 minutes per block
+
+== D = 365 days: nominal 47650..58560, padded 46799..59411 ==
+year  days  below nominal  above nominal  below padded  above padded
+2012   366              0             46             0            19
+2013   365              0            128             0           102
+2014   365              0            365             0           347
+2015   365              0             11             0             0
+2016   366              0              0             0             0
+2017   365              0              0             0             0
+2018   365              0              0             0             0
+2019   365              0              0             0             0
+2020   366              0              0             0             0
+2021   365              0              0             0             0
+2022   365              0              0             0             0
+2023   365              0              0             0             0
+2024   366              0              0             0             0
+2025   365              0              0             0             0
+2026   349              0              0             0             0
+all   5463              0            550             0           468
+smallest gain 51789 blocks in the 365 days ending 2021-07-18: 10.15 minutes per block
+largest gain 64723 blocks in the 365 days ending 2014-03-14: 8.12 minutes per block
+

@@ -1,0 +1,9 @@
+public descriptor: tr(c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5,{pk(79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798),and_v(v:pk(79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798),after(1))})#jdl2nj82
+importdescriptors: [(True, '')]
+inputs=1, signing keys=1 (pubkey 79be667ef9dcbbac.. if any), leaves offered=2
+taproot_script_path_sigs returned by the signer: 2
+   pubkey=79be667ef9dcbbac.. leaf_hash=763e9da064b9dc04.. sig=88225328911302ee..
+   pubkey=79be667ef9dcbbac.. leaf_hash=a9d814f0d26f3c34.. sig=8f4d47f80a74d1dd..
+taproot_key_path_sig present: False
+final witness: 3 items; signatures used in the witness: 1 of 2 produced
+testmempoolaccept: [(True, '')]

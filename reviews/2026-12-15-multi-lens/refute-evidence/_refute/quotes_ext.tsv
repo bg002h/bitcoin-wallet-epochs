@@ -1,0 +1,38 @@
+# SHRINCS pinned 7bfbd444 (l2-1, l2-3, l2-4, l2-5, l4-13; draft line 214)
+<local>/refute/_refute/src/shrincs-pinned.md	State counters must not be backed up and restored by any mechanism.
+<local>/refute/_refute/src/shrincs-pinned.md	State counters must not be exported and imported into other software.
+<local>/refute/_refute/src/shrincs-pinned.md	Implementations MUST ensure that a state counter is not modified, accidentally or maliciously, other than by the updates specified in this section.
+<local>/refute/_refute/src/shrincs-pinned.md	If correct state is not available for any reason, such as when restoring from a static backup, then a SHRINCS implementation MUST refuse to sign with the stateful path, and utilize only the stateless signing path.
+<local>/refute/_refute/src/shrincs-pinned.md	subsequent signatures will grow larger at a rate of 16 or 17 bytes per signature issued
+<local>/refute/_refute/src/shrincs-pinned.md	use the stateless component when signing state is unavailable (lost, uncertain, or intentionally reset, e.g. after seed recovery)
+<local>/refute/_refute/src/shrincs-pinned.md	a keypair restored from its seed can always sign with the stateless component
+<local>/refute/_refute/src/shrincs-pinned.md	Address reuse; L2 protocols; persistent identity
+<local>/refute/_refute/src/shrincs-pinned.md	Personal wallets; single-use certification; cooperative signing
+<local>/refute/_refute/src/shrincs-pinned.md	Version: 0.2.0
+<local>/refute/_refute/src/shrincs-pinned.md	On Managing State
+<local>/refute/_refute/src/shrincs-pinned.md	must never decrement
+<local>/refute/_refute/src/shrincs-state.md	she must use the highest of the n counters, or else use the stateless signing path
+<local>/refute/_refute/src/shrincs-state.md	one UXMSS SHRINCS key per address
+<local>/refute/_refute/src/shrincs-state.md	most counters staying between 0 and 2
+# RFC 8554 (draft line 231; l2-1)
+<local>/refute/_refute/src/rfc8554.txt	9.2.  Stateful Signature Algorithm
+<local>/refute/_refute/src/rfc8554.txt	A new second-level public/private key pair will be generated whenever the application (re)starts
+<local>/refute/_refute/src/rfc8554.txt	then the implementation MUST ensure that the incremented value has been stored before releasing the signature
+# RFC 8174 (l6-1)
+<local>/refute/_refute/src/rfc8174.txt	a lot of normative text does not use them and is still normative
+<local>/refute/_refute/src/rfc8174.txt	When these words are not capitalized, they have their normal English meanings and are not affected by this document
+<local>/refute/_refute/src/rfc8174.txt	normative text does not require the use of these key words
+# RFC 8391 (l2-1)
+<local>/refute/_refute/src/rfc8391.txt	An implementation MUST NOT output the signature before the private key is updated
+# IETF draft-ietf-pquip-hbs-state-04 (l2-1, l2-10)
+<local>/refute/_refute/src/hbs-state-04.txt	Time-based State Management
+<local>/refute/_refute/src/hbs-state-04.txt	Waiting until the start of the next time window avoids double signing
+<local>/refute/_refute/src/hbs-state-04.txt	Time on signing devices must not be allowed to ever move backwards
+# Bitcoin Core v30.0 (l4-1, l4-4, l4-14)
+<local>/refute/_refute/src/core-v30.0-policy.h	DEFAULT_MIN_RELAY_TX_FEE{100}
+<local>/refute/_refute/src/core-v30.0-policy.h	MAX_STANDARD_TX_WEIGHT{400000}
+<local>/refute/_refute/src/core-v30.0-wallet.h	DEFAULT_SPEND_ZEROCONF_CHANGE = true
+<local>/refute/_refute/src/core-v30.0-consensus.h	COINBASE_MATURITY = 100
+<local>/refute/_refute/src/core-v30.0-validation.cpp	bool CheckFinalTxAtTip(const CBlockIndex& active_chain_tip, const CTransaction& tx)
+<local>/refute/_refute/src/core-v30.0-validation.cpp	const int nBlockHeight = active_chain_tip.nHeight + 1;
+<local>/refute/_refute/src/core-v30.0-validation.cpp	const int64_t nBlockTime{active_chain_tip.GetMedianTimePast()};

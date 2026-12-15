@@ -1,0 +1,24 @@
+| plausible mistake | published valid + ceiling vectors |
+|---|---|
+| start itself not eligible (H <= start gives 0) | caught by ceilings[1] |
+| no H < start guard (floor of a negative quotient) | caught by ceilings[0] |
+| candidate height H+1 used instead of tip height | caught by ceilings[0], ceilings[2], ceilings[4], ceilings[6] ... |
+| periods counts the started interval (+1) | caught by ceilings[1], ceilings[2], ceilings[3], ceilings[4] ... |
+| periods rounds up | caught by ceilings[2], ceilings[4], ceilings[6], ceilings[8] |
+| interval boundary off by one block | caught by ceilings[2], ceilings[4], ceilings[6], ceilings[8] ... |
+| no saturation at N | caught by ceilings[10] |
+| saturates at last instead of N | caught by ceilings[9], ceilings[10] |
+| initial credit forgotten | caught by ceilings[1], ceilings[2], ceilings[3], ceilings[4] ... |
+| rate forgotten (one slot per interval) | caught by ceilings[8], ceilings[9], ceilings[10], ceilings[11] |
+| product truncated to 32 bits | caught by ceilings[11] |
+| sum truncated to 32 bits | caught by ceilings[11] |
+| N = last + 1 wraps to 0 in 64 bits | caught by ceilings[11] |
+| signed 64-bit sum | caught by ceilings[11] |
+| frame length little-endian | caught by valid[0] policy, valid[1] policy, valid[2] policy |
+| frame length one byte | caught by valid[0] policy, valid[1] policy, valid[2] policy |
+| tag hashed once | caught by valid[0] WseError, valid[1] WseError, valid[2] WseError, ceilings[0] ... |
+| descriptors hashed in the order change, receive | caught by valid[0] policy, valid[1] policy, valid[2] policy |
+| identifier over all 112 bytes | caught by valid[0] id, valid[1] id, valid[2] id |
+| integers little-endian in decode | caught by valid[0] fields, valid[0] encode, valid[2] fields, valid[2] encode |
+
+caught 20 of 20

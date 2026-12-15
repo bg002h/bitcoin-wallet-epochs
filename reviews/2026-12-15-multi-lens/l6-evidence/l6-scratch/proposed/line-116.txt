@@ -1,0 +1,1 @@
+For ordinary and deferred payments, a version 1 signer MUST refuse a transaction unless all inputs belong to the registered epoch and the signatures commit to all inputs and outputs. Compute

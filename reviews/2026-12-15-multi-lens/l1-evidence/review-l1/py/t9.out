@@ -1,0 +1,7 @@
+initial=8 = N=8, recovery=1: decode(encode) round-trips: True
+ceiling at start: 8; intact signer can reserve: (0, 3)
+recover(900000) -> ValueError(exhausted)
+recover(900001) -> ValueError(exhausted)
+recover(4294967295) -> ValueError(exhausted)
+recover(899999) -> 0   (bound below start: nothing was ever admitted)
+largest ceiling of any valid record (start 0, period 1, initial = rate = 2^32-1, height 2^32-1): 18446744069414584320 = 2^64 - 2^32: True; below N = 2^64: True

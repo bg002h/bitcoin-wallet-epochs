@@ -1,0 +1,15 @@
+== (1) per-transaction cap, no aggregate ==
+max_debit            : 250000 sat
+slots at saturation N: 65536
+outflow bound = N*cap : 16384000000 sat = 163.84 BTC
+each tx at the cap    : 250000 allowed
+
+== (2) one batch commits every remaining slot ==
+reserve(H, 0, 65536) -> [0, 65536)   (ceiling here C(H) = 65536)
+the draft commits 'successor' BEFORE signing (step 3); on interruption all are discarded (step 4).
+committed cursor after one interrupted batch: 65536 => key exhausted: True
+reference reserve() signature: reserve(self, height, next_index, count=1)
+
+== (3) self-payment burns a slot and the cap still binds it ==
+self-payment of 250,000 to a receive address: debit 250000 (counts as debit, uses one slot)
+self-payment of 250,001: debit cap (so each self-payment is <= cap, but each still consumes a slot)

@@ -1,0 +1,26 @@
+== honest history under the enrolled record A (worked example) ==
+record A id      : 5b9e5ddb639dc831511997f677961a57a1c55965f2d7eda1773b58dec744b0ba
+indices used     : 0..33 cursor 34
+protected bound U: 904320 (a bare height, as in the draft's example construction)
+honest cut C_A(U): 34
+
+== cursor and registration lost together; U survives ==
+A1 same descriptors, period 144 -> 1440
+   decodes: yes   policy field unchanged: True   id: 79ce74ae4aef28d9...
+   cut C'(U) = 7   next reservation at height 905760 uses index 7   REUSED: True
+   indices re-issued if the signer keeps going to its old cursor: 7..33
+A2 same descriptors, start 900000 -> 904000
+   decodes: yes   policy field unchanged: True   id: 0ff1d74237b73b5e...
+   cut C'(U) = 6   next reservation at height 904432 uses index 6   REUSED: True
+   indices re-issued if the signer keeps going to its old cursor: 6..33
+A3 same descriptors, start in the future (905000)
+   decodes: yes   policy field unchanged: True   id: 554ccd04244413e1...
+   cut C'(U) = 0   next reservation at height 905000 uses index 0   REUSED: True
+   indices re-issued if the signer keeps going to its old cursor: 0..33
+A4 older epoch 6 of the same pool, slower schedule
+   decodes: yes   policy field unchanged: True   id: 6d96a36242734b3e...
+   cut C'(U) = 8   next reservation at height 905040 uses index 8   REUSED: True
+   indices re-issued if the signer keeps going to its old cursor: 8..33
+
+== the same U with the record it was earned under is safe ==
+C_A(U) = 34 > last used index 33

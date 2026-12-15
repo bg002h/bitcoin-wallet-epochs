@@ -1,0 +1,12 @@
+bitcoind start exit: 0 Bitcoin Core starting
+node: /Satoshi:25.0.0/ version 250000 connections 0
+| case | getdescriptorinfo |
+|---|---|
+| plain, valid checksum (vectors.json receive) | accepted: hasprivatekeys=false, checksum=ucxz0gak |
+| BIP 393 annotated, valid checksum | REJECTED: error code: -5 error message: 'wpkh(0260b2003c386519fc9eadf2b5cf124dd8eea4c4e68d5e154050a9346ea98ce600)?bh=150000' is not a valid descriptor function |
+| no checksum | accepted: hasprivatekeys=false, checksum=ucxz0gak |
+| wrong checksum | REJECTED: error code: -5 error message: Provided checksum 'ucxz0gaq' does not match computed checksum 'ucxz0gak' |
+| private key (WIF of secret 1), valid checksum | accepted: hasprivatekeys=true, checksum=4wpu93nd |
+| space after a comma, no checksum | REJECTED: error code: -5 error message: Multi: key ' 02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5' is not valid |
+stop: Bitcoin Core stopping
+pid file gone: True

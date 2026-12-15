@@ -1,0 +1,36 @@
+Part 1: successor epoch keeps the key, later start
+  epoch 7: start=900000 period=144 initial=4 rate=1 last=65535 recovery=1
+  A.reserve(904320, 0, 34) -> (0, 34); used indices 0..33; committed cursor 34
+  successor epoch 8: start=904400, all other schedule fields unchanged; decode(encode) round-trips
+  intact cursor, S.reserve(904400, 34): ValueError(insufficient signing slots)
+  intact cursor: first height with S.ceiling > 34 is 908864 (31 intervals after the successor's start)
+  cursor lost; protected U = 904400; every admitted height (max 904320) is <= U: True
+  S.recover(904400, exclusive=True, scheme_permits=True, device_lost=False) -> 4
+  S.reserve(904544, 4) -> (4, 5)
+  index 4 already used under epoch 7: True   <-- REUSE
+
+Part 2: intact cursor 34, one more signature under the successor epoch: three readings of line 82
+  tip 904464: old schedule C=35, successor schedule C=4: (A) both bind, min=4: refuses; (B) successor only: refuses; (C) old schedule keeps governing the key: signs index 34
+  tip 906000: old schedule C=45, successor schedule C=15: (A) both bind, min=15: refuses; (B) successor only: refuses; (C) old schedule keeps governing the key: signs index 34
+  tip 908864: old schedule C=65, successor schedule C=35: (A) both bind, min=35: signs index 34; (B) successor only: signs index 34; (C) old schedule keeps governing the key: signs index 34
+  more generous successor (initial=100), tip 904320: old C=34, successor C=130: (A) min=34: refuses; (B) successor only: signs index 34; (C) old only: refuses
+
+Part 3: identical schedule fields, two registrations share a key, bound kept per registration
+  schedule fields equal: True; record identifiers differ: True
+  pool Q: reserve(900000, 0, 2) -> cursor 2; bound[Q] = 900000
+  pool P: reserve(904320, 2, 30) -> cursor 32; bound[P] = 904320
+  cursor lost. per-registration bounds: {'P': 904320, 'Q': 900000}; per-key bound: 904320
+  Q.recover(900000) [per-registration bound of Q] -> 4; used indices at or above it: [4, 5, 6]... (28 indices)
+  Q.recover(904320) [per-key bound] -> 34; used indices at or above it: [] (0 indices)
+
+Part 4: identical schedule fields; the key is used under a mode 0 record, then a mode 1 record is registered for it
+  mode 0 record (epoch 7, recovery=0); mode 1 record (epoch 8, recovery=1); schedule fields equal: True
+  under the mode 0 record: reserve(904320, 0, 34) -> cursor 34; step 3 requires no protected bound, none is written
+  the mode 1 record is registered; the cursor is lost before any reservation under it
+  bound starts at 0, as in the Lean model's fresh state: M1.recover(0) -> 0; used indices at or above it: 34 ([0, 1]...)
+  bound initialized to the tip at registration, 904319 after a one-block reorganization: M1.recover(904319) -> 33; used indices at or above it: 1 ([33])
+
+Part 5: part 1 again, with a protected slot count W in place of the protected height
+  epoch 7: mark W := max(W, C(904320)) = 34; reserve(904320, 0, 34) -> cursor 34
+  successor epoch 8 registered (start=904400); cursor lost; cut: cursor := W = 34
+  S.reserve(908864, 34) -> (34, 35); index 34 already used: False; mark W = 35

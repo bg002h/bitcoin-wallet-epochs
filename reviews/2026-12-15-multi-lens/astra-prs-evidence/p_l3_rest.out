@@ -1,0 +1,27 @@
+== l3-2 (a2 part 1): one accepted false height, PR #2 reserve() and recover() ==
+honest tip 904320: ceiling 34 of N=65536; cursor 34
+false tip +1 day (144 blocks)      h=    904464: reserve of     1 slots accepted, successor    35, U becomes 904464; a later cut: 35
+false tip +1 year (52,560 blocks)  h=    956880: reserve of   365 slots accepted, successor   399, U becomes 956880; a later cut: 399
+false tip first height with C = N  h=  10336608: reserve of 65502 slots accepted, successor 65536, U becomes 10336608; a later cut: refused (exhausted)
+false tip 2^32 - 1                 h=4294967295: reserve of 65502 slots accepted, successor 65536, U becomes 4294967295; a later cut: refused (exhausted)
+
+== l3-3 (a3): one foreign input next to an epoch input, PR #2 debit() ==
+epoch input only, 10 BTC, no change : refused (debit cap)
+epoch input + foreign 1,000 sat     : refused (foreign or unknown input)
+epoch input + unclassified input    : refused (foreign or unknown input)
+uncapped record B, B input + A input: refused (foreign or unknown input)
+epoch inputs under the cap          : 200000
+
+== l3-5 (a5): the key is bound to the looser record B; the host presents A, B or LARGE ==
+reserve under B (bound): 1
+reserve under A        : refused (missing or conflicting authority)
+reserve under LARGE    : refused (missing or conflicting authority)
+key bound to A (cap 250,000); host presents the uncapped B for the reservation: refused (missing or conflicting authority)
+B.debit() on an input the signer classified under A: refused (foreign or unknown input)
+B.debit() when the caller classifies the same input under B (the reference cannot check the caller): 100000000
+
+== l3-6 (a7 part 2): one reservation for every remaining slot ==
+reserve(C(H) = 65536, cursor 0, operations=range(65536)) -> [0, 65536) exhausted: True
+empty plan      : refused (invalid signing plan)
+duplicate plan  : refused (invalid signing plan)
+host count as an integer (old call shape): Reservation -> a list [5] is one operation numbered 5, successor 1

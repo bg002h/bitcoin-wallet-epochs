@@ -1,0 +1,43 @@
+# BIP 174 (l4-2, l4-6)
+<local>/refute/_refute/src/bip-0174.mediawiki	The Signer must only use the UTXOs provided in the PSBT to produce signatures for inputs.
+<local>/refute/_refute/src/bip-0174.mediawiki	The Signer should not need any additional data sources, as all necessary information is provided in the PSBT format.
+<local>/refute/_refute/src/bip-0174.mediawiki	an attacker could trick a user to sending Bitcoin to fees if they are able to convince the user to sign a malicious transaction multiple times
+# BIP 388 (l4-2, l4-3, l4-12)
+<local>/refute/_refute/src/bip-0388.mediawiki	the machine that is interacting with the hardware signer (and running the software wallet) is considered untrusted
+<local>/refute/_refute/src/bip-0388.mediawiki	If stateful, the hardware signing device persists the policy in its permanent memory; if stateless, it returns a "proof of registration".
+<local>/refute/_refute/src/bip-0388.mediawiki	The public keys obtained by deserializing elements of the key information vector must be pairwise distinct
+<local>/refute/_refute/src/bip-0388.mediawiki	must be disjoint
+<local>/refute/_refute/src/bip-0388.mediawiki	would generate the same pubkeys if the second public key in the key information vector is one of the first two unhardened children of the first public key
+<local>/refute/_refute/src/bip-0388.mediawiki	Implementations can add additional metadata that is stored together with the wallet policy for the purpose of wallet policy registration and later usage
+<local>/refute/_refute/src/bip-0388.mediawiki	will be protected by the same policy
+# BIP 389 (l4-3)
+<local>/refute/_refute/src/bip-0389.mediawiki	wallets should use the first descriptor for producing receiving addresses, and the second descriptor for producing change addresses
+# BIP 380 (l1-safety-2, l2-2, l4-13, l5-3)
+<local>/refute/_refute/src/bip-0380.mediawiki	Optionally followed by a single /* or /*h final step to denote all direct unhardened or hardened children.
+<local>/refute/_refute/src/bip-0380.mediawiki	an output script will be produced for every child key index
+<local>/refute/_refute/src/bip-0380.mediawiki	Although the checksum is optional for parsing, applications may choose to reject descriptors that do not contain a checksum.
+# BIP 393 (l5-2, l4-20)
+<local>/refute/_refute/src/bip-0393.mediawiki	Implementations that encounter an unknown annotation key MUST ignore it
+<local>/refute/_refute/src/bip-0393.mediawiki	are already members of the INPUT_CHARSET defined in BIP 380
+<local>/refute/_refute/src/bip-0393.mediawiki	The checksum is computed over the full descriptor string including annotations
+<local>/refute/_refute/src/bip-0393.mediawiki	wpkh(0260b2003c386519fc9eadf2b5cf124dd8eea4c4e68d5e154050a9346ea98ce600)?bh=150000#8kehtsrj
+# BIP 325 (l4-5)
+<local>/refute/_refute/src/bip-0325.mediawiki	The genesis block is the same for all signet networks, whereas the message start is defined as the first four bytes of the sha256d of the challenge script
+# BIP 143 (l4-6)
+<local>/refute/_refute/src/bip-0143.mediawiki	value of the output spent by this input
+# BIP 340 (l4-18)
+<local>/refute/_refute/src/bip-0340.mediawiki	SHA256(SHA256(tag) || SHA256(tag) || x)
+# BIP 113 / 68 (l4-4)
+<local>/refute/_refute/src/bip-0113.mediawiki	GetMedianTimePast(pindexPrev)
+<local>/refute/_refute/src/bip-0068.mediawiki	The timespan starts from the median-time-past of the output's previous block, and ends at the MTP of the previous block
+# BIP 54 (l4-9)
+<local>/refute/_refute/src/bip-0054.md	can be interpreted both as an intermediate node in the tree and as a leaf
+# BIP 3 (l6)
+<local>/refute/_refute/src/bip-0003.md	Specification BIPs must come with or refer to a working reference implementation and comprehensive test vectors before they can be moved to Complete
+<local>/refute/_refute/src/bip-0003.md	The distinguishing characteristic of a Specification BIP is that it can be implemented, and implementations can be compliant with it.
+<local>/refute/_refute/src/bip-0003.md	It is recommended that complicated proposals be split into separate BIPs that each focus on a specific component of the overall proposal.
+<local>/refute/_refute/src/bip-0003.md	unless the authors assert that they intend to continue work within four weeks of being contacted
+<local>/refute/_refute/src/bip-0003.md	It should describe related work and alternate designs that were considered.
+<local>/refute/_refute/src/bip-0003.md	It is recommended to make any test vectors available under CC0-1.0 or FSFAP in addition to any other licenses
+<local>/refute/_refute/src/bip-0003.md	The names (or pseudonyms) and email addresses of all authors
+<local>/refute/_refute/src/bip-0003.md	a first sketch of the proposal

@@ -1,0 +1,25 @@
+    def test_invalid_vectors_reach_their_rule(self):
+        # Only the two length cases may differ from 112 bytes. A vector of the
+        # wrong length is rejected for its length and never reaches the rule
+        # named in its reason.
+        for v in VECTORS["invalid"]:
+            wrong_length = len(bytes.fromhex(v["wire"])) != 112
+            with self.subTest(v["reason"]):
+                self.assertEqual(wrong_length, v["reason"] in ("truncated", "trailing byte"))
+
+    def test_descriptor_rules(self):
+        # The rules of the "Interchange format" section for the two strings.
+        r, c = GOOD[0]["receive"], GOOD[0]["change"]
+        self.assertNotEqual(descriptors(c, r), descriptors(r, c))  # order matters
+        bad = [(r, r),               # receive and change must differ
+               ("", c), (r, ""),     # 1 through 65,535 bytes
+               ("x" * 65536, c),
+               (r + " ", c),         # 0x20 is below the range
+               (r + "\x7f", c),      # 0x7f is above the range
+               (r, c + "\t")]
+        for pair in bad:
+            with self.subTest(pair=[p[:12] for p in pair]), self.assertRaises(ValueError):
+                descriptors(*pair)
+        for pair in [("!", "~"), ("x" * 65535, c)]:  # both ends of each range
+            descriptors(*pair)
+

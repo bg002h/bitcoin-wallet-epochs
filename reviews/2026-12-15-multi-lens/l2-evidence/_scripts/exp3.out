@@ -1,0 +1,21 @@
+signature                                   inputs  weight (WU)     vbytes  std txs fee @10 sat/vB
+SHRINCS stateful, counter 0                      1          979        245        1           2450
+SHRINCS stateful, counter 0                     10         7864       1966        1          19660
+SHRINCS stateful, counter 0                    100        76714      19179        1         191790
+                                           most inputs in one standard transaction: 522
+SHRINCS stateful, counter 5 (after a cut)        1         1059        265        1           2650
+SHRINCS stateful, counter 5 (after a cut)       10         8664       2166        1          21660
+SHRINCS stateful, counter 5 (after a cut)      100        84714      21179        1         211790
+                                           most inputs in one standard transaction: 473
+SHRINCS stateful, balanced depth 16              1         1220        305        1           3050
+SHRINCS stateful, balanced depth 16             10        10274       2569        1          25690
+SHRINCS stateful, balanced depth 16            100       100814      25204        1         252040
+                                           most inputs in one standard transaction: 397
+SHRINCS stateless (state lost)                   1         6208       1552        1          15520
+SHRINCS stateless (state lost)                  10        60154      15039        1         150390
+SHRINCS stateless (state lost)                 100       599828     149957        2        1499570
+                                           most inputs in one standard transaction: 66
+SLH-DSA-SHA2-128s (FIPS 205)                     1         8287       2072        1          20720
+SLH-DSA-SHA2-128s (FIPS 205)                    10        80944      20236        1         202360
+SLH-DSA-SHA2-128s (FIPS 205)                   100       807942     201986        3        2019860
+                                           most inputs in one standard transaction: 49

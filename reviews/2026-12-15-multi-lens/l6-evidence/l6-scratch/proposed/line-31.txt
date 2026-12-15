@@ -1,0 +1,1 @@
+The words MUST, MUST NOT, SHOULD and MAY have their meanings in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174) when written in capitals. In this document a sentence states a requirement only if it contains one of these words in capitals. Every other sentence defines a term, explains a rule or gives an example.

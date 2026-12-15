@@ -1,0 +1,7 @@
+session 1: A.reserve(904320, 31, 2) -> (31, 33)   (signatures made with 31 and 32, power fails)
+restore yesterday's backup (cursor 31): A.reserve(904320, 31, 2) -> (31, 33)
+same indices handed out twice: True
+test functions (14): test_examples, test_rejections, test_full_binding, test_reject_unencodable, test_boundaries, test_psbt_abort_and_retry, test_reorg, test_recovery, test_decline, test_final_slot, test_debit_includes_fee, test_false_exclusivity, test_understated_high_water_mark, test_small_domains
+occurrences of 'stale' in test_epoch.py: 0; of 'restore': 0; of 'backup': 0
+occurrences of 'stale' in vectors.json: ['stale checksum']
+reserve() calls in the tests: 15; calls that repeat an earlier call's exact arguments: 1 ['H, 33']

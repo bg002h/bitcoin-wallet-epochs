@@ -1,0 +1,6 @@
+common chain synced to B: True | A height=101 tip=64ea13b1e2d20854.. | B height=101 tip=64ea13b1e2d20854..
+isolated: A height=103 tip=27645ae6a92d1ba1.. | B height=102 tip=2aac08454f6348d3..   (fork point height 101)
+a signer re-pointed from A to the isolated B sees height 103 -> 102 (no reorganization happened on either node)
+reconnected (B caught up: True): A height=103 tip=27645ae6a92d1ba1.. | B height=103 tip=27645ae6a92d1ba1..
+A chaintips: [(103, 'active'), (102, 'headers-only')]
+B chaintips: [(103, 'active'), (102, 'valid-fork')]

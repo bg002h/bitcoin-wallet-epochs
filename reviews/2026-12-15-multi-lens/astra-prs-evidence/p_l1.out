@@ -1,0 +1,40 @@
+== l1-safety-1, part 1: a successor epoch keeps the key and starts later ==
+epoch 7: reserve(904320, 0, 34 operations) -> [0, 34); U = 904320
+successor epoch 8 (start 904400), same key, cut with the surviving binding : refused (missing or conflicting authority)
+successor epoch 8, reservation with the surviving binding                  : refused (missing or conflicting authority)
+original epoch 7, cut with the surviving binding                           : 34
+
+== l1-safety-1, part 4: used under a mode 0 record, then a mode 1 record for the same key ==
+mode 0 record: reserve -> [0, 34); binding has no bound: None
+mode 1 record presented with the mode 0 binding, cut        : refused (missing or conflicting authority)
+mode 1 record presented with the mode 0 binding, reservation: refused (missing or conflicting authority)
+
+== l1-safety-2: three child keys under one record, one protected binding per key ==
+(1a) missing cursor read as a never-used key
+  child 0: 3 slots at 904320 -> (0, 3) ; child 1: 1 slot at 904320 -> (0, 1)
+  the cursor entry of child 0 is lost; its binding (U = 904320) survives
+  next request for child 0 at 904464: (0, 1)
+  next request for child 1 at 904464: (1, 2)
+  next request for child 2 at 904464: (0, 1)
+  indices signed twice: {0: [0]}   <-- REUSE
+(1b) missing cursor with a surviving binding read as a lost cursor (mode 1 cut)
+  child 0: 3 slots at 904320 -> (0, 3) ; child 1: 1 slot at 904320 -> (0, 1)
+  the cursor entry of child 0 is lost; its binding (U = 904320) survives
+  next request for child 0 at 904464: (34, 35)
+  next request for child 1 at 904464: (1, 2)
+  next request for child 2 at 904464: (0, 1)
+  indices signed twice: none 
+(2a) per-key binding created on first use; a missing binding read as a never-used key
+  child 0: 3 slots at 904320 -> (0, 3) ; child 1: 1 slot at 904320 -> (0, 1)
+  the cursor entry AND the per-key binding of child 0 are lost
+  next request for child 0 at 904464: (0, 1)
+  next request for child 1 at 904464: (1, 2)
+  next request for child 2 at 904464: (0, 1)
+  indices signed twice: {0: [0]}   <-- REUSE
+(2b) a missing binding of a key known to have been initialized read as lost
+  child 0: 3 slots at 904320 -> (0, 3) ; child 1: 1 slot at 904320 -> (0, 1)
+  the cursor entry AND the per-key binding of child 0 are lost
+  next request for child 0 at 904464: refused (binding missing: lost)
+  next request for child 1 at 904464: (1, 2)
+  next request for child 2 at 904464: (0, 1)
+  indices signed twice: none 

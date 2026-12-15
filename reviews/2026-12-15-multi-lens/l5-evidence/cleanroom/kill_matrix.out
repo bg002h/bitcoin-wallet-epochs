@@ -1,0 +1,17 @@
+| decoder mutant: rule removed | published invalid list (12 wires) | corrected invalid list (18 wires) |
+|---|---|---|
+| length | KILLED by #1 'trailing byte' | KILLED by #1 |
+| magic | survives (all 12 still rejected) | KILLED by #2 |
+| version | survives (all 12 still rejected) | KILLED by #3, #4 |
+| check bytes | survives (all 12 still rejected) | KILLED by #16, #17 |
+| reserved | survives (all 12 still rejected) | KILLED by #5 |
+| recovery mode | survives (all 12 still rejected) | KILLED by #6, #7 |
+| zero period | survives (all 12 still rejected) | KILLED by #9 |
+| zero depth | survives (all 12 still rejected) | KILLED by #8 |
+| debit limit | survives (all 12 still rejected) | KILLED by #14, #15 |
+| initial >= 1 | survives (all 12 still rejected) | KILLED by #10 |
+| initial <= N | survives (all 12 still rejected) | KILLED by #12 |
+| rate >= 1 | survives (all 12 still rejected) | KILLED by #11 |
+| rate <= N | survives (all 12 still rejected) | KILLED by #13 |
+
+published list kills 1 of 13 single-rule mutants; corrected list kills 13 of 13

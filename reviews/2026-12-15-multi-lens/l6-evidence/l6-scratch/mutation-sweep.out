@@ -1,0 +1,65 @@
+mutants: 85
+
+vectors file 1: <local>/l6/bip-XXXX/vectors.json
+  killed 57 of 85, survived 28
+  SURVIVED m000 const   epoch.py:12: 2100000000000000 -> 2100000000000001   | MAX_SATS = 2_100_000_000_000_000
+  SURVIVED m004 raise   epoch.py:25: raise -> pass   | raise ValueError("same descriptor")
+  SURVIVED m009 const   epoch.py:14: 2 -> 3   | U64 = 2**64 - 1
+  SURVIVED m010 const   epoch.py:14: 64 -> 65   | U64 = 2**64 - 1
+  SURVIVED m011 boolop  epoch.py:29: Or -> And   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m012 raise   epoch.py:30: raise -> pass   | raise ValueError("descriptor framing")
+  SURVIVED m014 raise   epoch.py:58: raise -> pass   | raise ValueError("identifier length")
+  SURVIVED m017 boolop  epoch.py:85: Or -> And   | if magic != MAGIC or reserved:
+  SURVIVED m018 raise   epoch.py:86: raise -> pass   | raise ValueError("unsupported version or reserved byte")
+  SURVIVED m020 raise   epoch.py:89: raise -> pass   | raise ValueError("checksum")
+  SURVIVED m042 const   epoch.py:66: 1 -> 2   | unsigned(self.depth, 1, 65535)
+  SURVIVED m043 const   epoch.py:66: 65535 -> 65536   | unsigned(self.depth, 1, 65535)
+  SURVIVED m045 const   epoch.py:67: 1 -> 2   | unsigned(self.recovery, 0, 1)
+  SURVIVED m053 const   epoch.py:107: 0 -> 1   | unsigned(next_index, 0, self.last + 1)
+  SURVIVED m059 const   epoch.py:128: 0 -> 1   | unsigned(inputs, 0, MAX_SATS)
+  SURVIVED m062 compare epoch.py:29: LtE -> Lt (operator 1)   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m063 compare epoch.py:29: LtE -> Lt (operator 2)   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m065 boolop  epoch.py:57: Or -> And   | if any(type(b) is not bytes or len(b) != 32 for b in (self.genesis, self.policy)):
+  SURVIVED m069 const   epoch.py:107: 1 -> 2   | unsigned(next_index, 0, self.last + 1)
+  SURVIVED m070 const   epoch.py:108: 1 -> 2   | unsigned(count, 1, self.last + 1)
+  SURVIVED m072 const   epoch.py:29: 1 -> 2   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m073 const   epoch.py:29: 65535 -> 65536   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m074 boolop  epoch.py:29: Or -> And   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m078 compare epoch.py:29: Lt -> LtE (operator 1)   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m079 compare epoch.py:29: Gt -> GtE (operator 1)   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m081 const   epoch.py:64: 1 -> 2   | unsigned(v, 1, min(U32, self.last + 1))
+  SURVIVED m083 const   epoch.py:29: 33 -> 34   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m084 const   epoch.py:29: 126 -> 127   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+
+vectors file 2: <local>/l6/l6-scratch/proposed/vectors.fixed.json
+  killed 61 of 85, survived 24
+  SURVIVED m004 raise   epoch.py:25: raise -> pass   | raise ValueError("same descriptor")
+  SURVIVED m009 const   epoch.py:14: 2 -> 3   | U64 = 2**64 - 1
+  SURVIVED m010 const   epoch.py:14: 64 -> 65   | U64 = 2**64 - 1
+  SURVIVED m011 boolop  epoch.py:29: Or -> And   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m012 raise   epoch.py:30: raise -> pass   | raise ValueError("descriptor framing")
+  SURVIVED m014 raise   epoch.py:58: raise -> pass   | raise ValueError("identifier length")
+  SURVIVED m017 boolop  epoch.py:85: Or -> And   | if magic != MAGIC or reserved:
+  SURVIVED m018 raise   epoch.py:86: raise -> pass   | raise ValueError("unsupported version or reserved byte")
+  SURVIVED m042 const   epoch.py:66: 1 -> 2   | unsigned(self.depth, 1, 65535)
+  SURVIVED m043 const   epoch.py:66: 65535 -> 65536   | unsigned(self.depth, 1, 65535)
+  SURVIVED m053 const   epoch.py:107: 0 -> 1   | unsigned(next_index, 0, self.last + 1)
+  SURVIVED m059 const   epoch.py:128: 0 -> 1   | unsigned(inputs, 0, MAX_SATS)
+  SURVIVED m062 compare epoch.py:29: LtE -> Lt (operator 1)   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m063 compare epoch.py:29: LtE -> Lt (operator 2)   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m065 boolop  epoch.py:57: Or -> And   | if any(type(b) is not bytes or len(b) != 32 for b in (self.genesis, self.policy)):
+  SURVIVED m069 const   epoch.py:107: 1 -> 2   | unsigned(next_index, 0, self.last + 1)
+  SURVIVED m070 const   epoch.py:108: 1 -> 2   | unsigned(count, 1, self.last + 1)
+  SURVIVED m072 const   epoch.py:29: 1 -> 2   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m073 const   epoch.py:29: 65535 -> 65536   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m074 boolop  epoch.py:29: Or -> And   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m078 compare epoch.py:29: Lt -> LtE (operator 1)   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m079 compare epoch.py:29: Gt -> GtE (operator 1)   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m083 const   epoch.py:29: 33 -> 34   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+  SURVIVED m084 const   epoch.py:29: 126 -> 127   | if not 1 <= len(b) <= 65535 or any(c < 33 or c > 126 for c in b):
+
+mutants that survive file 1 but are killed with file 2: 4
+  m000 const   epoch.py:12: 2100000000000000 -> 2100000000000001   | MAX_SATS = 2_100_000_000_000_000
+  m020 raise   epoch.py:89: raise -> pass   | raise ValueError("checksum")
+  m045 const   epoch.py:67: 1 -> 2   | unsigned(self.recovery, 0, 1)
+  m081 const   epoch.py:64: 1 -> 2   | unsigned(v, 1, min(U32, self.last + 1))

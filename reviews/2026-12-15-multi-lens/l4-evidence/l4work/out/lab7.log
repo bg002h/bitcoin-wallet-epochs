@@ -1,0 +1,4 @@
+parent: version=3 fee=0 sat; child: version=3 fee=2000 sat
+parent alone, testmempoolaccept -> [{'allowed': False, 'reject-reason': 'min relay fee not met'}]
+submitpackage [parent, child]  -> success {'e9dee32c': 'accepted', '7420d500': 'accepted'}
+after one block (height 138): parent blockheight=138 child blockheight=138

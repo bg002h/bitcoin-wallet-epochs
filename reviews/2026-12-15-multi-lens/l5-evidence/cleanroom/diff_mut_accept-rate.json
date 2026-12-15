@@ -1,0 +1,1157 @@
+{
+ "base_seed": 11,
+ "categories": {
+  "bitflip": 250,
+  "bitflip-recheck": 235,
+  "multi-fault": 599,
+  "random-bytes": 129,
+  "raw-random-fields": 1134,
+  "single-fault": 1896,
+  "valid": 1757
+ },
+ "disagreements": [
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501312e9158dda94d317b51dee1730ff0a0bc6c1f454ada66d9e03245bdc2899bc6aa1309438eb55a9f05757cec48ce43ea2915a266d46d55f128b73cf008060cfc0000b64d000000de5784bc28000000010000000000000000000001280001546dc18e557613d50100eca72748",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "multi-fault",
+    "fault": null,
+    "mine": "accept",
+    "raw": "57534501a42af4330c6afe31a408c56bd07cc066567d9b8b3d50a8a23c9d5d4356f218bbbfb23264bceafddd0484bbd1119ede34559cf640e0a978144ecf625312351c92000d6c45000000044b090099e649b766e689ad8000000000e649b765000000000003d0900001010092d338ab",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501857f6974f2fa6b4add55ace0f49d2d034f0d5faaed68c84dad5b28bb93eec99cd5ff12625ed78512fa29c12d57a6c2cae70e536d3ecf85e00ff707001caedf1c0000ffff0000000462701bafeab824230000000000000000eab82422000775f05a073fff00010100f1226667",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000b36be46d37fab412e0e205e3b9437f5ca58ad60d02102bde6b9f1de64f103c2930cf3afd41218df7979cb7b600010000ffffffff000000000000ffff0004b7e69d3c3578ffff00006d6b8b4f",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "5753450152c2e22b3c7fad0e23fd6a054b76db17e901b92f4cb8071c46a5f19cad20c69c74c892251a9f6e9ff700c539a847406cd2ac82063404c2e462cbb19dc4ad09a40000000000010000000ae27c00000002ffffffff00000000000000010000000000000000000600004522236e",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501dfeb38f48bfe9bd70eb283f2210dc8779a59da75e2455dea141a770c104e0b8db5ac2de634326bc12b04191da69e4f9347298bcdf541791a9b0daf8bfd14a16a00000103ffffffff000000ba35be5e5a00000000cc638ffe59cc9ab500000000000000010006010098a2b756",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501b7500eec3dec2a155bfe32e66955d6d691fab909fb97da2995a98f28fd2f82844bbe66893a14e6fc5a40f51987da2a50aba57c8a22eb1d2778d83f16d7a86f8f000caabb00010000000dbb9f000000d70000000000000000000000d60007736e5c7c00f000060000f4b7d12c",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345019fc39fc64af208bcdc8f4097f81df032140cf42f470dbe5431e553b22ddf6b74298be1fb6894a4603e5d41f1d7298683d040d5e5fb60cdca0e4d89fbfb06f11200084d2f000000040006bc0500000003ffffffff00000000000000df0000000000000001000100005e1c5c76",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345015ec8ff100f4a093208c69a4f3f9f306a038c60c37b3ee11b4d9a1704cf4c3739575c24372686ad848e00450b8e60069d2553201874cc7c8a42505d88bf7e9f0900010000a6129eae1582d6630000000200000003000000000000000100066255cb78399effff0000f1133d67",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345016eb29f4c57ef11a8229741b6ce4fc241be0d129aa83185fb6d66587b3e06181980f53d6c043d210d0e8292aaebceb204ed58d0275de70227248fa6a374652d2956f4dd60000001000000007d00000003000000040000000000000002000775f05a073fff000600007f48a666",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000f26d19dd3af0ad3dd1bcdbe7b23e86f314c6dc525e2896d6013f691bfc3b0b14000000ec00035edb0000000500000001000000000000000000000000000357f32035634b00010000ab0a06d8",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "bitflip-recheck",
+    "fault": null,
+    "mine": "accept",
+    "raw": "57534501cf0662103d1a32e573b68585e72714013684d5cb2e601e68c881ac22cf146f4ac417456779db3b5aa6806676b0c860eb9347925f752249d6dfa7c0a80f60ea3a00055e0aa5111a74b54f918f0000ffff4a88bbe2000000004a889be10000000000000001367c00006cfb178b",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501e4be581d4845d12954becabd1d4c2f6f035bed1d91eb856ac0a93b12f7a7f5a6d5f7c5914b06e9c3826faa692037950263990e84f7ea5208e1113156ed8dfa3b000000c5d734fbbb00000003ffffffff00000000079bd37ddf7562e6000775f05a0740005e280100f097919c",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501bae98b9b835f88db158015c4d676c3562c24fbf9afb5b52a1a5cfea16f1539118014e3ea374b22bb28d3ce881cf1bf065ba29770b4008f2b056c6ac5912e8a4a0002a6580000003a000000b20003fee4ffffffff00000000fffffffd000775f05a073fffb80d000085bcfc6e",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000007c2ba00052f541f60758543ba17dacf513be6bf245f8594e3c33f8ef1d664b547fffffff0000008f000000012e3a96da00000000d89eb19664343fda000775f05a0740000001000087f430e1",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "bitflip-recheck",
+    "fault": null,
+    "mine": "accept",
+    "raw": "5753450108e34b54c753b4b6fee6123353d5fb7e9c74ac3e5bbeca9798f284aa817812db286e7d2c6a3cc38f7b699fe8639e9bc70b3d72a0db82928cf27e5063ae1c9b4e000b36d06c1795df000524bb0000002b0010002b000000000000002a000679be6e606bfcffff000053cfe91b",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "5753450150c63500988e1ac7d907354102f1f57b468365b2db360ddf72378c34249d56090e7cf3dd8df085cd780903a7d89f49f90eda94e6871a00505b515b772e04dd8300077b0780b5143e000000990000000300000004000000000000000200063e1917370480ffff0000556460f4",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000549d772eab071a96abbebee79eb68295638feaffacbc05362fae4ece1d0ecce60000173700000001000ef98f00000100000000001824534fed3a057c000000000003d09062e901007c9ed687",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501093a97ef57c4f7e3ca8d0185a069ecb10bcaaf34d55cf7814ad90a14236e8107d8ccf50bcdfc4b754e9dd167b394ce17468585b49b123594459cd19ecf893878000dbba0000000880000000100000001ffffffff000000000000000000038f6c96ee9d8371ae0100c2cc6695",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000040dfd38fdc099c43c2e7db9def781e924d991e90cdfe43b379eab446d9b99be40000008f00000000000000ea00000003ffffffff000000000000000200026c60370d90c55b900100487ea081",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501a70068500e40267c7b262e491113068dca193bec5d60c1db9f076b2c3a33733ad68fe88c1812cfbbcc95f9cdb96c43117664d1080df5e5462f0cc0ba149b74a80000009e80000000000000010000005b2fb47e01000000000000005a0004da3ce8d75eab00060000743ef011",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501dfc8bfcda8dd75ec900239107e63ce79af9fc8c6825bf92ae8d56e38bf2da254d0bc6d2d7a291555c7552c5ec28b1436679acb544fa48296bff65a6a3bab60720000008f33a1061ffffffffe000dcc8000000000fffffffeffffffff0003d71139bc138a000601003677cdb2",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345015e413539a01a87494db6c18e7bfb1410268ff9e8afc0f96785fc332c55b6c6e849f15a40ad55889cb0097bcd7847959f201b6cfdb8e656ec1632c42c25b169cb307c5662464aec4c0000006a00000124000001250000000000000123000000000003d090c4fa01000a1c9452",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000040d5b002506ce30a224165b3cd08bf47c497ecbb87da05a6e52aada8f13e8361000dbba00000003400000003800000000000000000000000ffffffff0000000000000001ffff000008cc0bb3",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345015841e4528411711cdab751d6e391cd70c36404c672f9172c61ab0de5f83e786adf4110dd762f1a07d8b6af2d8f04e06b8a969954c5294b2460795c9245433c73000000900008eddd00000043ffffffff00000000a8cd875eb0306835000775f05a073fffff660000000c5eca",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000083f7e7745a4580b3d9475348f6f20e39cd519df9cd12bcec58054a487d064f5c00000004000000ff00010000000000010000000000000000ffffffff000775f05a074000cb2c000044ad18eb",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000007611b4296ad06b462c199eaac417192cddb4032ce08ccea3c9c8027e5d7faa3500009a0e00000091555590050000000901b9f78a0000000000000008000775f05a0740006a5e00001ca91feb",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501ae69abb19710c722339ae97136b07e6632e181ea250de828577eeb802fb4fb6867b30899706589db292af5d2daeab7099e5544a827a9422d2fc86b896c8700cd000000000007b8c0000000810000000381cf107a000000000000000200069b8ee88a179e000600002c8be11d",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501704be3219174e21c35375569caa1917b92475de02bf6b18ed0e702362f22e08271c1b846509abadf3a082d30e893c1265bc2d8cc7efd93037b7172b2ac1a90b000075692ffffffff00000003000000560000000000000000000000550005ffde20859638000100001a95c05e",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000032e1a0f388f756a716d73a6e5581fc640a902b383a3eccfe3e8bac32b5104a31e164bd07000000f077f273ca00000100ffffffff00000000fffffffd000775f05a073fffffff0100718baae1",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501d3dff4ded17a9da584f385a0de183c1aa895a1901c32562234aea0fd3f3d1b477b46f94ed44cc471a11ccece5ecbf4791faea416d25e4f493e3640ed82785273000000ff000000ab000000e500000001000000030000000000000001000000000000000000060000f4cab34d",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501b44047fffba76756a899c731ad2a689446b7fe1480ddc9d9d35591190d64a5f45a214cd37f53723c75f6353b2033c698400d4719780f8a3729e576b83c4920c26d817b73000dbba0000aacf000000001000000000000000000000083000775f05a073fff000101005ea71ab8",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "5753450133f496d309597657125cd26189957d8ff8c6f6f8b158836972023a698ad569454caabfde09eb8b656e59752ffcd3949723b867fa951aaf6f5530275fc9e06bc1000000010006931d00000010000000030000000000000000000000020004aaa8598e7cef000600002ba6adb2",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345010ea934d973906ae07b655819b58b737703e745bf025fdd4c52e42bb16a86e134f97fea252fbcd5fa597b993150215b3058619e9eff269efb16bca8bf6f16227d00000071000000b1af5483b600000004db5f379600000000a607bfab000262d34c23285f00060100a896dfc1",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000406f2e2648dfab1c0fa7885ce63495a294e61308ecf6e4acd4a5c896859887e90000008f0000003c0000006e0000006b00000000000000000000006a000775f05a073fff000101006465f8a2",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "5753450188c3c26a1d2e7bad912c4f586d89586b27692624b301e5cb086b9c568031625845fd3711ced974a141506f6df4d281aa645c78b02c9cf22f35852595a3851083000000920000001d000dcb4b000000900000000000000000ca916468000000000000000100060000f77a093a",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "raw-random-fields",
+    "fault": null,
+    "mine": "accept",
+    "raw": "5753450196eae36ebe9a231ef6d55099e747112bae04ee109cff7a45c3ca8a6f8ef26ff84a91fe42e9747f9b37f5a0721680a1a52b378bde23a254e25e9a9a3c2c5f40580005d08c000000740000008f000000030000009100000000000000030000000000000000000100007a3696cc",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000607fa48f5b1cfda2df5ef3122be0cc2abce783a6ac36277e918f18b880be085f0000ffff72869471000510e700000001c8e91bd400000000000000000000000000000000ffff0000610fe894",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000ef6d9653447fdb15e951364f1ea2ab821be3d91eaa8fd24c7db8a0c1bb7b9b7c000d29da000000330008f3cd00000090ed38beff00000000c8f2a8a70005c5705587e81160500000fc2a8263",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000099ec39dc9d4472c314845ba29f89d977b3e7e7e076d3bcdc949b9a57e0263432000dcc8085d81fbc00000004000000150000000000000000ffffffff000775f05a073fffb581010058f01a2e",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501b5abb5e60793142a0e18f6fede042dc16cdc957070b5a942beb6457f0d34d0ff42d263152fe56788cf64c3b4ca8d7bf4d212f0b4c3f2c8700174678dd5be04ecfffffffe7fffffff0000000500010cd3e7d3233d0000000086a41dac000111b3b3eeb66c0001010039a3e80e",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000c6b12485e77c45fb08cc3a38d1c8a669d5a3ddca60079b97334a850c0813bffb000000040001ed7400000090000ee510000000000000000075060135000000000000000032be0000bb2a706c",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "5753450171468009ca8ee235154458065b790c8bb1fa8de74220813aa4522da53cc2a3638c5d23c9c789c47dd50ead68f5191738a59be8df2cdf4f5a85bda5938fcc7a2c5ba7f5f30000004ce70f19ed000000ee000000ef00000000000000ed000000000000000126d601000fe01748",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501c2a07dfc35fef243b1dee026e7a5ceadbb108f33bf46a0fe7583cd04013bf02b7727ddfebaee382e78c01bd0eafb13322e2e0c2e8838f3821c6aea733522a0b400010000000000d2000000a8ffffffff0000000094d026c27bd3ed190003546b5e3bfdc096d60000093d55c0",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345018e51286bc8167bdcaf5e88f44abc5bcc0b6f485efb49200a7fbc6eadf2f31ddc1046aecd88515865ec0f7e73467fa2088de627852af708ce78964da1fadd623000000003000ed4b400000001000000087a3c330f0000000000000007000775f05a0740000001010068be81d3",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "5753450198abf610f8e9af17e9136490f0739c2fe08e6e64ccd39067650fae5080ce7b2425b39ec1647647143083d6ba7e29f3fab25ec674be5e1b5c9a958db072fadb50000dbb9f7d6f5bf200045680fec77d75ffffffff00000000fec77d740000000000000000ffff00003d2652cf",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000006fa07810a114e9506422582fc871a08bf429aacfdd1903424d4bb45747f7385a000bfa6f0000008f000dcc80000000e38fab0993000000008fab099100000000000000004d3e01009e542d4a",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "multi-fault",
+    "fault": null,
+    "mine": "accept",
+    "raw": "575345019e99bb740af0c79e1cc1867aeb831da6e41cb5355cb430d016e3eef549e7c214f427306a8987582a08469e08e4b26dffb885268752032a6b3b0561b92cdeb6940000ffff00000015000dbba0000000bb0000000000000000000000ba0000000000000001ffff0000e49a08e1",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501da6a0b3424b77125447ed7adf1c2fbc7bd2f15afafbecc5db111564a4737500458c1dda56d7a4cdc98b310663df9e5bf6d43700802aa9324af2f01b7decc94cbc0fb33110000003371702bba00000001000000000000000000000004000000000003d090000600000fcaa57f",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000001e8fe2dda139b8ffd83e0cd9640bc265e90ff027ee405ce11484c48b9e98247961f2f38be8c492500000001000053790000000000000000ffffffff0000c11d38c7ff5cb0fd000005d003a5",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000dca28e2dd6963da2c65f123976d19785dd89bc1e929486a6d7e45e901523360671bcc5785ffb87f500000099ffffffff0000000000000000fffffffe00064b3b79f3488a661601000a4f425d",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000990bcde2ca8172f98e7bb44292f304e674edf890a8cf58460b46d36dbb2c681e0001548f00000004000000ff00000001000000000000000000000000000000000003d090000600009069ab8d",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000089baea0100e7f46b693bb080848eeb8d035ed76f38b337f74a5e955274437150000000910000008f0001f1480000007fffffffff000000000000007e000000000000000161be010062d56928",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345018f8d8351264285ac2dad79f935059bdab08815e888e5dfe7bd9da3db8a1ec3cde385da7d2ce99147fb7cd61a0e08d8564c29ee2f6344397a1769bf5224060a1d7d6030ad0000158300000058000000f97caaaa80000000006ed98d7e0000000000000000bee80000c02ba73c",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345013c9aea7900ecde89ccdd7eefd987d287b0e8bf8bd14f6df5bc775b3eb28338a75da2cb16883f81fb98c7cf19c143c7d3f649e2e7c3856f2c8610fa2a2239d93000000059800000001e9e6d4400000042000000000000000000000041000000000000000016010100f9c7b0bd",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501ef30af9c7262ca75ac0a680f2cce0ef82cf8a199b79f76dfb7b564ff7aa8d33c75b0696bfa24bc00d17083d3cd92305069d0d9b00722eabaf92dbd5a542a20d450dff928000000020000008f0000000855c26a5d0000000000000007000559058416e17cffff010026811cbd",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "multi-fault",
+    "fault": null,
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000e54d48fe615de29086f458869ac7b9959dedc1578828e48b0f16d1c3b0057bf456ac9f1e0000000cfffffffe0000000100000000000000000000000000071167a2d8e2cc00060000f50f6927",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345014a7edde0251dbb1d774727a51c41ce040476298e2e7c70c920c429fa8275920e22376e500f3734d3db8fde43f19ac5c52c70c547a2175e6f5d740b34b314a69500010000000872170001090b000000ab0000000000000000000000aa000000000003d0900006000029c4ca5a",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000003188187752992ffdfae887937c65bb7a424e51d4f4fc3252d58af41f7f729a382d428ec000000064ffffffff0000000100000000340260241d2e7c7b0006480105f52b4448e10100d6af073f",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "5753450145ae8a3a9d5d10a9b522f73e390dbcb1070a6770829b0e4b788d243b37c0c6bef81794c59a819c0a5509299d4d0c53efd1020fada6fa284cdf57555b5e620641ffffffff13924c1a6c79171a0000000100000002000000000000000000000000000000011e3e0000fbd17559",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345017f14cb2e9e5b90ba84461357e2a28510d187ad21c8f73c51a2607cc326ae3ef3ae46d496706503dcf283299044353b5350b6505a78f1fe98465bada56dd923410000751b00087ad7b3ed88bb00000005000000000000000000000004000297861a8e2a61ff950100915b434d",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "raw-random-fields",
+    "fault": null,
+    "mine": "accept",
+    "raw": "575345013dd4300c5f987c2a3c8bba1ebb3434b662e60f86895bf154d9af7210249d9026beed83245705f7b29a11a7791bcb956c5a48d2b42ee9a66fb2e8c53c4386f08f0000002a00000091000000ff000000040000002300000000000000080000000000000000b20801001129ee5a",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000004f44f213252d478b2a0c2f30634690862ede455979697d1931f4632890f0fec7000000e8000a11b9ffffffff000000080000000000000000000000070006636b156eebc3cc690000ae83a788",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501b939518fb79ad5785118e3cc286466ec57424b225d323bc282b6860693c197cf525261545f8ab6bb5f6cab8b51eb95100d56f9e4c75257406a405f419481d7e680000000000f939bfbd6080600000001ffffffff00000000000000000007377d31cd2c0500010000c5be8fe2",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "57534501c036d33d1aea31b183c60a89c18dbe0b4e27b4de140fdadb8448751ca971bf5b6958087cb5265f65030a0a2190bcf4ff98f31675c878365818f4822f956d39caf1dfc01d00024e78000dbba000000003f07d01b20000000000000002000527f2e609d76142f001000fd950ee",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000008f010c5b508442ccdaba3a0dd1341f8f1523afa85d32ac0fcc4f2c46a42ec6b600006567959cf61a0000002300000001000000000000000000000002000000000003d09000060000382361d3",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000bd590d84d067c13c6b70426df508d8a0d24caff81eba1a885a6dafd6a6fbfc7e00000004000000959798f6170004dd01ffffffff00000000fffffffd000000000003d090ffff0100869964b4",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "multi-fault",
+    "fault": null,
+    "mine": "accept",
+    "raw": "57534501deed000406a7374524fdd12f37f157991473fddd3e56e79ff3bfbb83e636e86a1aef995ca7d2f2182256a6253c3eb997f81e11c2fa21f962464f11de097d4b51000000900000010dfffffffe0000007bea9bb487000000000000ffff000000000000000084d801003a166490",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000191a3b181f5540814c4e9ee1ab1c44ae99b69a8167ba3318341ba96a12aea6f5000d1f840000000100000085bbe04699bbe0469a00000000bbe04698000000000000000100060000af6410eb",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "multi-fault",
+    "fault": null,
+    "mine": "accept",
+    "raw": "57534501227125cd4dd768fb294bbb6a5380e1b26eb2c15fa9fb47e712c5eb7891f3c7a28e46b384b9b9fb2e8e65475a0ee209af08db87c44060afc69dc5f9bdd26aca730000008b000000791178798b00000003a7aa27840000000000000002000139433c03401f0006010076bcf52a",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345010af16cee8b17f37e7ee305974e29137df9b6b4547cb9df029e290650fa630148663a13aabda1287d370c45607c997a1793644d72687661849b5532babf52cb1b000dcc800000514c000000050000000200000000000000000000000100047bd5a657a98632990000939aefb0",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "575345012071d3d7407ca8cbfb7755a370f8cc86d500bf39ca8bc6fcd6fa5536fb41c5190c4bfc8c271daa7c9e4d02c4739c18efac52b4a7275d94ae539e45d9d3e0dc6e000000ff000000916df55040000000e1039db2a100000000000000e00003533f5fe6da1d39060100cce29419",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "57534501c6d580a2f57cd873b32fe78a0a365bc1948353254d6e36079e1e2efb5c31737f7d86dd1bfd4fc3205f988893512b13c6fe5aa0da1dce3ec7a2032f029c4152d89152ab0400076f0300017cecffffffff000000007fffffffffffffff0001e94d39d81b70ffff0100c9ccfbb7",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate>N",
+    "mine": "accept",
+    "raw": "5753450184f5e0872362cfcf411ee9e573e8a25bd5a8dcd7b7b658545905e307bbb89a2575a6b5ba477510941a9633dd412c388377441a77ce15d2f283d5b6e1633f26c6000dbb9f000001120000ffff00000001000000040000000000000002000000000003d09000060000eca9c265",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000be174286db0f16e9168e4c4d606608d792c2654adf81f9071851f88e652c14a8000000ff000d45da000d91a0e1b263f30000000000000000e1b263f2000000000000000100010000662a8692",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345016f6f5e8bf83b395544dd8793db710293960ae0740adb68e7f854390efc0a628eb5c95c1126f6e31d6357c2ffe2b8e477cf28c6ebaa821b2579950f8b6e2a9d1200000048000000f7000363c30000002600000000000000000000002500000000000000000006000025628cc1",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "5753450172251c93d21cbb67c68e834494c9ada9b147744c40cef9aee702dd98991150e60cdeb3d3bdfc4d0d5ab41a796176cace5f646363ee8a5c2ac9b93ce898f20025000000cb0000008f00000027000ff58b00000000ffffffffffffffff000775f05a073fffffff0000a972522e",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000023e623f47917797a27f29276f1f966356cf8e9ae52cf8bcca48fa80e341e8811ecb9f2d0000012800000116000000ad0000000000000000b9f070af0006610cb61650b600010000f41ade54",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345014568146f75f96f65618778e2c273f5768ada182c633686b34c88abeaddf3f28a53ed9128fe49eea0257d72d873b63c29cf76a666b1c43d3aff516fc9395e819f00000114000000d600093ad50000000400000000000000000000000300003febc157d70dc25b0100b327354f",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "single-fault",
+    "fault": "rate0",
+    "mine": "accept",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000e39549661440df69ed60cc19a1a0cc762e82d183372b8ca36155861ca8bc15f6cc1ceff300000072000000020000000100000000000000003a200e07000775f05a073fff34ff000095867293",
+    "ref": [
+     "reject",
+     "integer range"
+    ]
+   },
+   "kind": "decode-accept-reject"
+  }
+ ],
+ "per_worker": 3000,
+ "rejection_matrix": {
+  "POLICY descriptor-charset | UnicodeEncodeError:'ascii' codec can't enco": 23,
+  "POLICY descriptor-charset | ValueError:descriptor framing": 48,
+  "POLICY descriptor-charset | ValueError:same descriptor": 2,
+  "POLICY descriptor-equal | ValueError:same descriptor": 16,
+  "POLICY descriptor-length | ValueError:descriptor framing": 23,
+  "POLICY ok | ok": 188,
+  "check | checksum": 570,
+  "check | integer range": 83,
+  "check | unsupported version or reserved byte": 24,
+  "depth | integer range": 196,
+  "initial | integer range": 308,
+  "length | record length": 419,
+  "magic | unsupported version or reserved byte": 382,
+  "max_debit | integer range": 356,
+  "period | integer range": 187,
+  "recovery | integer range": 580,
+  "reserved | unsupported version or reserved byte": 375,
+  "version | unsupported version or reserved byte": 263
+ },
+ "seconds": 0.5,
+ "single_fault": {
+  "check-flip": [
+   109,
+   109
+  ],
+  "check-rand": [
+   112,
+   112
+  ],
+  "check-zero": [
+   129,
+   129
+  ],
+  "debit>max": [
+   86,
+   86
+  ],
+  "depth0": [
+   103,
+   103
+  ],
+  "initial0": [
+   102,
+   102
+  ],
+  "initial>N": [
+   122,
+   122
+  ],
+  "len-long": [
+   144,
+   144
+  ],
+  "len-rand": [
+   108,
+   108
+  ],
+  "len-short": [
+   117,
+   117
+  ],
+  "magic": [
+   104,
+   104
+  ],
+  "period0": [
+   120,
+   120
+  ],
+  "recovery": [
+   102,
+   102
+  ],
+  "reserved": [
+   112,
+   112
+  ],
+  "version": [
+   111,
+   111
+  ]
+ },
+ "totals": {
+  "DISAGREE_decode-accept-reject": 236,
+  "DISAGREE_encode": 12,
+  "ceiling_cases": 46280,
+  "ceiling_max_when_n_2_64": 188192448821028984,
+  "ceiling_n_2_64": 589,
+  "ceiling_rejected_heights": 13086,
+  "ceiling_saturated": 11900,
+  "debit_cases": 4042,
+  "debit_range_divergence": 564,
+  "decode_accept": 2021,
+  "decode_cases": 6000,
+  "decode_reject": 3743,
+  "encode_cases": 1500,
+  "policy_accept": 188,
+  "policy_cases": 300,
+  "policy_strict_divergence": 173
+ },
+ "workers": 2
+}

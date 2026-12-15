@@ -1,5 +1,5 @@
 {
-  "note": "Independent codec cases only. The regtest public keys are well known. Never fund them. Fields.last and ceiling results are decimal strings for exact uint64 handling.",
+  "note": "Independent codec cases only. The regtest public keys are well known. Never fund them. Fields.last and ceiling results are decimal strings for exact uint64 handling. Every invalid wire except the two length cases is exactly 112 bytes, differs from the first valid record in one field, and carries recomputed check bytes unless the check is under test. Each invalid entry names the single rule it violates. Each descriptor pair names the rule it violates and what the byte rules of the codec decide; a pair with a private key passes the byte rules and is rejected by a signer's descriptor parser. A receive string given as receive_repeat is receive_prefix, then the string repeated the given number of times, then receive_suffix; a missing prefix or suffix is empty.",
   "valid": [
     {
       "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
@@ -57,6 +57,86 @@
       "policy": "a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d66170",
       "id": "7ae5c0c34825ea16c38d720b7e5ffe144a52b7ac4588bdd109bc8293aaa0ae39",
       "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d66170000000070000000000000001ffffffffffffffffffffffffffffffff000000000003d090000600007ae5c0c3"
+    },
+    {
+      "comment": "debit limit exactly 2100000000000000",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "receive": "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "fields": {
+        "epoch": 7,
+        "start": 900000,
+        "period": 144,
+        "initial": 4,
+        "rate": 1,
+        "last": "65535",
+        "max_debit": 2100000000000000,
+        "depth": 6,
+        "recovery": 1
+      },
+      "policy": "a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d66170",
+      "id": "f0dfd3365392d48aadff84241783a40bd19c7378865b544130691520d98b6d39",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000775f05a07400000060100f0dfd336"
+    },
+    {
+      "comment": "initial = rate = N = 4",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "receive": "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "fields": {
+        "epoch": 7,
+        "start": 900000,
+        "period": 144,
+        "initial": 4,
+        "rate": 4,
+        "last": "3",
+        "max_debit": 250000,
+        "depth": 6,
+        "recovery": 1
+      },
+      "policy": "a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d66170",
+      "id": "c05523daca7f0cfd00acd6f00f507106d0a1c53ef225dbd51296d21479a1ba6d",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba00000009000000004000000040000000000000003000000000003d09000060100c05523da"
+    },
+    {
+      "comment": "N = 1",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "receive": "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "fields": {
+        "epoch": 0,
+        "start": 900000,
+        "period": 1,
+        "initial": 1,
+        "rate": 1,
+        "last": "0",
+        "max_debit": 0,
+        "depth": 1,
+        "recovery": 0
+      },
+      "policy": "a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d66170",
+      "id": "d94be4e2d4491ea022509db17a2929ee6eca16565400909cd952ff2a2cedb102",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000000000dbba00000000100000001000000010000000000000000000000000000000000010000d94be4e2"
+    },
+    {
+      "comment": "every field at its maximum",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "receive": "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "fields": {
+        "epoch": 4294967295,
+        "start": 4294967295,
+        "period": 4294967295,
+        "initial": 4294967295,
+        "rate": 4294967295,
+        "last": "18446744073709551615",
+        "max_debit": 2100000000000000,
+        "depth": 65535,
+        "recovery": 1
+      },
+      "policy": "a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d66170",
+      "id": "ffdb18b48c083c5fb10a3f47c1c39221c26ac7ad6909d16359a056534239e093",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d66170ffffffffffffffffffffffffffffffffffffffffffffffffffffffff000775f05a074000ffff0100ffdb18b4"
     }
   ],
   "ceilings": [
@@ -119,56 +199,285 @@
       2,
       4294967295,
       "18446744069414584320"
+    ],
+    [
+      0,
+      0,
+      "0"
+    ],
+    [
+      0,
+      4294967295,
+      "65536"
+    ],
+    [
+      2,
+      0,
+      "4294967295"
+    ],
+    [
+      2,
+      1,
+      "8589934590"
+    ],
+    [
+      3,
+      900720,
+      "9"
+    ],
+    [
+      4,
+      899999,
+      "0"
+    ],
+    [
+      4,
+      900000,
+      "4"
+    ],
+    [
+      4,
+      900144,
+      "4"
+    ],
+    [
+      5,
+      899999,
+      "0"
+    ],
+    [
+      5,
+      900000,
+      "1"
+    ],
+    [
+      5,
+      4294967295,
+      "1"
+    ],
+    [
+      6,
+      4294967294,
+      "0"
+    ],
+    [
+      6,
+      4294967295,
+      "4294967295"
     ]
   ],
   "invalid": [
     {
-      "reason": "truncated",
+      "reason": "truncated to 111 bytes",
+      "rule": "length",
       "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d090000601005b9e5d"
     },
     {
-      "reason": "trailing byte",
+      "reason": "one trailing byte, 113 bytes",
+      "rule": "length",
       "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d090000601005b9e5ddb00"
     },
     {
-      "reason": "wrong version",
-      "wire": "575345029188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d09000060100c1164f86"
+      "reason": "wrong magic XSE",
+      "rule": "magic",
+      "wire": "585345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d090000601003bf218ed"
     },
     {
-      "reason": "reserved byte",
-      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d0900006011efbf397"
+      "reason": "version 0",
+      "rule": "version",
+      "wire": "575345000f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d09000060100e5ce1d3b"
     },
     {
-      "reason": "unknown recovery mode",
-      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d09000060275bcf3b4"
+      "reason": "version 2",
+      "rule": "version",
+      "wire": "575345020f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d090000601000d12c09b"
+    },
+    {
+      "reason": "reserved byte 1",
+      "rule": "reserved",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d090000601017dfae642"
+    },
+    {
+      "reason": "recovery mode 2",
+      "rule": "recovery",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d09000060200f41674ab"
+    },
+    {
+      "reason": "recovery mode 255",
+      "rule": "recovery",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d0900006ff00f573cd2d"
     },
     {
       "reason": "zero depth",
-      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d090000078375905"
+      "rule": "depth",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d09000000100199f718c"
     },
     {
       "reason": "zero period",
-      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba00000000000000001000000000000ffff000000000003d09000060100eb8f6665"
+      "rule": "period",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000000000000400000001000000000000ffff000000000003d0900006010061ba22c1"
     },
     {
       "reason": "zero initial",
-      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba00000009000000000000000000000ffff000000000003d0900006010019703e75"
+      "rule": "initial",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000000000001000000000000ffff000000000003d09000060100c996f6d4"
     },
     {
       "reason": "zero rate",
-      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba00000009000000004000000000000ffff000000000003d09000060100605323b8"
+      "rule": "rate",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000000000000000000ffff000000000003d09000060100d9327d71"
     },
     {
-      "reason": "initial exceeds capacity",
-      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000000100060100b7d1b9bc"
+      "reason": "initial 4 exceeds N = 3 (last = 2)",
+      "rule": "initial",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba00000009000000004000000010000000000000002000000000003d0900006010036b04e37"
     },
     {
-      "reason": "amount over limit",
-      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffffffffffffe4c77318"
+      "reason": "rate 65537 exceeds N = 65536",
+      "rule": "rate",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400010001000000000000ffff000000000003d090000601002a3fe3f8"
     },
     {
-      "reason": "stale checksum",
-      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d66170000000090dbba0000000900000000400000001000000000000ffff000000000003d090000601005b9e5ddb"
+      "reason": "debit limit 2100000000000001",
+      "rule": "max_debit",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000775f05a074001000601004360c240"
+    },
+    {
+      "reason": "debit limit 2^64-1",
+      "rule": "max_debit",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffffffffffffffffffff00060100842b5510"
+    },
+    {
+      "reason": "stale check: epoch 7 -> 9, check bytes not recomputed",
+      "rule": "check",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000009000dbba0000000900000000400000001000000000000ffff000000000003d090000601005b9e5ddb"
+    },
+    {
+      "reason": "check bytes with the lowest bit flipped",
+      "rule": "check",
+      "wire": "575345010f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206a5456d2834af6c5d8dc9d7d0778f23be9935252dc459c19a2e65a78795d6617000000007000dbba0000000900000000400000001000000000000ffff000000000003d090000601005b9e5dda"
+    }
+  ],
+  "descriptor_pairs": [
+    {
+      "comment": "valid pair longer than 255 bytes each (376 and 376)",
+      "rule": "none",
+      "receive": "wsh(sortedmulti(2,xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8/0/*,xpub68Gmy5EdvgibQVfPdqkBBCHxA5htiqg55crXYuXoQRKfDBFA1WEjWgP6LHhwBZeNK1VTsfTFUHCdrfp1bgwQ9xv5ski8PX9rL2dZXvgGDnw/0/*,xpub6ASuArnXKPbfEwhqN6e3mwBcDTgzisQN1wXN9BJcM47sSikHjJf3UFHKkNAWbWMiGj7Wf5uMash7SyYq527Hqck2AxYysAA7xmALppuCkwQ/0/*))#mwez7kx8",
+      "change": "wsh(sortedmulti(2,xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8/1/*,xpub68Gmy5EdvgibQVfPdqkBBCHxA5htiqg55crXYuXoQRKfDBFA1WEjWgP6LHhwBZeNK1VTsfTFUHCdrfp1bgwQ9xv5ski8PX9rL2dZXvgGDnw/1/*,xpub6ASuArnXKPbfEwhqN6e3mwBcDTgzisQN1wXN9BJcM47sSikHjJf3UFHKkNAWbWMiGj7Wf5uMash7SyYq527Hqck2AxYysAA7xmALppuCkwQ/1/*))#rwk692sc",
+      "policy": "5d4276dd4841c727f64d86b7787e66c81356edab0a61597d2981fde8fecb7fd4",
+      "codec": "accept"
+    },
+    {
+      "comment": "empty receive",
+      "rule": "length 1..65535",
+      "receive": "",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "receive of 65536 bytes, checksum valid",
+      "rule": "length 1..65535",
+      "receive_prefix": "raw(",
+      "receive_repeat": [
+        "00",
+        32761
+      ],
+      "receive_suffix": ")#lu5ezv22",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "receive of 65535 bytes, no checksum",
+      "rule": "valid checksum",
+      "receive_repeat": [
+        "a",
+        65535
+      ],
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "receive of 65535 bytes, checksum valid (odd-length hex: passes the byte rules, rejected by a signer's descriptor parser)",
+      "rule": "valid descriptor",
+      "receive_prefix": "raw(",
+      "receive_repeat": [
+        "0",
+        65521
+      ],
+      "receive_suffix": ")#zul4uhql",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "policy": "46fe17e84fa563751fe00216a279f24ee1ed8d05b2e2de28735b0eedfdab7bbb",
+      "codec": "accept"
+    },
+    {
+      "comment": "space in receive",
+      "rule": "bytes 0x21..0x7e",
+      "receive": "wsh(multi(1,0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798, 02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5))",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "space in receive, checksum valid",
+      "rule": "bytes 0x21..0x7e",
+      "receive": "wsh(multi(1,0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798, 02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5))#d2y2qq6l",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "byte 0x7f in receive",
+      "rule": "bytes 0x21..0x7e",
+      "receive": "wpkh(\u007f279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "non-ASCII in receive",
+      "rule": "bytes 0x21..0x7e",
+      "receive": "wpkh(\u00e9279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "identical pair",
+      "rule": "receive and change differ",
+      "receive": "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak",
+      "change": "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gak",
+      "codec": "reject"
+    },
+    {
+      "comment": "receive without checksum",
+      "rule": "valid checksum",
+      "receive": "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "receive with a wrong checksum",
+      "rule": "valid checksum",
+      "receive": "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)#ucxz0gaq",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "receive with '!' in place of '#' before a correct checksum",
+      "rule": "valid checksum",
+      "receive": "wpkh(0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798)!ucxz0gak",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "receive with a BIP 393 annotation, checksum valid",
+      "rule": "no annotations",
+      "receive": "wpkh(0260b2003c386519fc9eadf2b5cf124dd8eea4c4e68d5e154050a9346ea98ce600)?bh=150000#8kehtsrj",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "reject"
+    },
+    {
+      "comment": "receive with an extended private key (the master key of BIP 32 test vector 1, published test data), checksum valid",
+      "rule": "no private keys",
+      "receive": "wpkh(xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi/0/*)#9amsg4f8",
+      "change": "wpkh(02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5)#wg9vgf99",
+      "codec": "accept"
     }
   ]
 }

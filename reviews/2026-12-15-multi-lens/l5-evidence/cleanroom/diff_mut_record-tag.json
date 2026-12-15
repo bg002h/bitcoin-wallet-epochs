@@ -1,0 +1,1052 @@
+{
+ "base_seed": 11,
+ "categories": {
+  "bitflip": 215,
+  "bitflip-recheck": 224,
+  "multi-fault": 618,
+  "random-bytes": 128,
+  "raw-random-fields": 1074,
+  "single-fault": 1940,
+  "valid": 1801
+ },
+ "disagreements": [
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345016d4166d024ee5e4a6e95392709ca8a790327f50cbffa285bccabe41a9f55d1f26bf0a3a5aec9ddb020b2592024438bf74524c6c328b5b0f50660b85d1e41330aa93aeb890000006cffffffff0000006c000001180000000000000117000775f05a073fffffff01000dc024d4",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "raw-random-fields",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501698ac9c76fcd1f6b36f50396358f58c972e6c6d29efbadaec59b9978d681af8bf0fb1e13457a843e3dc73d6a650cdbba6622c50ba359f98cfd807f4d609cee84000f341100000108fffffffe00000004fffffffffffffffeffffffff000000000000000161fa010027ca307a",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010b648656dcbe220f80384e71f903b3a57f632bd40f730d3fe58d254d7a7616eec19c947974e47b2516c1106cf097ae13f4d318b0ba4b6838fa1d2fe4ed5eeebf00000096000dbb9f000000ff0000001100000011000000000000001000071d0a5839c11aacf10100ed547f32",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345013fd45cfe0fef50ae7dccb17f79a9f53153d4dceb0cc0bf257fc4d202def7eb933585c38545cb7d5d0ce7288d0b826ec926dab0ee92c2fc24c79cd5f9c4043faf0000000d000000a2000f9165000000f7000000f700000000000000f600046040dae41a6c4a460000a1c85117",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010e2cd17dcfe80d83aa33523fdae97f33a8022e7962908312d4422cdb0e8efc24f2e72d527174a01860cd60003e928ad848bcd003b803c742789c813efa699eea0000009061b6cc460000009c0000000100000110000000000000010f000775f05a073fffffff0000a6b4bc17",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501cf6e405f50fd08a49e9cbe43856ed8091c27f389601fc60df09547fe95a3436d4eb88d20f627dac16a3aa132425325d621ac1db90223e0d73e7cda8df742e52b000001007ca3b7ac15c3bb1400000001000acf44ce5b8db4efa19ba50002e91c18ddf180000600009b939312",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "raw-random-fields",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501e03245bdc2899bc6aa1309438eb55a9f05757cec48ce43ea2915a266d46d55f128b73cf008060cfc02288ac6fa8038d3896eb205847d97772ea2f6ff696b85c80002a1a200000100000000590000ffff000c465b00000000fffffffe000775f05a074000a6670100570f498a",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000ba2c0498e0d7a06e373978f06f8b22bce09fdf9369306a4b9b2c7582f7a7bc727fffffff00000001e24be37dffffffff000a699739df73481b4c50e60006899068edfb772864000008a606f5",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345019c8a0731cc20c5a9884552ca93bf18a20e47beb3447f8ca4fe04ad912042e067634ca31c00dc2287d5942e8d509745dd5d1d53e5116920cf6de195fd16fce4847fffffff0000010b000000a00000008f000b2f9d518daa5feb316278000775f05a074000000601006badcc87",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "bitflip-recheck",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501cc1fd03af9cc4b7a7281207c49fda1e378a74f2391a360733acedd4ef1751960f1147075b9fce2c74fd5b6c1efb32a4949c04debb087bdee937e57f187bca0640000000100082424ae51d13c000a99455ef595b600000000a3f16ee5000000000000000100060100ec2ff646",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000091e4d24583f742a485a0570c48b4cd4e4ffc2c40abdae1fdfd06c17140f7eaec000000ff00007ab9000000f3ffffffffffffffffcd6b5f052f3e6664000775f05a073fffffff000000625c54",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "period0",
+    "mine": "check",
+    "raw": "57534501dff2cdb7ca28b371a604c884e937ff8e88e681fcb7bbee8ad715f2b29865ba34a09f25738e563a044781da9f586127294631e7274fe7fc141332198791aaba7b7fffffffb59382720000000000025416ffffffff07affd3e1aeb6fac000775f05a074000cb490000da2773dc",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "period0",
+    "mine": "check",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000afef703c2e97728b0ed40483d8a20e37d34c0ea55d95804f6ecbe71e2aaf1e93000dbb9f000000a200000000ffffffff00000001000000010000000000000000000000015246010012c03e90",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "depth0",
+    "mine": "check",
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000017ef92b589d9aa177431f7e01c315d9c359bfd45b19bd78fcea13aeb2d678963000000b47007e02b0000009100000039000000010000000000000038000000000000000000000100ab9dfa8c",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "period0",
+    "mine": "check",
+    "raw": "575345018f5e0b7094a3357401066a81e8950933a7b952a65b88c251031d05aaa270513abc52cb34cf78235486429716fb91ad19ede06e1647d8988e828f78609cea53ae000000f7000438160000000000000001000dcc80d7a928cd7840edc6000775f05a073fff7b1300000f7db526",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "depth0",
+    "mine": "check",
+    "raw": "5753450122b56af52fa9aeff48c883571288766684cd2096e6ebc04aa99dbda2783daa3987314b1981750cd853d290717914c46db6130246199a461f65beb5ca499233140007e22bd88011e800000001ffffffffffffffff9769eaacabde99d300063dce196c3e98000000000c5012f7",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "bitflip-recheck",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000e9f6cc21908ffb1d2ef45431f0a19197b615bc17dfa7b463596c57b8b810c70200063e9bb4ba28e3000000a500000001000000e900000000000000e8000775f05a074000ffff010052fd7e34",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "rate>N",
+    "mine": "check",
+    "raw": "57534501275f9b4f963b177f106ee140f4991415c98809fe561b5b63c6becd6c56eb63accdfe46456b8468e2c90f5405265c679176c2769bf02ce262676fe16cc439ffc3000dbba0000d627da17df8340000000400000005000000000000000300035e2831fe6a0cffff0100d28a47f3",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "initial0",
+    "mine": "check",
+    "raw": "57534501a460572687af7aeff3cb243a9900094bda3549113f16982fd64b0f7632bdcfc2355158a667f6b03dd3c27feb79f4a81a7b2581716a5b994b0d72425e856d2c8e5342ea11000000039915468200000000000000016b622d3dafcaba6d000775f05a073fff3fb7000029b26a0a",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "initial>N",
+    "mine": "check",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000bc322030cf22a53b0ba6921a693938beeffca73105f6ab991de4509f40c784b2000a937680000000000000d3ffffffff0000005d000000000000005c000775f05a0740007b8c0000d124225e",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000d19ddc369e3d7e3d64262258633b75a163edb77becd5d9d074d7b9bcf2e1c2440005b316000dbb9f00000002000000b800000001ffffffff00000000000000000003d090ffff01009ec766b5",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010e5e41389927e68b8e0ec6f1f63e8698542abf187c2b91d21cb89027f7b1a90569e4c8f1ec65ad9e6d7e0f3108fcd997f17d7dce7d4c30f713ad1e95536992630000ffff00000004000000daffffffffffffffff60586d795ded709b000775f05a073fffffff0000ec10d151",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000beb55c30c3b99873ad889353ccaf65dd28072b606c2006262d97efd05fed0acc000dbb9f000000ef0005427500000001000789404208fe0b2011dc77000775f05a073fff00060000b36350da",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "bitflip-recheck",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501d38aba407621516ee767ff82acf73b6cfc9edf30ff944cc14b87f2624280543b3d9df67c76a292b835f7793212310c1740c96ab38fae2745ca31bcc071ef0ef200000005ffffffff000dbb9f0000012000000001ffffffff000000010000000000000001000600005c457dc8",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501fd15991add9e0d6e4d16cdd2a3512fb6f66a446c854c43a957a22e8a6f5d7f6779b7dc45487c14fce9170634699b022ce39232a5e694744168e6da143c809f85000acd6f1d1f822799e3ad5e6a1e9c020000008f00000000ffffffff000775f05a073fff0b610000c64041f0",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "period0",
+    "mine": "check",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000f02a9fe886acf75b1a9cfe8b0f204fdb631b9a77371759f0970bbdb5224294e90000ffff0009567b000000000000000100000001000000000000011c0000000000000000ffff0100ade51c4f",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "depth0",
+    "mine": "check",
+    "raw": "57534501169615128adcc21e5be4b85fab358bfbc1e41aa6a9a17c09ab8b8e06a0871545d1eb44583d16082b1313ced3df0e485bcd6eeb9da1330fff957be3a4004d84f800010000000000740000000500000004000000040000000000000003000646aaab24954b00000000b9de5814",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000c97bf576626712b0bed50328460af49f519bdf256acf1a56650dc99dd91ddda9000000de8f9cf19e6981ce6f000dbb9f0000000100626022ec6ab5df00045e405f86517094a0010006ac2ddb",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "rate0",
+    "mine": "check",
+    "raw": "5753450166c9914e40056e18c155601c03941f6a31b98464037b54e884172f4241b3ea920fdf1c7a27db24ff5311eeb592e874021260ac8e8ad9a07e2bc6c103b7a200aba9e85d12127e9f600000008f00061b8600000000f08d5cc6058b80340000000000000000d6c4010000130e6a",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501040325792021f40c7ab42edabe906fabfee3278a666a7122a50e558387a1eb438d597b9236782740859dda3aa21aced516933468ec8cd8f1810ee4ff3e19cf0f000dcc80000d8f85000dbb9f00000006000000060000000000000005000775f05a073fff0001010028743579",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501e7b8c80b51dd77356f90c567acc0f4121a3fb5c8a3a8431645e8df97b8f85d19710a73566c9d9cedeee94f0fc50993e8eab65283a777888adc89e607fb03f061000dcc80174c3062000000298763176a000000010000000087631769000775f05a073fffffff0100b816017c",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501a022d33a7cbb965f6a2454ce82113d6d19972339938082e57684c1dbfbd17c009f126d8e5a607bf08ec58bb92a6828a6da070dc07845e6e2b995d6e034320adb000000ae000dbb9f000000050000012400000003000000000000012300061bee8aa51c0300060000c18c21db",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501428852d31a077eab50494ae7f7c24470dd003630d03949beb496ae79fe3cfa03d066e974dc2055eaaaad501d25f653be3bfa37f067e20cbf9369447065e21507000000aa0000008f0000007a000000010000000100000000000000020006c84826f1f57199600100c009393f",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000eb3b898b30c98e01d6f726667931f52f825f68bfbb793b56091384ce7602e53e000dbba000000090ffffffff0000002c0000002c000000000000002b000775f05a073fff00060000e8000a0d",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "debit>max",
+    "mine": "check",
+    "raw": "57534501045eb944e7947f7b01f42be959388992b7b9fb14eb0865e96e6358b16ab333fa5b504365c40848da939029650709734f5eaa64e9c85e6a1ce35e076a743d280e000100005865b5d4af25a02a00000003fffffffffffffffffffffffeffffffffffffffff0001010021d00e94",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "period0",
+    "mine": "check",
+    "raw": "57534501881830bab8ebd74040702375ebbdeee8895e00c963acebc2c06025db46959ce86263e8012421087e7dfc16d02274b19da92db65a953f52e1e69d5c6633a95835000ff429fffffffe0000000016b256d4000a0a4b0000000016b256d300000000000000009cf30100ad4ffa84",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501bb132a8254552ef6c69783a6720ebfff920be592912e1484e7601001c6c374bea1f0a6722cf74858dfe9a3e7a3b11457610b699e6ce7dc8fa276fe76aef6e12e000672370000010085f104020000002bffffffffbc250d85a48b03200005540fcddcfd22a91900009c8eb6ce",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345013fe489fa34762a4e70e90ea753dafdc2da2cc3c859e8a472cd06b5417401996037af414775225548d6c6df3cc85da14b7aec586fdf54105f30bcfb9b888fff54fffffffe0000009800020c260000003e0000003e000000000000003d000000000003d09000010100aa136312",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501a6eda284057b568a66f1bb81c63db228cbf9fa08f010cf46c0afc57f80058368bfd654a24fd4f2b1d6c5de1e2224b8ea1c1e7c4fd2571b5ec11a60ac857f697400000000000c425f000dbb9f00000008000000080000000000000007000775f05a074000000600008dab804a",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "debit>max",
+    "mine": "check",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000bff8a3d10157412e58c718902d212c863842849479924040b6feb4542a533c6a0000011400000003f3903838ffffffff0000000164c09fa49a32e30f80000000000000000001000076b03c62",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501c426dacf1bef1a8b11a7e9480af5c6c79442ab2072449703722d7c2f203bfd4cc630d86ea6d76e036e6f8c1ae54c4ce85af5ac6c834a493cb5260ced54e3a87affffffff0003256f0004c29dffffffff000e34adfffffffeffffffff000775f05a073fff830d000098690472",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "5753450101e54aa77dd84b119eea9de5c8d7ccc377bf87b269513dc0092de3082f1fe82b0094f3fc0cbee5f38b9ed9015c86b92aff7661517ceb0123e675377fc39273600000003f00000100bf0f821e0005260b000065a80000000073c0bd52000000000003d090e9010100cdb3c8aa",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "period0",
+    "mine": "check",
+    "raw": "57534501121962426c5ea4cd13577c3fbbf07eb5d4da72fc6af92f42436bc6fda12969d9bc01f02ec681a0388ce8269306aed2ee53ab3171c8dacf65ffeb37eb93634689000b3b9b000000900000000000000001dd61214b00000000dd61214a0002c83f0d343d5827470000ff1825d1",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501b940a741b61ed4e3d5d4b273ee5c0de61d5d1c4c106652c832ee1ccdf613c4be048d547e8ef57ec7e7bd8d0e2e0a45405e2d71b5ca82b1ea69335153e180fe650004325a000000cd000dbba0ffffffffffffffff8daccbce9a7f86bf0000de108abfbba0ffff0100dc704781",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "5753450150a1c925ce4fc3bdaba4d601408ffab8db7e6c2de04446cfd441530727e3aa2edc81b2b6647148538324ede2992ca0cfec9bb9ae1981bb53afdc7702f7f38302000ce9dc000000900000004f0001000000010000000000000000ffff00007da4584644d7000600000cf83249",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "period0",
+    "mine": "check",
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000054bff3e520ee42985ad7c1c9786e95c52d52f539224de3262da56d82111aa607000100000000008f0000000000000003000000030000000000000002000775f05a073fffdf130100104fead3",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "debit>max",
+    "mine": "check",
+    "raw": "5753450130656c52e80838aec147d906add76d1f4cfbacff98da9db8c4fd2178531aacbc938cfaac9cbc40b2adbc492ffae05c21f6215d6fa59a22b8b7467d1a71969deaa2fc9cc800000091000000cd000000010000000100000000000000009e28d7f7ace3c88c0006010061e8426c",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000000e0f83fbfbab0f7d02454d6033c19e82ace419760049b904c6c8df4b4311ae43ffffffff000b55a07265270d0000002e0000002e000000000000002d000000000003d09000060000a820a9d5",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "recovery",
+    "mine": "check",
+    "raw": "57534501fdc717287043fd6b4c29c89905e7b6211afaf1a8ee1cafa1b64b8e107ef77510fadfa3cdad41e3d675209e27f26b8977e930e4febfd5f5216bee69636e256b23a17be9b2000dbba0000b34c800000002000000020000000000000001000775f05a073fffa5e3fb00a91ba02d",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "initial0",
+    "mine": "check",
+    "raw": "57534501098e0553ff2f9f52d66f332fa5348c045cc995df7aed64155d9098371542d189ea980776af0d1a4a717b1e359a41da65da9533e3a90894ab0bc25a1f9349d55cbe3f521a00066cd40003775f000000000000000800000000000000070000000000000000ffff0000e35f5f1f",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000d95416f1d3cf9ad8cee879a461550ddf52f19ef8b1c31501181153ba872d4e1ee0346c660007499a000000f700000001000dcc8000000000bc99d29800019d6c8d2c0d6535f00000f1b17380",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345019df5032ea4868aac11230c83dcf29e902efd829b408b579ae38bf3b6a38a8c7bff8a1b5aea609264af7a235fbe97bc7dacb971052a926ed3824c3c88f4c71251000000730000010d800000000000008fa08dd4c8b2d0f2a5797261d00001f00e419838a3ffff0000c3170eb7",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000001ea84e39d1df887bab05f9db23f94e79bbfd9c68810af582d868bbf82e95087a00000055000dbb9f00000117000000fc000000fc00000000000000fb000242e9f092f9452e390100ace2a32f",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000428b5995cc7ad3776bae14d78da55dcf163e7e8c6ba1c7c3f9409b3c0062b109543b71419edd90b396845ba5ffffffff00000001024cee2aa5f264a600000000000000017210000066e0be35",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "5753450177c610f91ed5804444a34ae81b1a80cbb7ba25f756d6e132cec9109be43e1609cc75b9f5b6aadb14e63d05dc8a0d4a2f7564c692d8789c2801819aa5958e80a700000090000dcc80000000780000000100000001000000005a47ca69000775f05a073fff3d04010017d73cdf",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000009c16402fbbcbe68a4079d16ac2c48baf08cc6c6afc2b2f611c2faa5fcd49fcadffffffff000000170000009100064d140000000178a641ae1b734cca000775f05a073fff00010000be566a16",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000f44bdb701bc5ea5aec892e1d4b503c7b2ff6aa6f18720a0d31669f40692e12d77fffffff000000820341a10d000001070000010700000000000001060003fe685840bbda00010000f17af17a",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000d020c0debb025948378e152ef4a82f750df1ecd47dc6db1f8ff739b155fbafd60000ffff0000009e00000005000000010001ebfa00000000e1918b5a0004781b6a23d83d70ed01004a26783d",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000016f2660033816a3174806648b75b6f4f311f40961bfeac51a0577a8edb4affc60000005e0002b6640000010000071eb60000000100000000fffffffe00030004b4c47645ffff01007209dad4",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501892ab93ce0a0864d6f9e537cb28b2ff393ea1f5dff5a31d3b0543aca31956effb2f6ab902e40acabc6e804658f11dba3941eb51748de6a4863ff5a632d57eab4000000000002348f000bbfbc000000dc000000dc00000000000000db0000000000000000ffff0100260fa51a",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "5753450124930a26e7087b0640a0de57b0481c6b01046ba13f616a4324423895a4de69cd68f4bd69f909e9aed28de14ffb4bc28fbaefaa6bf384b80c60eff8d1b021fffa0000007f8d656304000dbba06897ea006897ea00000000006897e9ff0003c59dcaef13768fe6010073c04391",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "recovery",
+    "mine": "check",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000a4163894c3ab1f0a3fe47e73b9555e6328fe050fd732491766bd4d27b68a2e9b000000b7000001000000ffff0000000c0000000c000000000000000b0002fb422351af3b0006cc0068f6e56d",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "rate>N",
+    "mine": "check",
+    "raw": "57534501866d41eb187b276ed93bc32e207649dad595d6868a8dd901f67cdc521a7e5ced3533ac98a47314c7384fc64fe32ea2ab244e0a783b2631c5b7051aee9fa2afb1000000fd000001000005ca0d00000001ffffffff000000000000004a000000000003d090c85b0100bbf56534",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501ca2e4d067d0b7daf42139403cd03c5bf2492a55d95454c192bd92b6c02dbc80e962afe2a1b630ad36cc650e5795ebc11155b5407512b30cb165052b404345944000000eb0000000500000005ffffffff000000ba617bfcbac048e46e0006281ccf065fbd00010100a9376c6f",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "rate0",
+    "mine": "check",
+    "raw": "5753450124f16e67745d0aff24d7f52d6dab7e9d271d63644dc2729d9223dc1429a6ce9a2db7bf865276f33972675cf2e9c834c6c51906428f860bf54d738d5c405235b9304e435400000108000000dc0000011c000000006d7f8ab69b29898c00000000000000010006000017325b64",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "period0",
+    "mine": "check",
+    "raw": "5753450116fba9f7d6b7131dd75f553b86aa5dcab9bdb498f000f163c2d752a7d554c22d12dda5b604c00947cb835493a96e8c18ec7379293a0a5b56bddf3160e9b3b5b3000e0ee40002819600000000000ae0b1fffffffe07f07cf71bbe0a310000000000000001ffff0000fd9d1e09",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000002771d37d22f9d61e2e1c64ff07d9a00bc7d54530e897b5b8d2d28ad857fd1e810000a3340c7707a40000008f9f6bc5220001b683000000009f6bc5210006be1bce0f44020001000034d1f7a1",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "raw-random-fields",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345016f31bcd0b80b384827ef776a14dcb0683bb330eb63c1ad0ccef340649517c6b49d0db407bb1fad6ffc8a93bd8d1e67d8c4f09230b5a08326a3d50a0538ed168d000e629832d12ca2000e91180000ffff00000100fffffffffffffffe000775f05a07400061030100007923a5",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501a32accb685ef3cef368f98432f18baee621f7ea766187c93718bda9d70fa849348ffe915360fa91a00e8b3c39762b12149deb657f20cd5b60fcf0212a766b0a5000000c1000000fe0000000100000033000000130000000000000032000775f05a074000a52e0100b2976dd4",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501baee382e78c01bd0eafb13322e2e0c2e8838f3821c6aea733522a0b40b1fbd24fd6b6f6d70d8c967f3e73b6ff3bad937869229b2779d889e92a80e69c319b2945e3bfdc0000736ae0006a869000000010000000100000000000000000000000000000000000601004a1ce650",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501a2c6808261ad8b86d7ac2f70503e6cd1a71f1d9e4e554e52ccbf30c42e0e5228e6b62a4c37abfe1d13a5913132b2924ebaae39bbd0e593e4c3b7a9db8398450e3ccfef930003280800000100000000010000011200000000000001110002d68ede55c8dcffff0100ac15b8da",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "initial0",
+    "mine": "check",
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000e3c7e2fdd2c4163d31270015cdb6f4d25a1702b1f5431d7cb31d8c1c3efe72fd00000090000000e70000009a0000000000000001d8d68a6e40be8358000775f05a074000d5ae01005e28c057",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "initial0",
+    "mine": "check",
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000007825c0a376b063b14cfb0d06fbd1dff723b79026ffd2d1c14a6cb5371bea9312000001010000005bf40a066b000000000000009113fa42aab067f5020005094fa81e542571e40000d1af7539",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000c528cbf4f0e18f25f9f9248a1ccebfabaec385b1a6d21fbc2870b4e7ce9de5760000004600000120000307fa000c6051fffffffff62d8b7f1b454a670004b546730835794e2d00009301b563",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "fault": "initial>N",
+    "mine": "check",
+    "raw": "57534501a3096e7b671d794cefa74b6a776df032737b439bc7a131104cd5209e8d629fbabd7d37be5b08a75bc465134dbfd68048a49e78cb4403c760c25c48ea7ba146a900078ff7000000b800000067000000070000000100000000000000050000000000000001000600002d89f0dd",
+    "ref": "integer range"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "fault": "reserved",
+    "mine": "check",
+    "raw": "575345014054252f2237b02177f2a11d59454a31ab65978b63dd2d103968e7abc09ecb21cc3e4837c483ad152507d0c22821430a6d74aebb299d0c65a7fdc696bd56af81000000ff00000000e33755e20000004a000000010000000000000049000000000003d090539c01c2c9f23722",
+    "ref": "unsupported version or reserved byte"
+   },
+   "kind": "single-fault-reason"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000b5f75c694da965c19ce66730a71ad9b94bfbe4b8ae610c4a60d482b3f1463734000d7b900001fe15000000020000000100000001ed496922e7ed23420000a59a29f187ee63080100880ea3e2",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "57534501073bad7bd2feb870b2c7f34d90dc84a82c380d9be4293ac0074f292e11f8c07ab690774843b7aaf5ccafcdd033ac312a59bd08d40b67643dbf0171dc8b3933280000011e000000c006ccf6819f7f025e9f7f025e000000009f7f025d000775f05a073fff406c01005455bf54",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000b1ffdaf51e090160d4207fcf0718786731b053a90ae76aced721e47ba2400ce1000000a300000100000eaa09000000ea000000ea00000000000000e9000775f05a073fff8701000098e79ceb",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  },
+  {
+   "detail": {
+    "cat": "valid",
+    "fault": null,
+    "mine": [
+     "reject",
+     "check"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000006246b472d08ace9a560c6f20c8c62326cecc86f12a7a7fbd78c077339c64a45b000000aa0002d2b1000000c5000000bb000000bb00000000000000ba0000000000000001000600004bdc9b40",
+    "ref": "accept"
+   },
+   "kind": "decode-accept-reject"
+  }
+ ],
+ "per_worker": 3000,
+ "rejection_matrix": {
+  "POLICY descriptor-charset | UnicodeEncodeError:'ascii' codec can't enco": 23,
+  "POLICY descriptor-charset | ValueError:descriptor framing": 38,
+  "POLICY descriptor-charset | ValueError:same descriptor": 6,
+  "POLICY descriptor-equal | ValueError:same descriptor": 14,
+  "POLICY descriptor-length | ValueError:descriptor framing": 14,
+  "POLICY ok | ok": 205,
+  "check | checksum": 545,
+  "check | integer range": 1941,
+  "check | unsupported version or reserved byte": 409,
+  "length | record length": 442,
+  "magic | unsupported version or reserved byte": 342,
+  "version | unsupported version or reserved byte": 268
+ },
+ "seconds": 0.2,
+ "single_fault": {
+  "check-flip": [
+   99,
+   99
+  ],
+  "check-rand": [
+   115,
+   115
+  ],
+  "check-zero": [
+   133,
+   133
+  ],
+  "debit>max": [
+   111,
+   0
+  ],
+  "depth0": [
+   106,
+   0
+  ],
+  "initial0": [
+   109,
+   0
+  ],
+  "initial>N": [
+   86,
+   0
+  ],
+  "len-long": [
+   150,
+   150
+  ],
+  "len-rand": [
+   123,
+   123
+  ],
+  "len-short": [
+   116,
+   116
+  ],
+  "magic": [
+   116,
+   116
+  ],
+  "period0": [
+   136,
+   0
+  ],
+  "rate0": [
+   106,
+   0
+  ],
+  "rate>N": [
+   92,
+   0
+  ],
+  "recovery": [
+   120,
+   0
+  ],
+  "reserved": [
+   105,
+   0
+  ],
+  "version": [
+   117,
+   117
+  ]
+ },
+ "totals": {
+  "DISAGREE_decode-accept-reject": 2053,
+  "DISAGREE_encode": 518,
+  "DISAGREE_single-fault-reason": 971,
+  "ceiling_cases": 0,
+  "ceiling_max_when_n_2_64": 0,
+  "ceiling_n_2_64": 0,
+  "ceiling_rejected_heights": 0,
+  "ceiling_saturated": 0,
+  "debit_cases": 0,
+  "debit_range_divergence": 0,
+  "decode_accept": 0,
+  "decode_cases": 6000,
+  "decode_reject": 3947,
+  "encode_cases": 1500,
+  "policy_accept": 205,
+  "policy_cases": 300,
+  "policy_strict_divergence": 185
+ },
+ "workers": 2
+}

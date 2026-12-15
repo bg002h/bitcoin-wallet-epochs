@@ -1,0 +1,6 @@
+'Epoch.monotone' depends on axioms: [propext, Quot.sound]
+'Epoch.invariant' depends on axioms: [propext, Quot.sound]
+'Epoch.mustWait' depends on axioms: [propext, Quot.sound]
+'Epoch.noCommitAtOrBelowCut' depends on axioms: [propext, Quot.sound]
+'Epoch.checkedCutSafe' depends on axioms: [propext, Quot.sound]
+replaying Epoch

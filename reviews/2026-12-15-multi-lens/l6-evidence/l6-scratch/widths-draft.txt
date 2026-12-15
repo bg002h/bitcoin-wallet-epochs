@@ -1,0 +1,37 @@
+== fenced code lines (budget 38 columns) ==
+   2 block@1      8 ok   |  BIP: ?
+   3 block@1     21 ok   |  Layer: Applications
+   4 block@1     46 OVER |  Title: Wallet Epochs for Stateful Signatures
+   5 block@1     59 OVER |  Authors: bg002h <<noreply address elided>>
+   6 block@1     15 ok   |  Status: Draft
+   7 block@1     21 ok   |  Type: Specification
+   8 block@1     13 ok   |  Assigned: ?
+   9 block@1     23 ok   |  License: BSD-2-Clause
+  10 block@1     15 ok   |  Requires: 380
+  50 block@49    46 OVER |T(t, x)  = SHA256(SHA256(t) || SHA256(t) || x)
+  51 block@49    30 ok   |frame(x) = uint16(len(x)) || x
+  52 block@49    72 OVER |policy   = T("WalletEpoch/Descriptors", frame(receive) || frame(change))
+  89 block@88    13 ok   |if H < start:
+  90 block@88    12 ok   |    C(H) = 0
+  91 block@88     5 ok   |else:
+  92 block@88    41 OVER |    periods = floor((H - start) / period)
+  93 block@88    43 OVER |    C(H) = min(N, initial + rate * periods)
+ 119 block@118   74 OVER |debit = sum(input amounts) - sum(outputs independently verified as change)
+lines over budget: 7
+
+== pipe tables ==
+table lines 55-70: 4 columns, 14 body rows
+  col 1 'Offset': longest cell 6 chars, longest unbreakable token 6 chars 'Offset'
+  col 2 'Bytes': longest cell 5 chars, longest unbreakable token 5 chars 'Bytes'
+  col 3 'Field': longest cell 9 chars, longest unbreakable token 9 chars 'max_debit'
+  col 4 'Meaning': longest cell 85 chars, longest unbreakable token 15 chars 'Per-transaction'
+  longest raw source line: 108 chars
+table lines 136-141: 2 columns, 4 body rows
+  col 1 'Event': longest cell 56 chars, longest unbreakable token 11 chars 'potentially'
+  col 2 'Required action': longest cell 116 chars, longest unbreakable token 11 chars 'interrupted'
+  longest raw source line: 169 chars
+table lines 175-183: 3 columns, 7 body rows
+  col 1 'Tip height': longest cell 10 chars, longest unbreakable token 7 chars '900,000'
+  col 2 'Ceiling': longest cell 7 chars, longest unbreakable token 7 chars 'Ceiling'
+  col 3 'Event for one key': longest cell 86 chars, longest unbreakable token 14 chars 'reorganization'
+  longest raw source line: 105 chars

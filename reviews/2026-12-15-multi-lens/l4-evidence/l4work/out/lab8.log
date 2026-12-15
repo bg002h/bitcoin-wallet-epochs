@@ -1,0 +1,2 @@
+tip H=138: coinbase of height h=39, H+1-h=100 -> [{'allowed': True, 'fee_btc': 1e-05}]
+tip H=138: coinbase of height h=40, H+1-h=99 -> [{'allowed': False, 'reject-reason': 'bad-txns-premature-spend-of-coinbase'}]

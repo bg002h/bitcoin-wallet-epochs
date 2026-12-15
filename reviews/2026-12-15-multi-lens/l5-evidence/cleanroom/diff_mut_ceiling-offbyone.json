@@ -1,0 +1,1325 @@
+{
+ "base_seed": 11,
+ "categories": {
+  "bitflip": 250,
+  "bitflip-recheck": 235,
+  "multi-fault": 599,
+  "random-bytes": 129,
+  "raw-random-fields": 1134,
+  "single-fault": 1896,
+  "valid": 1757
+ },
+ "disagreements": [
+  {
+   "detail": {
+    "height": 108,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345016d4166d024ee5e4a6e95392709ca8a790327f50cbffa285bccabe41a9f55d1f26bf0a3a5aec9ddb020b2592024438bf74524c6c328b5b0f50660b85d1e41330aa93aeb890000006cffffffff0000006c000001180000000000000117000775f05a073fffffff01000dc024d4",
+    "ref": [
+     "ok",
+     "108"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 1050823433,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450139b86b812c346f0bd800cf1a6373bb1576460bdca3e763423b2e42e74141fd303b58beb9329e3bc34158292577ef067f425bdc063f761bcec1361bd378db2cba000990843ea24b09000be8fc000f05e900084ed0fffffffffffffffe00020cf0ab3b53a9ffff0100ac60afba",
+    "ref": [
+     "ok",
+     "984553"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 269,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501b8c061acb80b4decf4ef46baedf1ae6c05bcdcd7e650dd1fb9db3f99686c72f72f51baa5c3ae0fa403ed90d8a1de0e6600ced593c859e7594014e2541af2c76e0000004c0000010d8376cc19ffffffffffffffff20e5d15c09c12190000775f05a074000ffff01009a108c01",
+    "ref": [
+     "ok",
+     "4294967295"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 3556347671,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501f3702d25079eef29c2da73be2c99edba577ef58aefeffe37d309a5af528da24437c18b23cd9421f0df8fda5ed7be42b59466df153fe328f0938359c37590daa300000100d3f98f170001d04bffffffff00090d842438aef31fc505e5000775f05a074000931a00002a8de909",
+    "ref": [
+     "ok",
+     "4294967295"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 1009036,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345019f5840cff1937a36d23dc425dd8dcf0c5e3e5e816bcf5564bb6dbd0fb8326f7f24579f98f59515fea5cbf71ff5c92a6c4eeb38f142d625ebba2025cf39b19c2e86012dd6000f658c000000ff000000d3000000d300000000000000d2000000000003d09000010100a0cc915f",
+    "ref": [
+     "ok",
+     "211"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 365148948,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345011c27f389601fc60df09547fe95a3436d4eb88d20f627dac16a3aa132425325d621ac1db90223e0d73e7cda8df742e52bcfc42b48d10c18ad4232cdb306fbc8527ca3b7ac15c3bb14000000eb0000000100000001ffffffffffffffff000775f05a0740005ab40000524d5456",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 4294967294,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501af7810b4f6d07d1559ec67f8fa7def5b1a1cd485f699de38eb4631d010a60002936c149614a78f33b558bfd9db6e168d9dea06e9747a860e2280d4994790b7984dd1b8dffffffffe000000a1ffffffff000000011bca019748bb1e730000000000000001000101007f753e09",
+    "ref": [
+     "ok",
+     "4294967295"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 3785300753,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501de8f227a035080d98f16cd8b6a338fcfe830eb9988138404d7cd99d7d6697db7e8b1a4749677e4722e7374766e748bdcbbaab82d13343e1aa3711688c14685730000ffffe19f1b1100000001000000010000006e000000000000006d000775f05a073fffffff0100bdc7be76",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 900000,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000034a9a5fb9d8c252d12167bd1d1580b72d0b055677f18bd4fc30e5381884a885300000090000dbba00000008435e8109a00000035000000008b27ccaf000775f05a073fff750a0000a6199afe",
+    "ref": [
+     "ok",
+     "904401050"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 5,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501bf8e054ecbb74fbe26f3e677d84626b2531d56a5b3b818e1c6d5fef3e374f6c3a4c13895263bab83c25377ae15a677cbe329ca54a4a6299ef65eff98ee6aa5fc000bf56a00000005000dbb9f0000000100000007ffffffff00000001000775f05a074000ffff0100c4e4314e",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 192287582,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000064663e2f055f6bcdafc6f544b0e7d8fa43cbd82591e4d24583f742a485a0570c000dbba00b76135e00007ab9000000010006a99108faa497558f36bc000775f05a07400000060000bb271ee3",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2147483648,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450143d89ec2a943c5ec08a52fc3c6ed4078cd28a9d70a6f3220af244b2f4a3d82918f5e0b7094a3357401066a81e8950933a7b952a65b88c251031d05aaa270513a0000000280000000000000b400043816000000017fffffffffffffff00000000000000004c9901009ce6b8f9",
+    "ref": [
+     "ok",
+     "276502"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 817425,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501730a15fe45690dc954b66c6133b1ec1376113e56365c200e1f1cb07b13bc0f3e5fb57784c21cc22a84891e03608a66f6cb08da4056defdbf9d5672aa18dec315000ea00c000c791100040ba400000002000000020000000000000001000775f05a073fff71330000a4c5965b",
+    "ref": [
+     "ok",
+     "2"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2073724732,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000641b5e558a095e398e38d01789f5039107f78e917e8152b4dca5fe2861dca9ee0000011a7b9a873ce0f5bd6d000000040000003e000000000000003d000000000003d09000060000f3c36505",
+    "ref": [
+     "ok",
+     "4"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2147483647,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345014c272d1839f0141009925f4d80009be85e7da360bbf3f0366536b497aa5e38aee6a8661fc3bb01de0a3662f6956dd49104650fa81b10a1e660b6ca0471a7095ffffffffe7fffffffba3faf1e000dc4a0c5ecdba900000000c5ecdba80000000000000001000101005272bf93",
+    "ref": [
+     "ok",
+     "902304"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 141,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450128072b606c2006262d97efd05fed0acc28a38a0492cb1f043d9b836826e22f5ba9728a09705fe699d44db6a235cfdc77439860c2ce09c8a2b980879a56ea53bd4e74f5f20000008d0000000100000001000000e800000000000000e70003fd2fe132914600010100efc2b5ff",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2409427358,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000c97bf576626712b0bed50328460af49f519bdf256acf1a56650dc99dd91ddda9000000de8f9cf19e6981ce6f000dbb9f0000000100626022ec6ab5df00045e405f86517094a0010006ac2ddb",
+    "ref": [
+     "ok",
+     "899999"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 310288224,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450166c9914e40056e18c155601c03941f6a31b98464037b54e884172f4241b3ea920fdf1c7a23db24ff5311eeb592e874021260ac8e8ad9a07e2bc6c103b7a200aba9e85d12127e9f600000008f000100010001000100000000000100000000000000000000d6c4010098e360ef",
+    "ref": [
+     "ok",
+     "65537"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 44,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501353c78f5b55b8402704819405e1ce6290783cbb950acb5adc965cd22019b1891c80f1fc4b588eeb88789f0ee8afc3840b2fd189569176387c8aded3ddd4bdca50000006a0000002c000000ac8a8877a7000000010000000100000000000000000000000000010000b31883b1",
+    "ref": [
+     "ok",
+     "2324199335"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 256,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501bb132a8254552ef6c69783a6720ebfff920be592912e1484e7601001c6c374bea1f0a6722cf74858dfe9a3e7a3b11457610b699e6ce7dc8fa276fe76aef6e12e000672370000010085f104020100002bffffffffbc250d85a48b03200005540fcddcfd22a919000061aacf45",
+    "ref": [
+     "ok",
+     "16777259"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 255,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345015a42604a3b72af29918304ddaaf03e5233ff300d401ad6aefbc97c02a1f701deddbdef082c0bb93f704f2a7f2d86bf0e0bb10915e9eaba392c76058d5202a6f80003dd6c000000ff000e549d0000000100000001000000000000011a000775f05a073fff00060000e32cc8ac",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 900000,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000ecf4a8bcd8837c4415606b1c188e3adc5fb6117f9fa8013e20dc2e08cb053709ffffffff000dbba0aa2497b200000001000000a500000000000000a4000775f05a073fffdc7a0000dbf659a7",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 709485,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345019d83764f26a7c3aab97375fa69145b073f52369c5f7c6afccdeb933a13910d6aee701d217ac5bd9b06cfee91e87474c205c5b3c5961460754e73d3b3d112a84e00000000000ad36dbac1320300000001000000017fffffffffffffff0006c8d7cf7054edffff01007d5e1b40",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 178,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000055ccbc15c1d7980425dd94d6f42c4b8a9ea7cc4c81cf6727aef30e03f109863183110de8000000b200000001000000d6000000d600000000000000d50006eb4a71e2ca82ffff01009a2c635a",
+    "ref": [
+     "ok",
+     "214"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 777442,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501a784b305c6dbc33171247822edb99d63b05179736081c459ee50a9718c28792bf553834d4be0e4779b1902a2a3938deeeb9808e63bb7aca766cf85254223cc69fa8f4e06000bdce20000000500000048ffffffff3edc300e4a235ed2000775f05a073fffb7940100c691283c",
+    "ref": [
+     "ok",
+     "72"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 103,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345012d3f877bc7f4e1aba6c83326207be0e887007f65dcbb05c6cb923e5e5c9eb9fdc28aefe8818de55463221cc5711ec0573ec10260bc199947827a1c833246694d57c404ad0000006700000005000000050000000100000000000000040000964ab33cc1ae000101004dcc413a",
+    "ref": [
+     "ok",
+     "5"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 220,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000cb467b25fd86e57dbae02a7580d41d968480e999f88320ee1c9f566ff31a9652000000d0000000dc000036a4000000010000011d6b5c966acdaa50f5000775f05a073fff000600002695a695",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 690766,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501a2de6580872e93a1dc487fbdb89287ad528339c695cd0a15f0d940877b0cfb301faef1fb25e6ff4d10e001dc2f2fe838d6624f3785367db03f46d45691d4713400000074000a8a4e000bffe3000000080000000800000000000000070004b96b54bcfaa5beaf0000539a3459",
+    "ref": [
+     "ok",
+     "8"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 205949,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501d333271e5fa703cd03e856def1dee20764ad590e6625743b7d46ee3016c174fd1f28e20264a9442e899d4a0852c39c9f30337c04dd3511ddc1d4ad76a1fddfe8000000440003247d000000e7000000010000006406dd3f212652845b0004cba940aa4b80ffff0100b61c7a26",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 3239854189,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000009e40ac78670f14ab6e4f686fe849b812dd304bd72f63e5bfd58ee1b427cb722b4acfa38ac11c406d0000000200000018000000180000000000000017000775f05a073fff000101007a3ca8ee",
+    "ref": [
+     "ok",
+     "24"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 4280873960,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501c55a8cfbcc57d6c32b1c787aeff23b8a48d0139c55af14278d356bce11bffe017e85b816d5b83032e33ad42ae101c3a3fa4f379a132496446811ac6ba0e3d7c9000de402ff28f3e80000001b00000001000000ac00000000000000ab0000000000000000ffff00006630ec93",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 1741567028,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501c54a57dd20b39e312f36d4d0256a70605b8dd05cbd6f81c53a38652bb8c4cbbb75f33a436230f3b31f14871e475576a93658a9c091535990999f3b04f7fdde07633c6c2f67ce34340000006e0000001100000001000000000000001000047536bc9505fa000600006eb245ec",
+    "ref": [
+     "ok",
+     "17"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 899999,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501019ccc833b460f08bc1b4413e74b3f78e1b9d7b2683bbfbff436c033c30290984b384976400a63c686aabf6b5f90bd88a793c6f1a303e5bf94b02b7f2835397f00000002000dbb9f000000010000000900000001ee59c206b94cb2910002c21d2bf031f8000600006674942b",
+    "ref": [
+     "ok",
+     "9"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 0,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345015fd64a8cbd1328ecdfb5a5d6635cf9e4239001df4178d06aaa900feb1da28b42038129755ea8117051ba6593cfe5d3aa8938c8b1c64638351e89f33b71649be2559098c8000000000000006f0000001f0000001f000000000000001e0000000000000001cde70100ff967847",
+    "ref": [
+     "ok",
+     "31"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 145,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501630553f1a9061a7c14a148f7eab2761ed1af3ed9b7d947fa146560d083b1cf02756f72c1b107a82280b3ca555cc7efa14b4cdf8872e14c8d6b6bd4f76ec03279fffffffe000000910007500a00000001000000a393cb32f7bc2b020700035c59347767e4000601009e378398",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2195,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000671f0953f1ed76ae47a1be2f06090a96b89a5d2f73cb28f9ab9f742cc225546700000002000008930000008d000d2c443dc4bf44000000003dc4bf430000000000000000ffff0100af6e2052",
+    "ref": [
+     "ok",
+     "863300"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 1,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450137c79d9372fd838d4c1b336881b7ea771280524b44893337a4a79c0cad3f950fb9f2341554800d69cff85eefc596215fe36ee919a74e406e1b9f7d8f8357f2b7492298d200000001000000ffffffffff0000008fd6a7f4a1b42a82be000775f05a074000ffff00009b2be583",
+    "ref": [
+     "ok",
+     "4294967295"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 65535,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000bc9294e2776538ca4bb3eb32110838aff89905da638d0055b2f99bc29644b4e7000295930000ffff000000910001000000000091714ddcd0417958a300000000000000019b92000054f0c2e2",
+    "ref": [
+     "ok",
+     "65536"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 145,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000008804ab88f2ac03e76accb95a50044b0ab7324064ec413f96a9c731a911f79e1c00000000000000916a2967c600000001000001130000000000000112000000000000000100010100dfcf76d0",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 4294967294,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000664fb1671320f7ae2863cb41105ee76d8c7bc2b0f1e7a58453c92c2012e1531800000056fffffffe0000007cffffffff000dbb9f20006baf1343e5c3000775f05a073fffffff010024022fd0",
+    "ref": [
+     "ok",
+     "4294967295"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 206191,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501c426dacf1bef1a8b11a7e9480af5c6c79442ab2072449703722d7c2f203bfd4cc630d86ea6d76e036e6f8c1ae54c4ce85af5ac6c834a493cb5260ced54e3a87affffffff0003256f0004c29dffffffff000e34adfffffffeffffffff000775f05a073fff830d000098690472",
+    "ref": [
+     "ok",
+     "4294967295"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2147483648,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501000000000000000000000000000000000000000000000000000000000000000075734d45356a23f316d3be94ebf978e001c7c78528b8d52aa2cfb62e1ae84d897fffffff80000000000100000000003c000000bd00000000000000bc0000000000000000ffff000062c011dd",
+    "ref": [
+     "ok",
+     "60"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 246,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450157448548a50427738e7a6993568e965c4c5e2bcca4d86940360f6f83ccb1a0d85d03daf80a311b6389649d4e2d39f58f75f7af718b656325ae6babb3bb8f7d0c0000005d000000f6000000040000ea68ffffffff00000000ffffffff000000000003d090ffff00009ef1d0da",
+    "ref": [
+     "ok",
+     "60008"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 1460356469,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345019e4b8937d6841ff6d9c7f2352202869e5824a2ab3271345e90c00b1e2cf98eb4baaa4d475200314fc098274af7da7b291517abb5734127ddabc8f7cdb0eb62a80000ffff570b4575cd291fbc00000079000000010000000000000078000775f05a07400000060100155c340b",
+    "ref": [
+     "ok",
+     "121"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 60,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450100e589ecb6ae1514a7489f1c8526ebd814726e490a6681122de4c7d6f117d523f52ec8b1b7381d502c567ae4807a8dd5d7d8db836dbacdb131df1cef774e620300031ce00000003c0000000400000028000000010000000000000027000775f05a074000000601004f0e941a",
+    "ref": [
+     "ok",
+     "40"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 65536,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000006d042ba4c36195c7098e0553ff2f9f52d66f332fa5348c045cc995df7aed6415000dbba0000100001f5ac20b000000020000000100000000000000010000000000000000ffff0100313b7f2c",
+    "ref": [
+     "ok",
+     "2"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 376958,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345018c95fc7bf7dede6c92795254406844efc47ac9186f9a4d4b1d06933249ad857e5aab999c236d1b30650d2c8d469bad33749784ac17eb6979183def359456320a000dcc800005c07e000f7191000000010000000100000000000000ff000775f05a074000ffff0000631aa5ad",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 224873,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345011abcd97d6688cb963146802388ec783cdaa3a4679ce1178bc1957c72f89d662205a11b95436c43b5ca3151be805127e51c08016312b31baf7b319722427c033d0000004200036e690000009639e93e61000000010000000039e93e60000000000003d0900fd6010029836abf",
+    "ref": [
+     "ok",
+     "971587169"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 161108,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000622e07baa2b68b8768398e5d9bb57d39e8310c4114cc8bec91dc890c0da1410300000097000275547fffffff00000001000000050000000000000081000775f05a0740000006010095cb3f2e",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 65535,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450144fec6dcc119be5f70ab1dad22e3a469250efade6706001ec4bccaad48035bd94b4ab521ff9c8fe2851d79e3f185a31d7825da507835af84191309598155ea9b7fffffff0000ffff000000d45aca6b19ffffffffd19073c7e8650c5f000775f05a0740004ebb010007b52554",
+    "ref": [
+     "ok",
+     "1523215129"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 1068009498,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000000604a5f72de31bcc4f365d2596f0f0bfc8a7ac08b4b19334e0336759431775ba000000003fa8881a00000100000000ff0000000174417714820c1db7000775f05a074000ffff0000345a4df1",
+    "ref": [
+     "ok",
+     "255"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 248,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345012d57eab4bf99be49d9b9b6f349a77be9c0ec1106d318e0bafddd393c577faca6ebdc62e12fb5f59a937ea411fb04b6beba8b55de80e6fd5d5b4d063183cec6fd000ec48d000000f8aade82950000000200000001a3db118f6504e8c6000363b6d22d0a96409e0100271caa7a",
+    "ref": [
+     "ok",
+     "2"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 109315,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345017e1d624481a42180229c78ba484d34d91f3659f9302cb4ede2af997bf563dc57dd196abb64390bd137e62ecec3fa5f7ca3b6c75c87037488e4de4ce84cc77bf1000001000001ab03000aa6e8000170a800000090c9a0fc4170eb3842000000000000000000060000bba5a36f",
+    "ref": [
+     "ok",
+     "94376"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 97,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000009a6259fa7483969b3b708b4297655bcf19afb0340791c76f9300f0dec9a19b350000000000000061bc28872300000099000000a900000000000000a8000775f05a074000392c00002c1c5772",
+    "ref": [
+     "ok",
+     "153"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2239300468,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501b4e79e1821fcf4f504eb1e21fc97c2fad7bf4570e0ba3db8b917c0586efa7b6127db021169c13064f99cc42eeb2bf788de7859b506a6abe56ed2faa28fdecd07000000d38579037400000003000000690000006900000000000000680002419c6787c2a3f0e8010096d4c3e9",
+    "ref": [
+     "ok",
+     "105"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 143,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501fbcd4dc542dd78df7f54d724b886d563b2de35e9c1f62e67009d2afbc98f6a99a9402143e2fed37021bed1fbe8d537d2305ef30b68ec594f902e8bca58f2ef81000001000000008ff6f5b7680000006f0000006f000000000000006e0000664a6d7f8ab60006000023ded5e8",
+    "ref": [
+     "ok",
+     "111"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 3494243973,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000235503cfeb0a0c7c8c1e722bb4bc4de0ebae5c809d6d7232a5a94c4f22c476c200000014d045ee85000000ab00000004f706b21900000000f706b218000775f05a0740000001010048806020",
+    "ref": [
+     "ok",
+     "4"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 145,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000e45f9864428d8aedb31b34bbc951ea0f01561840e974e7bac5083b4acabcd74e0004e84d000000910000007f0000007d0000007d000000000000007c0000c9f9b6f11147bd6f0100a443278c",
+    "ref": [
+     "ok",
+     "125"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 91,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010ffa6aa7e54d06ff23ed354c02f567b0aa42fa1304ac106616a0f0f36fc728507825c0a376b063b14cfb0d06fbd1dff723b79026ffd2d1c14a6cb5371bea9312000001010000005bf40a066b000000010000009100000000d4196b390005094fa81e542571e4000034593541",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 0,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450167702ba853f6c2aee25537e37c24ad2174de8e9de612b2a35421a57c74a4d3424392cac49e1195b1192c02b0604f422a1b8cf652546945daea13962c14b97cc900000100000000005fe124fc0000000800000008000000000000000700000000000000014a0d000083fccb72",
+    "ref": [
+     "ok",
+     "8"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000003cd76192bbb54f4ec01d78e1ead36ce948736669dd4305ceb70a293cd51aac420000006700000002e7a7a6e00000000100010000000000000000ffff000000000000000000010100ffd2b319",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 3104842758,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345019d9404ee3a5c01e3ad459b86ca1d47155f77f19c5a40c2c3f57c67ec103e676f4f28f6d96b7e4154a8d386871534757e3776c840ef9c18ba6928a694afe2c2f800000001b9102406000c78cb7fffffff00000064000000008f3d91a10002e80c3b00858872b500000a0eb56b",
+    "ref": [
+     "ok",
+     "2147483647"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2927142052,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501c1781fbc9cc389a980e0b4d6d0fe934921339f5ddf5c15aeb4af435948bf8ee8789783f25123707ca920d8ee8befabee2c8901e3e021da713b0c5405e55b0947000e2acdae78a4a40000005b0001104e000000c60440d6a9b2d0fb250000000000000001461d000073d1f25f",
+    "ref": [
+     "ok",
+     "69710"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 48541,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345017915c75b2bd542c2af4b5842dac74987fd0851c22f237adecbda95de5ebea16be85702302303aebda4d3d9dbf455c187e2ccd0daa299e0daee3958178023e90903f1d8b80000bd9d000001200000000100010000000000000000ffff000775f05a07400000060000205a76cf",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 145,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345014c5a359b61df319498ec539965b88f368ade0ebb1774c6819128a78fc6dad5d15250f75472c12eb38af66755bdd742582a218d28058b9e8dbb02446db9004be1fffffffe00000091f9b324cdffffffff000100008000000000000000000000000003d09046d9000011d01cda",
+    "ref": [
+     "ok",
+     "4294967295"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 279,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501b73ad9347cc00b5e358c1aaf8ccd58a2e6d3b36618ff9609be6454ebf8c042485f697a4d342699edd5d87f50f38d0f90bdf3e467fad4dff9f78777cb832e293e000000900000011700016b4b00000108ffffffffffffffffffffffff00062d117da373e60006000053110ed0",
+    "ref": [
+     "ok",
+     "264"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 65535,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450156978805e81efe74c1e81e84cc9255b766b3669f640f48d2fe8f606bf36f0f66ef82a1b4ffcff1deb44a94e16fa50283fea39411d8f45344acee403f632cff6c000000030000ffff0004c307000001000000010000000000000000ff000442dd920684446aed01008fb3ac8a",
+    "ref": [
+     "ok",
+     "256"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 613815,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501c1b12c1f0ade9469400a21e3959b2a8e739e21be64245020be56b12c4cec1d93f43166877f9848b910686966cc6adb48ee6caa1ef78e3262c335280869ed7109000000ec00095db799f9cfb8000000870000008700000000000000860000000000000000882d00000f5a3be9",
+    "ref": [
+     "ok",
+     "135"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 65,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000001ab1282d07227a4830a4c4e6ea53ff09e7e7d4beb92158ab9f6d96f853e4529b00000100000000410000000c000dbb9f6e37a565000000406e37a564000775f05a074000bf820000860da1f9",
+    "ref": [
+     "ok",
+     "899999"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 151,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450115515b741b0bdf527dd80962aabde88197399966e9414ad647ec2d66f17835a43e38e77469679d226030e341e95bc556d5cb6a00ae1e41560a28056ebb1b889f000000900000009700000109ffffffffffffffffffffffff00000001000000000000000000060000cfa8a04c",
+    "ref": [
+     "ok",
+     "4294967295"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 67,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501188ac54fafd0651094e764580557cd38f1f0bdd78d0e5c304604651576bcc83f613c70b1b22276e8e3cb00c9a5df973da1281e8758f046ae17d17213ee4e7071dc9b9a2700000043000000f6ffffffff000335aefffffffeffffffff000775f05a073fff5c01010084e679e1",
+    "ref": [
+     "ok",
+     "4294967295"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 94,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000472ccc3dd86217fc2a2614c0a9da98bf4855a3ad94a42bf5714d0fe4b9179a91d7ee91020000005e0000009000000001000000010000000023aed23a000000000003d0900006000092ddeb88",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 4114248637,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501f83adf3a9b9eb3540d785617204f1fafadc90fb6065284e7e00a7aac59fd70ace7b2bf78cec32c46e8a898bd7eb3d8f9aa16ebea8b24d112a5b40069cbd14c7e7ffffffff53a73bd9f9ed21e00000122ffffffff4f13ff8425e77c7900057cf466478d3f7c30000000223234",
+    "ref": [
+     "ok",
+     "290"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501f3e20ebf7266094d7b3098b10d19193ec5c33d15f8ef26f952795769892662c03d52d3684245df193e5e27d766efc70695dc2a9f88e7a4f5bd31504f27f785da0000ffff0000000200010000000bb84d76bf290b0000000076bf290a0000000000000001000100006d1e64d1",
+    "ref": [
+     "ok",
+     "768077"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 2147483648,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450100000000000000000000000000000000000000000000000000000000000000005ebedf5b4bc63d3c356af406b4ef82febbb4cae5e6f8a24b375ac9ee22ee287b0000000080000000663d8416000000010000000100000000000000e20003e18f9c577de2ffff010022f5ca14",
+    "ref": [
+     "ok",
+     "1"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 15,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000fb5f1d743bb8cfccfd10609bb75230eff19eebba13ec30f085d08cba940fbb170000002c0000000f000100000000001200000004030888083b72b6f00000000000000001036e01008824d8ba",
+    "ref": [
+     "ok",
+     "18"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 417914,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "57534501216a6198a26777dcf0d4e33665b7b8ece7bb86e29a60489a0fe1d50f4c307a8e16d2e6395831f58d8d8c89f45eb0cd6cd0ebaaf522f38e756d01f5c479c5a5dfa54b022c0006607affffffff00000014000000140000000000000013000775f05a073fffb4b8010089c11e91",
+    "ref": [
+     "ok",
+     "20"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 861167,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "575345010000000000000000000000000000000000000000000000000000000000000000b1b52bed80d53359a5071510d880d4e0bdf4a8143fe6b2a70c956987bf94fde0ffffffff000d23ef0000ffff1f5f4320ffffffff7fffffffffffffff00003db852836c86ffff0100f6a7bdd7",
+    "ref": [
+     "ok",
+     "526336800"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 254,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450134edc8a2ddffa97b2185c7b77a427a91e3eef3ae82e5daa900f93fa8e472bb58c014320bfe6a65aba687c2ce1d1922a966fc59a6e17f06b9d9854f207b37087cdf56b784000000fe000001120000004f000001240000000000000123000000000000000073e10000a4f7ce51",
+    "ref": [
+     "ok",
+     "79"
+    ]
+   },
+   "kind": "ceiling"
+  },
+  {
+   "detail": {
+    "height": 1007236,
+    "mine": [
+     "ok",
+     "0"
+    ],
+    "raw": "5753450166858cd9514fda43163e06ef00876f3115ee627d1e61a371879a7316a40279c2a0ae2401c6d705e2e56282735069c272bed8cd31af30783b37b68f0c5a3961a729f33fd6000f5e840000011b000000cb000000cb00000000000000ca000000000000000000010100e817be6c",
+    "ref": [
+     "ok",
+     "203"
+    ]
+   },
+   "kind": "ceiling"
+  }
+ ],
+ "per_worker": 3000,
+ "rejection_matrix": {
+  "POLICY descriptor-charset | UnicodeEncodeError:'ascii' codec can't enco": 23,
+  "POLICY descriptor-charset | ValueError:descriptor framing": 48,
+  "POLICY descriptor-charset | ValueError:same descriptor": 2,
+  "POLICY descriptor-equal | ValueError:same descriptor": 16,
+  "POLICY descriptor-length | ValueError:descriptor framing": 23,
+  "POLICY ok | ok": 188,
+  "check | checksum": 570,
+  "check | integer range": 83,
+  "check | unsupported version or reserved byte": 24,
+  "depth | integer range": 196,
+  "initial | integer range": 308,
+  "length | record length": 419,
+  "magic | unsupported version or reserved byte": 382,
+  "max_debit | integer range": 356,
+  "period | integer range": 187,
+  "rate | integer range": 236,
+  "recovery | integer range": 580,
+  "reserved | unsupported version or reserved byte": 375,
+  "version | unsupported version or reserved byte": 263
+ },
+ "seconds": 0.4,
+ "single_fault": {
+  "check-flip": [
+   109,
+   109
+  ],
+  "check-rand": [
+   112,
+   112
+  ],
+  "check-zero": [
+   129,
+   129
+  ],
+  "debit>max": [
+   86,
+   86
+  ],
+  "depth0": [
+   103,
+   103
+  ],
+  "initial0": [
+   102,
+   102
+  ],
+  "initial>N": [
+   122,
+   122
+  ],
+  "len-long": [
+   144,
+   144
+  ],
+  "len-rand": [
+   108,
+   108
+  ],
+  "len-short": [
+   117,
+   117
+  ],
+  "magic": [
+   104,
+   104
+  ],
+  "period0": [
+   120,
+   120
+  ],
+  "rate0": [
+   101,
+   101
+  ],
+  "rate>N": [
+   114,
+   114
+  ],
+  "recovery": [
+   102,
+   102
+  ],
+  "reserved": [
+   112,
+   112
+  ],
+  "version": [
+   111,
+   111
+  ]
+ },
+ "totals": {
+  "DISAGREE_ceiling": 2021,
+  "ceiling_cases": 46280,
+  "ceiling_max_when_n_2_64": 188192448821028984,
+  "ceiling_n_2_64": 551,
+  "ceiling_rejected_heights": 13086,
+  "ceiling_saturated": 11221,
+  "debit_cases": 4042,
+  "debit_range_divergence": 564,
+  "decode_accept": 2021,
+  "decode_cases": 6000,
+  "decode_reject": 3979,
+  "encode_cases": 1500,
+  "policy_accept": 188,
+  "policy_cases": 300,
+  "policy_strict_divergence": 173
+ },
+ "workers": 2
+}

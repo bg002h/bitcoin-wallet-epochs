@@ -1,0 +1,5 @@
+shared bound, seed 1215: signatures 30941, cuts 14829: no violation
+shared bound, seed 1: signatures 30881, cuts 15215: no violation
+shared bound, seed 2: signatures 31467, cuts 15846: no violation
+shared bound, seed 3: signatures 30595, cuts 14904: no violation
+DEFECT (cut with one key's own bound), seed 1215: key 3 index 0 signed twice

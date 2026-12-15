@@ -1,0 +1,43 @@
+A. The ceiling is per key: K keys under one record
+   worked-example record, tip 900000, C(H) = 4
+   K =    1 keys ->     4 reservations accepted at this one height
+   K =   20 keys ->    80 reservations accepted at this one height
+   K = 1000 keys ->  4000 reservations accepted at this one height
+   a fifth reservation on any single key is refused: insufficient signing slots
+
+B. One protected height cuts every key: SHRINCS unbalanced keys (256 slots each)
+   draft worked example: 4 + 1 per 144 blocks
+   blocks after start         C(U)    next signature of EVERY key  vs unused
+   0                             4                      612 bytes        +64
+   4320                         34                     1096 bytes       +548
+   20000                       142                     2827 bytes      +2279
+   36288                       256 exhausted -> stateless 5777 bytes      +5229
+   52560                       256 exhausted -> stateless 5777 bytes      +5229
+   262800                      256 exhausted -> stateless 5777 bytes      +5229
+   525600                      256 exhausted -> stateless 5777 bytes      +5229
+
+   slow schedule: 3 + 1 per 52,560 blocks
+   blocks after start         C(U)    next signature of EVERY key  vs unused
+   0                             3                      596 bytes        +48
+   4320                          3                      596 bytes        +48
+   20000                         3                      596 bytes        +48
+   36288                         3                      596 bytes        +48
+   52560                         4                      612 bytes        +64
+   262800                        8                      677 bytes       +129
+   525600                       13                      757 bytes       +209
+
+C. Keys with the four-slot budget of the SHRINCS state guide
+   1 + 1 per 144 blocks: ceiling reaches N=4 at height 900432
+     cut at U=900000 -> cursor 1 of 4; next reservation possible at height: 900144
+     cut at U=900432 -> exhausted
+     cut at U=4294967295 -> exhausted
+   2, start 900,000, period 2^32-1 (no interval can complete): ceiling reaches N=4 at height None
+     cut at U=900000 -> cursor 2 of 4; next reservation possible at height: never (no height up to 2^32-1 admits it)
+     cut at U=900432 -> cursor 2 of 4; next reservation possible at height: never (no height up to 2^32-1 admits it)
+     cut at U=4294967295 -> cursor 2 of 4; next reservation possible at height: never (no height up to 2^32-1 admits it)
+
+D. Cursor store lost, device kept: cost of the next spend from each of 20 keys (bytes of signature)
+   SHRINCS rule / draft mode 0 (stateless)          5777 per input,  115540 for 20 inputs
+   mode 1, slow schedule, C(U)=5                     628 per input,   12560 for 20 inputs
+   mode 1, worked-example schedule, C(U)=256        5777 per input,  115540 for 20 inputs
+   state never lost (counter 0)                      548 per input,   10960 for 20 inputs

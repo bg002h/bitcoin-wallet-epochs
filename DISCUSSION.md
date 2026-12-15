@@ -10,21 +10,21 @@ A signer produces a partial signature using one-time index 33. Its battery dies 
 
 Now change just one detail. The battery dies immediately before signing. The backup and chain look identical. A wallet that blindly uses 33 again cannot distinguish these histories.
 
-The [draft](bip-XXXX.md) requires durable reservation before signing. A failed attempt may waste a slot. It must never return that slot to the available pool.
+The [draft](bip-XXXX.md) requires durable reservation before signing. A failed attempt may waste a slot. It must never make that slot available again.
 
 ## Can a calendar help?
 
 Imagine a savings wallet that typically signs once a month. Give it four initial signing slots per key and one more per 144 blocks. By the end of 30 intervals, it has permission to consume at most 34 indices, numbered 0 through 33. If it has used only three, it can still handle a burst of requests.
 
-If the **same device** loses its exact cursor but retains an independently protected record that no later interval was ever admitted, it could skip to 34 and wait for the next credit. This requires a compatible signature scheme, a hard ceiling on every allocation, and proof that no other session can use the key. The [Lean model](bip-XXXX/Epoch.lean) makes those assumptions explicit.
+If the **same device** loses its exact cursor but retains the original protected key-to-record binding and evidence that no later interval was ever admitted, it could skip to 34 and wait for the next credit. A height alone is ambiguous. A different schedule could give just seven slots at that height. Recovery requires a compatible scheme, a hard ceiling on every allocation under the original schedule, and proof that no other session can use the key. The [Lean model](bip-XXXX/Epoch.lean) describes the arithmetic under those assumptions.
 
 Three counterexamples narrow the claim.
 
-* A chain reorganization can lower today's height below a height the signer used yesterday.
+* The height a signer is shown today can be lower than a height it used yesterday. The node it asks may be behind, or the chain may have reorganized.
 * Two restored devices can independently choose 34. A verified header cannot decide which one owns the next signature.
 * With 256 slots and four available at the start, the recovery ceiling reaches capacity after 252 intervals. A low-volume signer may still have most slots left, yet the calendar can no longer recover them safely.
 
-For a lost device, the proposed rule is simpler. Use a fresh seed. Sweep through an available independent recovery path and verify the destination and confirmations. A routine renewal of an heir timelock cannot revoke an old signing ancestor.
+For a device that may be in another party's hands, the proposed rule is simpler. Use a fresh seed. Sweep through the scheme's stateless operation or an independent recovery path and verify the destination and confirmations. A routine renewal of an heir timelock cannot revoke an old signing ancestor.
 
 ## What should different pools of money require?
 

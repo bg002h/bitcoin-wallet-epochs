@@ -1,0 +1,48 @@
+local ok   #chain-evidence  [bip-XXXX.md]  heading in bip-XXXX.md
+local ok   DISCUSSION.md  [README.md,bip-XXXX.md]  file in the repository
+local ok   LICENSE  [README.md,bip-XXXX.md]  file in the repository
+local ok   bip-XXXX.md  [DISCUSSION.md,README.md]  file in the repository
+local ok   bip-XXXX/Epoch.lean  [DISCUSSION.md,README.md,bip-XXXX.md]  file in the repository
+local ok   bip-XXXX/epoch.py  [README.md,bip-XXXX.md]  file in the repository
+local ok   bip-XXXX/test_epoch.py  [README.md,bip-XXXX.md]  file in the repository
+local ok   bip-XXXX/vectors.json  [README.md,bip-XXXX.md]  file in the repository
+200   ok   https://bips.dev/112/  [bip-XXXX.md]
+200   ok   https://bips.dev/113/  [bip-XXXX.md]
+200   ok   https://bips.dev/174/  [bip-XXXX.md]
+200   ok   https://bips.dev/322/  [bip-XXXX.md]
+200   ok   https://bips.dev/325/  [bip-XXXX.md]
+200   ok   https://bips.dev/340/  [bip-XXXX.md]
+200   ok   https://bips.dev/341/  [bip-XXXX.md]
+200   ok   https://bips.dev/360/  [DISCUSSION.md]
+200   ok   https://bips.dev/361/  [DISCUSSION.md]
+200   ok   https://bips.dev/370/  [bip-XXXX.md]
+200   ok   https://bips.dev/380/  [bip-XXXX.md]
+200   ok   https://bips.dev/382/  [bip-XXXX.md]
+200   ok   https://bips.dev/388/  [bip-XXXX.md]
+200   ok   https://bips.dev/389/  [bip-XXXX.md]
+200   ok   https://bips.dev/54/  [bip-XXXX.md]
+200   ok   https://bips.dev/65/  [bip-XXXX.md]
+200   ok   https://bips.dev/68/  [bip-XXXX.md]
+200   ok   https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/21  [bip-XXXX.md]  raw post has 3567 bytes
+200   ok   https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/22  [bip-XXXX.md]  raw post has 1540 bytes
+200   ok   https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666  [bip-XXXX.md]  raw post has 2382 bytes
+200   ok   https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/15  [bip-XXXX.md]  raw post has 1065 bytes
+200   ok   https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/6  [bip-XXXX.md]  raw post has 2223 bytes
+200   ok   https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/7  [bip-XXXX.md]  raw post has 1889 bytes
+200   ok   https://developer.bitcoin.org/devguide/operating_modes.html#simplified-payment-verification-spv  [bip-XXXX.md]  id in the page
+200   ok   https://eprint.iacr.org/2016/357  [bip-XXXX.md]
+200   ok   https://github.com/SHRINCS/bips/blob/8a7141a37562aecf460ffef9d3bd8fdcc7371a3b/bip-0363.md#on-managing-state  [bip-XXXX.md]  heading anchor in the raw file
+200   ok   https://github.com/bg002h/bitcoin-wallet-epochs/issues  [README.md]
+200   ok   https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0393.mediawiki  [bip-XXXX.md]
+200   ok   https://github.com/bitcoin/bitcoin/blob/v30.0/src/consensus/tx_verify.cpp#L17-L110  [bip-XXXX.md]  raw file has 206 lines; line 17: bool IsFinalTx(const CTransaction &tx, int nBlockH
+200   ok   https://github.com/bitcoin/bitcoin/blob/v30.0/src/kernel/chainparams.cpp#L442-L487  [bip-XXXX.md]  raw file has 699 lines; line 442: }
+200   ok   https://github.com/bitcoin/bitcoin/blob/v30.0/src/pow.cpp#L56-L85  [bip-XXXX.md]  raw file has 172 lines; line 56: int64_t nActualTimespan = pindexLast->GetBlockTime
+200   ok   https://github.com/bitcoin/bitcoin/blob/v30.0/src/primitives/block.h#L21-L38  [bip-XXXX.md]  raw file has 159 lines; line 21: class CBlockHeader
+200   ok   https://github.com/bitcoin/bitcoin/blob/v30.0/src/validation.cpp#L148-L168  [bip-XXXX.md]  raw file has 6546 lines; line 148: bool CheckFinalTxAtTip(const CBlockIndex& active_c
+200   ok   https://github.com/bitcoin/bitcoin/blob/v30.0/src/validation.cpp#L4191-L4210  [bip-XXXX.md]  raw file has 6546 lines; line 4191: // Check timestamp against prev
+200   ok   https://www.ietf.org/archive/id/draft-ietf-pquip-hbs-state-04.txt  [bip-XXXX.md]
+200   ok   https://www.rfc-editor.org/rfc/rfc2119  [bip-XXXX.md]
+200   ok   https://www.rfc-editor.org/rfc/rfc8174  [bip-XXXX.md]
+200   ok   https://www.rfc-editor.org/rfc/rfc8554.html#section-9.2  [bip-XXXX.md]  id in the page
+local ok   reviews/2026-12-15-multi-lens/README.md  [README.md]  file in the repository
+links: 47 distinct, 38 fetched, 0 failed

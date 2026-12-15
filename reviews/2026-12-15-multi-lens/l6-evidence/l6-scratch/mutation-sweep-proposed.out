@@ -1,0 +1,16 @@
+mutants: 85
+
+vectors file 1: <local>/l6/l6-scratch/proposed/vectors.fixed.json
+  killed 73 of 85, survived 12
+  SURVIVED m009 const   epoch.py:14: 2 -> 3   | U64 = 2**64 - 1
+  SURVIVED m010 const   epoch.py:14: 64 -> 65   | U64 = 2**64 - 1
+  SURVIVED m014 raise   epoch.py:58: raise -> pass   | raise ValueError("identifier length")
+  SURVIVED m017 boolop  epoch.py:85: Or -> And   | if magic != MAGIC or reserved:
+  SURVIVED m018 raise   epoch.py:86: raise -> pass   | raise ValueError("unsupported version or reserved byte")
+  SURVIVED m042 const   epoch.py:66: 1 -> 2   | unsigned(self.depth, 1, 65535)
+  SURVIVED m043 const   epoch.py:66: 65535 -> 65536   | unsigned(self.depth, 1, 65535)
+  SURVIVED m053 const   epoch.py:107: 0 -> 1   | unsigned(next_index, 0, self.last + 1)
+  SURVIVED m059 const   epoch.py:128: 0 -> 1   | unsigned(inputs, 0, MAX_SATS)
+  SURVIVED m065 boolop  epoch.py:57: Or -> And   | if any(type(b) is not bytes or len(b) != 32 for b in (self.genesis, self.policy)):
+  SURVIVED m069 const   epoch.py:107: 1 -> 2   | unsigned(next_index, 0, self.last + 1)
+  SURVIVED m070 const   epoch.py:108: 1 -> 2   | unsigned(count, 1, self.last + 1)

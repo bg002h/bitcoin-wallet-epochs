@@ -1,0 +1,1 @@
+A device that still has exclusive control but has lost its cursor MUST NOT perform this recovery unless it can establish all of the following.

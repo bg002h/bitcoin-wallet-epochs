@@ -1,0 +1,18 @@
+== the three valid vectors ==
+vector 0: epoch 7  policy a5456d2834af6c5d...  max_debit 250000  C(904320) = 34  N = 65536  recovery 1
+vector 1: epoch 0  policy a5456d2834af6c5d...  max_debit 0  C(904320) = 8  N = 8  recovery 0
+vector 2: epoch 7  policy a5456d2834af6c5d...  max_debit 250000  C(904320) = 3884029119181695  N = 18446744073709551616  recovery 0
+same genesis          : True
+same descriptor pair  : True
+epoch numbers         : [7, 0, 7] (vector 0 and vector 2 are both epoch 7)
+
+== one request, evaluated under each record the owner once authorized ==
+vector 0: debit refused (debit cap)        reserve refused (insufficient signing slots)
+vector 1: debit 100000000 allowed          reserve refused (integer range)
+vector 2: debit refused (debit cap)        reserve [34,74) allowed
+
+== a 'successor' that lowers the limits does not retire its predecessor in the text ==
+predecessor epoch 0: max_debit 0 (no cap)
+successor   epoch 7: max_debit 250000
+successor has the greater epoch number: True
+request citing the predecessor after the successor was registered: debit 100000000 allowed

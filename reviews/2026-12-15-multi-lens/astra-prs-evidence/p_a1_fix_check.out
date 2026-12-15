@@ -1,0 +1,14 @@
+trials                             200000
+control_histories                  196255
+control_reuse                      931
+control_reuse_same_record          0
+control_same_record                96996
+pr2_histories                      180550
+pr2_reuse                          0
+pr2_cuts_accepted                  103307
+pr2_cuts_refused                   170702
+pr2_cuts_exhausted                 77243
+pr2_reserve_refused_other_record   321989
+pr2_reservations                   647474
+pr2_post_cut_reservations          103307
+pr2_post_cut_reuse                 0
