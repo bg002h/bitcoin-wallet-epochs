@@ -1,0 +1,744 @@
+=== C0: mode 0: a restored or re-initialized signer never signs statefully
+    Design(name='mode 0: a restored or re-initialized signer never signs statefully', rotation='none', domain='shared', restore='refuse', wait=1, margin=0, mark=False, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['rollback']
+--- C0 fails under {rollback} (21 states visited before the failure)
+      instance 0 signs 1 input(s) (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== C1: mode 1 as in PR #2: cut to the next credit window from a protected bound; no cut on a restored signer
+    Design(name='mode 1 as in PR #2: cut to the next credit window from a protected bound; no cut on a restored signer', rotation='rolling', domain='shared', restore='refuse', wait=1, margin=0, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- C1 fails under {rollback} (26 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== C1x: mode 1 MUTANT: a restored signer also cuts, at the window after its tip (margin 1)
+    Design(name='mode 1 MUTANT: a restored signer also cuts, at the window after its tip (margin 1)', rotation='rolling', domain='shared', restore='rule', wait=1, margin=1, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- C1x fails under {forged tip} (183 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- C1x fails under {old alive} (1534 states visited before the failure)
+      t=1
+      t=2
+      t=3
+      t=4
+      setup of instance 1 at t=4, clock 4: domain 0, first window 3
+      t=5
+      t=6
+      instance 0 signs 1 input(s) at clock 6 (true t=6): slots [(0, 3, 0)]
+      instance 1 signs 1 input(s) at clock 6 (true t=6): slots [(0, 3, 0)]   <-- slot (0, 3, 0) signs a second message
+--- C1x fails under {reorg 2} (64 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- C1x fails under {rollback} (30 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- C1x fails under {stale host} (121 states visited before the failure)
+      t=1
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      setup of instance 1 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- C1x fails under {two live} (218 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1
+      t=1
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== C2: subaccounts only (Delving 3666): a restored signer draws its own domain
+    Design(name='subaccounts only (Delving 3666): a restored signer draws its own domain', rotation='none', domain='random', restore='rule', wait=1, margin=0, mark=False, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'rng repeat', 'rollback']
+--- C2 fails under {rng repeat} (88 states visited before the failure)
+      setup of instance 1 at t=0: domain 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) (true t=0): slots [(1, 0, 0)]
+      setup of instance 2 at t=0: domain 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) (true t=0): slots [(1, 0, 0)]   <-- slot (1, 0, 0) signs a second message
+--- C2 fails under {rollback} (23 states visited before the failure)
+      instance 0 signs 1 input(s) (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== E0: epoch keys, protected epoch mark, same signer only; a restored signer is stateless
+    Design(name='epoch keys, protected epoch mark, same signer only; a restored signer is stateless', rotation='rolling', domain='shared', restore='refuse', wait=1, margin=0, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- E0 fails under {rollback} (26 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== E1: epoch keys by height, time only, rolling, margin 0
+    Design(name='epoch keys by height, time only, rolling, margin 0', rotation='rolling', domain='shared', restore='rule', wait=1, margin=0, mark=False, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- E1 fails under {forged tip} (158 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E1 fails under {old alive} (251 states visited before the failure)
+      t=1
+      t=2
+      t=3
+      setup of instance 1 at t=3, clock 3: domain 0, first window 2
+      t=4
+      instance 0 signs 1 input(s) at clock 4 (true t=4): slots [(0, 2, 0)]
+      instance 1 signs 1 input(s) at clock 4 (true t=4): slots [(0, 2, 0)]   <-- slot (0, 2, 0) signs a second message
+--- E1 fails under {reorg 1} (67 states visited before the failure)
+      t=1
+      instance 0 signs 1 input(s) at clock 2 (true t=1): slots [(0, 1, 0)]
+      setup of instance 1 at t=1, clock 1: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=1): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E1 fails under {reorg 2} (57 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E1 fails under {rollback} (26 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- E1 fails under {stale host} (95 states visited before the failure)
+      t=1
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      setup of instance 1 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E1 fails under {two live} (142 states visited before the failure)
+      t=1
+      setup of instance 1 at t=1, clock 1: domain 0, first window 1
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== E1m: epoch keys by height, time only, rolling, margin 1
+    Design(name='epoch keys by height, time only, rolling, margin 1', rotation='rolling', domain='shared', restore='rule', wait=1, margin=1, mark=False, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- E1m fails under {forged tip} (163 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E1m fails under {old alive} (902 states visited before the failure)
+      t=1
+      t=2
+      t=3
+      t=4
+      setup of instance 1 at t=4, clock 4: domain 0, first window 3
+      t=5
+      t=6
+      instance 0 signs 1 input(s) at clock 6 (true t=6): slots [(0, 3, 0)]
+      instance 1 signs 1 input(s) at clock 6 (true t=6): slots [(0, 3, 0)]   <-- slot (0, 3, 0) signs a second message
+--- E1m fails under {reorg 2} (56 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E1m fails under {rollback} (26 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- E1m fails under {stale host} (108 states visited before the failure)
+      t=1
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      setup of instance 1 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E1m fails under {two live} (172 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1
+      t=1
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== E2: E1m plus a protected epoch mark for the same signer
+    Design(name='E1m plus a protected epoch mark for the same signer', rotation='rolling', domain='shared', restore='rule', wait=1, margin=1, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- E2 fails under {forged tip} (183 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E2 fails under {old alive} (1534 states visited before the failure)
+      t=1
+      t=2
+      t=3
+      t=4
+      setup of instance 1 at t=4, clock 4: domain 0, first window 3
+      t=5
+      t=6
+      instance 0 signs 1 input(s) at clock 6 (true t=6): slots [(0, 3, 0)]
+      instance 1 signs 1 input(s) at clock 6 (true t=6): slots [(0, 3, 0)]   <-- slot (0, 3, 0) signs a second message
+--- E2 fails under {reorg 2} (64 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E2 fails under {rollback} (30 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- E2 fails under {stale host} (121 states visited before the failure)
+      t=1
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      setup of instance 1 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E2 fails under {two live} (218 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1
+      t=1
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== E3: epoch fixed at setup (first epoch after the tip), time only, margin 1
+    Design(name='epoch fixed at setup (first epoch after the tip), time only, margin 1', rotation='setup', domain='shared', restore='rule', wait=1, margin=1, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- E3 fails under {forged tip} (261 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E3 fails under {reorg 2} (114 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E3 fails under {rollback} (29 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- E3 fails under {stale host} (213 states visited before the failure)
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      setup of instance 2 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E3 fails under {two live} (384 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1
+      setup of instance 2 at t=0, clock 0: domain 0, first window 1
+      t=1
+      t=2
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== E3n: epoch fixed at setup, time only, NO wait (the epoch of the setup tip)
+    Design(name='epoch fixed at setup, time only, NO wait (the epoch of the setup tip)', rotation='setup', domain='shared', restore='rule', wait=0, margin=0, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- E3n fails under {} (30 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 0 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== E4: drawn subaccount x rolling epochs, margin 1, protected mark
+    Design(name='drawn subaccount x rolling epochs, margin 1, protected mark', rotation='rolling', domain='random', restore='rule', wait=1, margin=1, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rng repeat', 'rollback']
+--- E4 fails under {rollback} (26 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- E4 fails under {forged tip, rng repeat} (1043 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E4 fails under {reorg 2, rng repeat} (215 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E4 fails under {stale host, rng repeat} (346 states visited before the failure)
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]
+      setup of instance 2 at t=2, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E4 fails under {two live, rng repeat} (776 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1
+      t=1
+      t=2
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E4 fails under {old alive, reorg 1, rng repeat} (1990 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      t=1
+      t=2
+      t=3
+      t=4
+      setup of instance 2 at t=4, clock 4: domain 1, first window 3
+      t=5
+      instance 1 signs 1 input(s) at clock 6 (true t=5): slots [(1, 3, 0)]
+      instance 2 signs 1 input(s) at clock 6 (true t=5): slots [(1, 3, 0)]   <-- slot (1, 3, 0) signs a second message
+=== E5: drawn subaccount x epoch fixed at setup, wait, margin 1, protected mark
+    Design(name='drawn subaccount x epoch fixed at setup, wait, margin 1, protected mark', rotation='setup', domain='random', restore='rule', wait=1, margin=1, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rng repeat', 'rollback']
+--- E5 fails under {rollback} (25 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- E5 fails under {forged tip, rng repeat} (354 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5 fails under {reorg 2, rng repeat} (145 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5 fails under {stale host, rng repeat} (273 states visited before the failure)
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]
+      setup of instance 2 at t=2, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5 fails under {two live, rng repeat} (591 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1
+      t=1
+      t=2
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+=== E5b: E5, but a cut goes to the mark + 1 instead of the first epoch after the tip
+    Design(name='E5, but a cut goes to the mark + 1 instead of the first epoch after the tip', rotation='setup', domain='random', restore='rule', wait=1, margin=1, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='mark', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rng repeat', 'rollback']
+--- E5b fails under {rollback} (25 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- E5b fails under {forged tip, rng repeat} (305 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5b fails under {reorg 2, rng repeat} (139 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5b fails under {stale host, rng repeat} (260 states visited before the failure)
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]
+      setup of instance 2 at t=2, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5b fails under {two live, rng repeat} (602 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1
+      t=1
+      t=2
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5b fails under {old alive, reorg 1, rng repeat} (1723 states visited before the failure)
+      setup of instance 1 at t=0, clock 1: domain 1, first window 2 (the signers that had to be dead are dead)
+      t=1
+      t=2
+      t=3
+      t=4
+      instance 1 signs 1 input(s) at clock 4 (true t=4): slots [(1, 2, 0)]
+      setup of instance 2 at t=4, clock 4: domain 1, first window 3
+      t=5
+      instance 2 signs 1 input(s) at clock 6 (true t=5): slots [(1, 3, 0)]
+      instance 2 dies
+      instance 1 loses its cursors, mark 2 survives: next usable window 3
+      instance 1 signs 1 input(s) at clock 6 (true t=5): slots [(1, 3, 0)]   <-- slot (1, 3, 0) signs a second message
+=== E3b: E3, but a cut goes to the mark + 1 instead of the first epoch after the tip
+    Design(name='E3, but a cut goes to the mark + 1 instead of the first epoch after the tip', rotation='setup', domain='shared', restore='rule', wait=1, margin=1, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='mark', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- E3b fails under {forged tip} (214 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E3b fails under {old alive} (2545 states visited before the failure)
+      t=1
+      t=2
+      t=3
+      instance 0 signs 1 input(s) at clock 3 (true t=3): slots [(0, 0, 0)]
+      setup of instance 1 at t=3, clock 3: domain 0, first window 3
+      t=4
+      t=5
+      t=6
+      instance 0 loses its cursors, mark 0 survives: next usable window 1
+      instance 0 signs 1 input(s) at clock 6 (true t=6): slots [(0, 1, 0)]
+      instance 0 loses its cursors, mark 1 survives: next usable window 2
+      instance 0 signs 1 input(s) at clock 6 (true t=6): slots [(0, 2, 0)]
+      instance 0 loses its cursors, mark 2 survives: next usable window 3
+      instance 0 signs 1 input(s) at clock 6 (true t=6): slots [(0, 3, 0)]
+      instance 1 signs 1 input(s) at clock 6 (true t=6): slots [(0, 3, 0)]   <-- slot (0, 3, 0) signs a second message
+--- E3b fails under {reorg 2} (108 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E3b fails under {rollback} (29 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- E3b fails under {stale host} (200 states visited before the failure)
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      setup of instance 2 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- E3b fails under {two live} (395 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1
+      setup of instance 2 at t=0, clock 0: domain 0, first window 1
+      t=1
+      t=2
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== E5m0: E5 with margin 0
+    Design(name='E5 with margin 0', rotation='setup', domain='random', restore='rule', wait=1, margin=0, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rng repeat', 'rollback']
+--- E5m0 fails under {rollback} (25 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- E5m0 fails under {forged tip, rng repeat} (355 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5m0 fails under {reorg 1, rng repeat} (164 states visited before the failure)
+      t=1
+      setup of instance 1 at t=1, clock 1: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=1): slots [(1, 1, 0)]
+      setup of instance 2 at t=1, clock 1: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=1): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5m0 fails under {reorg 2, rng repeat} (150 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5m0 fails under {stale host, rng repeat} (236 states visited before the failure)
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]
+      setup of instance 2 at t=2, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5m0 fails under {two live, rng repeat} (491 states visited before the failure)
+      t=1
+      setup of instance 1 at t=1, clock 1: domain 1, first window 1
+      setup of instance 2 at t=1, clock 1: domain 1, first window 1
+      t=2
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+=== E5n: drawn subaccount x epoch fixed at setup, NO wait
+    Design(name='drawn subaccount x epoch fixed at setup, NO wait', rotation='setup', domain='random', restore='rule', wait=0, margin=0, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rng repeat', 'rollback']
+--- E5n fails under {rng repeat} (98 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 0 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 0 (true t=0): slots [(1, 0, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 0 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 0 (true t=0): slots [(1, 0, 0)]   <-- slot (1, 0, 0) signs a second message
+--- E5n fails under {rollback} (27 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== E5d: E5, but after a cut the signer opens its next epoch without waiting for the clock
+    Design(name='E5, but after a cut the signer opens its next epoch without waiting for the clock', rotation='setup', domain='random', restore='rule', wait=1, margin=1, mark=True, memory=True, setup_clock='host', open_clock='none', tripwire=False, cut='mark', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rng repeat', 'rollback']
+--- E5d fails under {rng repeat} (109 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- E5d fails under {rollback} (28 states visited before the failure)
+      instance 0 signs 1 input(s) (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== Y1: an account per period from the owner's date, rolling, time only
+    Design(name="an account per period from the owner's date, rolling, time only", rotation='rolling', domain='shared', restore='rule', wait=1, margin=0, mark=False, memory=True, setup_clock='owner', open_clock='owner', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'date past', 'date future', 'rollback']
+--- Y1 fails under {date future} (158 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- Y1 fails under {date past} (95 states visited before the failure)
+      t=1
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      setup of instance 1 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- Y1 fails under {old alive} (251 states visited before the failure)
+      t=1
+      t=2
+      t=3
+      setup of instance 1 at t=3, clock 3: domain 0, first window 2
+      t=4
+      instance 0 signs 1 input(s) at clock 4 (true t=4): slots [(0, 2, 0)]
+      instance 1 signs 1 input(s) at clock 4 (true t=4): slots [(0, 2, 0)]   <-- slot (0, 2, 0) signs a second message
+--- Y1 fails under {rollback} (26 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- Y1 fails under {two live} (142 states visited before the failure)
+      t=1
+      setup of instance 1 at t=1, clock 1: domain 0, first window 1
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== Y2: account = the period after the setup date, fixed, wait, time only
+    Design(name='account = the period after the setup date, fixed, wait, time only', rotation='setup', domain='shared', restore='rule', wait=1, margin=0, mark=True, memory=True, setup_clock='owner', open_clock='owner', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'date past', 'date future', 'rollback']
+--- Y2 fails under {date future} (268 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- Y2 fails under {date past} (185 states visited before the failure)
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      setup of instance 2 at t=2, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- Y2 fails under {rollback} (29 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- Y2 fails under {two live} (329 states visited before the failure)
+      t=1
+      setup of instance 1 at t=1, clock 1: domain 0, first window 1
+      setup of instance 2 at t=1, clock 1: domain 0, first window 1
+      t=2
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== Y2n: account = the period of the setup date, fixed, NO wait, time only
+    Design(name='account = the period of the setup date, fixed, NO wait, time only', rotation='setup', domain='shared', restore='rule', wait=0, margin=0, mark=True, memory=True, setup_clock='owner', open_clock='owner', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'date past', 'date future', 'rollback']
+--- Y2n fails under {} (30 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 0 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== Y2nt: Y2n plus: skip an account that shows a confirmed signature
+    Design(name='Y2n plus: skip an account that shows a confirmed signature', rotation='setup', domain='shared', restore='rule', wait=0, margin=0, mark=True, memory=True, setup_clock='owner', open_clock='owner', tripwire=True, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'date past', 'date future', 'unseen sigs', 'rollback']
+--- Y2nt fails under {date future} (1050 states visited before the failure)
+      setup of instance 1 at t=0, clock 2: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)], confirmed
+      setup of instance 2 at t=0, clock 0: domain 0, first window 0 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)], confirmed
+      instance 2 loses its cursors at clock 0, mark 0 survives: next usable window 1
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- Y2nt fails under {date past} (453 states visited before the failure)
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 2: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)], confirmed
+      setup of instance 2 at t=2, clock 0: domain 0, first window 0 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 0 (true t=2): slots [(0, 0, 0)], confirmed
+      instance 2 loses its cursors at clock 0, mark 0 survives: next usable window 1
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- Y2nt fails under {old alive} (442 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)], confirmed
+      instance 0 loses its cursors at clock 0, mark 0 survives: next usable window 1
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 2: domain 0, first window 1
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)], confirmed
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- Y2nt fails under {rollback} (31 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)], confirmed
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- Y2nt fails under {two live} (47 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 0
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)], confirmed
+      instance 1 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- Y2nt fails under {unseen sigs} (45 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)], never broadcast
+      setup of instance 1 at t=0, clock 0: domain 0, first window 0 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== Y2t: Y2 plus: skip an account that shows a confirmed signature
+    Design(name='Y2 plus: skip an account that shows a confirmed signature', rotation='setup', domain='shared', restore='rule', wait=1, margin=0, mark=True, memory=True, setup_clock='owner', open_clock='owner', tripwire=True, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'date past', 'date future', 'unseen sigs', 'rollback']
+--- Y2t fails under {date future} (1069 states visited before the failure)
+      setup of instance 1 at t=0, clock 2: domain 0, first window 2 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 4 (true t=0): slots [(0, 2, 0)], confirmed
+      setup of instance 2 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=0): slots [(0, 1, 0)], confirmed
+      instance 2 loses its cursors at clock 0, mark 1 survives: next usable window 2
+      instance 2 signs 1 input(s) at clock 4 (true t=0): slots [(0, 2, 0)]   <-- slot (0, 2, 0) signs a second message
+--- Y2t fails under {date past} (576 states visited before the failure)
+      t=1
+      t=2
+      t=3
+      t=4
+      setup of instance 1 at t=4, clock 2: domain 0, first window 2 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 4 (true t=4): slots [(0, 2, 0)], confirmed
+      setup of instance 2 at t=4, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2 (true t=4): slots [(0, 1, 0)], confirmed
+      instance 2 loses its cursors at clock 0, mark 1 survives: next usable window 2
+      instance 2 signs 1 input(s) at clock 4 (true t=4): slots [(0, 2, 0)]   <-- slot (0, 2, 0) signs a second message
+--- Y2t fails under {rollback} (29 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)], confirmed
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- Y2t fails under {two live} (329 states visited before the failure)
+      t=1
+      setup of instance 1 at t=1, clock 1: domain 0, first window 1
+      setup of instance 2 at t=1, clock 1: domain 0, first window 1
+      t=2
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)], confirmed
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== Y3: Y2 with the owner's date cross-checked against the chain (both clocks, margin 1)
+    Design(name="Y2 with the owner's date cross-checked against the chain (both clocks, margin 1)", rotation='setup', domain='shared', restore='rule', wait=1, margin=1, mark=True, memory=True, setup_clock='both', open_clock='both', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'date past', 'date future', 'rollback']
+--- Y3 fails under {rollback} (29 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0/0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0/0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- Y3 fails under {two live} (384 states visited before the failure)
+      setup of instance 1 at t=0, clock 0/0: domain 0, first window 1
+      setup of instance 2 at t=0, clock 0/0: domain 0, first window 1
+      t=1
+      t=2
+      instance 1 signs 1 input(s) at clock 2/2 (true t=2): slots [(0, 1, 0)]
+      instance 2 signs 1 input(s) at clock 2/2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- Y3 fails under {forged tip, date future} (261 states visited before the failure)
+      setup of instance 1 at t=0, clock 0/0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2/2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 2 at t=0, clock 0/0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2/2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- Y3 fails under {reorg 2, date future} (145 states visited before the failure)
+      setup of instance 1 at t=0, clock 0/0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2/2 (true t=0): slots [(0, 1, 0)]
+      setup of instance 2 at t=0, clock 0/0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2/2 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- Y3 fails under {stale host, date past} (219 states visited before the failure)
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 0/0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2/2 (true t=2): slots [(0, 1, 0)]
+      setup of instance 2 at t=2, clock 0/0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2/2 (true t=2): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== Y4: Y3 under a drawn subaccount
+    Design(name='Y3 under a drawn subaccount', rotation='setup', domain='random', restore='rule', wait=1, margin=1, mark=True, memory=True, setup_clock='both', open_clock='both', tripwire=False, cut='time', K=1, L=2)
+    bounds {'T': 5, 'VMAX': 7, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rng repeat', 'date past', 'date future', 'rollback']
+--- Y4 fails under {rollback} (25 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0/0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0/0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- Y4 fails under {two live, rng repeat} (591 states visited before the failure)
+      setup of instance 1 at t=0, clock 0/0: domain 1, first window 1
+      setup of instance 2 at t=0, clock 0/0: domain 1, first window 1
+      t=1
+      t=2
+      instance 1 signs 1 input(s) at clock 2/2 (true t=2): slots [(1, 1, 0)]
+      instance 2 signs 1 input(s) at clock 2/2 (true t=2): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- Y4 fails under {forged tip, rng repeat, date future} (354 states visited before the failure)
+      setup of instance 1 at t=0, clock 0/0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2/2 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0/0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2/2 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- Y4 fails under {reorg 2, rng repeat, date future} (189 states visited before the failure)
+      setup of instance 1 at t=0, clock 0/0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2/2 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0/0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2/2 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- Y4 fails under {stale host, rng repeat, date past} (284 states visited before the failure)
+      t=1
+      t=2
+      setup of instance 1 at t=2, clock 0/0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 2/2 (true t=2): slots [(1, 1, 0)]
+      setup of instance 2 at t=2, clock 0/0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 2/2 (true t=2): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+=== H0: ASSUME: counter = height, 1 slot per block, the signer keeps nothing
+    Design(name='ASSUME: counter = height, 1 slot per block, the signer keeps nothing', rotation='rolling', domain='shared', restore='rule', wait=0, margin=0, mark=False, memory=False, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=1)
+    bounds {'T': 3, 'VMAX': 5, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- H0 fails under {} (4 states visited before the failure)
+      instance 0 signs 2 input(s) at clock 0 (true t=0): slots [(0, 0, 0), (0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== H1: ASSUME: counter = 2*height + input rank, the signer keeps nothing
+    Design(name='ASSUME: counter = 2*height + input rank, the signer keeps nothing', rotation='rolling', domain='shared', restore='rule', wait=0, margin=0, mark=False, memory=False, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=2, L=1)
+    bounds {'T': 3, 'VMAX': 5, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- H1 fails under {} (13 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== H2: REQUIRE: counter = height, 1 slot, high-water mark; a restored signer is stateless
+    Design(name='REQUIRE: counter = height, 1 slot, high-water mark; a restored signer is stateless', rotation='rolling', domain='shared', restore='refuse', wait=1, margin=0, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=1, L=1)
+    bounds {'T': 3, 'VMAX': 5, 'MAXI': 3}; atoms that can matter: ['stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- H2 fails under {rollback} (33 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== H3: REQUIRE: counter = 2*height + input rank, high-water mark; a restored signer is stateless
+    Design(name='REQUIRE: counter = 2*height + input rank, high-water mark; a restored signer is stateless', rotation='rolling', domain='shared', restore='refuse', wait=1, margin=0, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=2, L=1)
+    bounds {'T': 3, 'VMAX': 5, 'MAXI': 3}; atoms that can matter: ['stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- H3 fails under {rollback} (47 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+=== H3r: H3, but a restored signer trusts the height it is shown (next block)
+    Design(name='H3, but a restored signer trusts the height it is shown (next block)', rotation='rolling', domain='shared', restore='rule', wait=1, margin=0, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=2, L=1)
+    bounds {'T': 3, 'VMAX': 5, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rollback']
+--- H3r fails under {forged tip} (879 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 1 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 1 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- H3r fails under {old alive} (320 states visited before the failure)
+      t=1
+      setup of instance 1 at t=1, clock 1: domain 0, first window 2
+      t=2
+      instance 0 signs 1 input(s) at clock 2 (true t=2): slots [(0, 2, 0)]
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(0, 2, 0)]   <-- slot (0, 2, 0) signs a second message
+--- H3r fails under {reorg 1} (140 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 1 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 1 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- H3r fails under {reorg 2} (271 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 1 (true t=0): slots [(0, 1, 0)]
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 1 (true t=0): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- H3r fails under {rollback} (51 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- H3r fails under {stale host} (181 states visited before the failure)
+      t=1
+      instance 0 signs 1 input(s) at clock 1 (true t=1): slots [(0, 1, 0)]
+      setup of instance 1 at t=1, clock 0: domain 0, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 1 (true t=1): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+--- H3r fails under {two live} (228 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 0, first window 1
+      t=1
+      instance 0 signs 1 input(s) at clock 1 (true t=1): slots [(0, 1, 0)]
+      instance 1 signs 1 input(s) at clock 1 (true t=1): slots [(0, 1, 0)]   <-- slot (0, 1, 0) signs a second message
+=== H4: H3 with a drawn subaccount for a restored signer
+    Design(name='H3 with a drawn subaccount for a restored signer', rotation='rolling', domain='random', restore='rule', wait=1, margin=0, mark=True, memory=True, setup_clock='host', open_clock='host', tripwire=False, cut='time', K=2, L=1)
+    bounds {'T': 2, 'VMAX': 3, 'MAXI': 3}; atoms that can matter: ['old alive', 'two live', 'stale host', 'forged tip', 'reorg 1', 'reorg 2', 'rng repeat', 'rollback']
+--- H4 fails under {rollback} (40 states visited before the failure)
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]
+      instance 0 is rolled back to its state at setup
+      instance 0 signs 1 input(s) at clock 0 (true t=0): slots [(0, 0, 0)]   <-- slot (0, 0, 0) signs a second message
+--- H4 fails under {forged tip, rng repeat} (3225 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 1 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 1 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- H4 fails under {old alive, rng repeat} (1320 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      t=1
+      setup of instance 2 at t=1, clock 1: domain 1, first window 2
+      t=2
+      instance 1 signs 1 input(s) at clock 2 (true t=2): slots [(1, 2, 0)]
+      instance 2 signs 1 input(s) at clock 2 (true t=2): slots [(1, 2, 0)]   <-- slot (1, 2, 0) signs a second message
+--- H4 fails under {reorg 1, rng repeat} (619 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 1 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 1 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- H4 fails under {reorg 2, rng repeat} (1645 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 1 (true t=0): slots [(1, 1, 0)]
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 1 (true t=0): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- H4 fails under {stale host, rng repeat} (637 states visited before the failure)
+      t=1
+      setup of instance 1 at t=1, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 1 signs 1 input(s) at clock 1 (true t=1): slots [(1, 1, 0)]
+      setup of instance 2 at t=1, clock 0: domain 1, first window 1 (the signers that had to be dead are dead)
+      instance 2 signs 1 input(s) at clock 1 (true t=1): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message
+--- H4 fails under {two live, rng repeat} (983 states visited before the failure)
+      setup of instance 1 at t=0, clock 0: domain 1, first window 1
+      setup of instance 2 at t=0, clock 0: domain 1, first window 1
+      t=1
+      instance 1 signs 1 input(s) at clock 1 (true t=1): slots [(1, 1, 0)]
+      instance 2 signs 1 input(s) at clock 1 (true t=1): slots [(1, 1, 0)]   <-- slot (1, 1, 0) signs a second message

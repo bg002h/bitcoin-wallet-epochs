@@ -1,0 +1,54 @@
+== Part 1: the reference implementation
+constants: FXMSS_HEIGHT=255 FXMSS_INDEX_BITS=32 BXMSS_MAX_DEPTH=32 stateful min=548 max=4615 stateless=5777
+shape     leaves sha256 calls keygen of which stateful tree calls/leaf
+UXMSS-4        5             290312                   2569      513.8
+BXMSS-2        4             289798                   2055      513.8
+BXMSS-4       16             295966                   8223      513.9
+BXMSS-6       64             320638                  32895      514.0
+(the stateless root costs the difference, the same for every shape: 287743 calls)
+BXMSS-6 signatures at counters in the order (37, 5, 63, 0): [(37, 628, True), (5, 628, True), (63, 628, True), (0, 628, True)]
+same message, same counter, signed twice (second time with opt_rand set): identical bytes: True
+UXMSS-255 sizes checked against the formula at counters 0, 1, 2, 143, 254: [548, 564, 580, 2839, 4615]
+
+== Part 2: arithmetic
+signature bytes, balanced tree of depth d (2^d leaves): {4: 596, 7: 644, 8: 660, 10: 693, 11: 709, 12: 725, 16: 789, 20: 854, 21: 870, 22: 886, 24: 918, 32: 1047}
+signature bytes, unbalanced tree, counter q: {0: 548, 1: 564, 2: 580, 6: 644, 30: 1031, 143: 2839, 254: 4615, 255: 4615}
+stateless signature bytes: 5777
+compressions per stateful leaf: 517.6 (Delving 3583); BIP 363 gives 133631 for 256 leaves = 522.0 per leaf
+seconds per compression implied by UXMSS-5 on the ESP32-P4: 2.37e-06; predicted BXMSS-10: 1.95 s (measured 1.94 s)
+
+-- a counter that is a linear function of height: leaves are used up by time (question 6)
+slot length, horizon, slots/slot     leaves  depth  sig bytes   keygen ESP32
+1 block, 20 years, k=1              1051200     21        870      2575.4 s  (42.9 min)
+1 block, 20 years, k=2              2102400     22        886      5150.1 s  (85.8 min)
+1 block, 20 years, k=4              4204800     23        902     10299.5 s  (171.7 min)
+1 block, 1 year, k=2                 105120     17        806       161.6 s  (2.7 min)
+144 blocks, 20 years, k=2             14600     14        757        20.8 s
+1008 blocks, 20 years, k=2             2086     12        725         5.7 s
+1008 blocks, 5 years, k=2               522     10        693         1.9 s
+20 years of blocks: 1051200 = 2^20.004
+unbalanced tree with one leaf per block: 256 leaves cover 1.8 days; the signature after n blocks is {6: 644, 36: 1127, 144: 2855, 255: 4615} bytes
+
+-- restore: keys to generate when every period since the wallet's birth must be scanned (questions 4 and 7)
+   one key per address, gap limits 100 receive + 20 change (subaccounts draft), 0.3 s to 1.2 s per key on
+   signing hardware (subaccounts draft, footnote on the gap limit)
+period                        age    periods         keys     time on the device
+year                         1 y          1          120         1 min to 2 min
+year                         4 y          4          480        2 min to 10 min
+year                        10 y         10         1200        6 min to 24 min
+quarter                      1 y          4          480        2 min to 10 min
+quarter                      4 y         16         1920       10 min to 38 min
+quarter                     10 y         40         4800        24 min to 1.6 h
+month                        1 y         12         1440        7 min to 29 min
+month                        4 y         48         5760        29 min to 1.9 h
+month                       10 y        120        14400        72 min to 4.8 h
+2016 blocks                  1 y         27         3240       16 min to 65 min
+2016 blocks                  4 y        105        12600        63 min to 4.2 h
+2016 blocks                 10 y        261        31320        2.6 h to 10.4 h
+week (1008 blocks)           1 y         53         6360        32 min to 2.1 h
+week (1008 blocks)           4 y        209        25080         2.1 h to 8.4 h
+week (1008 blocks)          10 y        522        62640        5.2 h to 20.9 h
+day (144 blocks)             1 y        365        43800        3.6 h to 14.6 h
+day (144 blocks)             4 y       1460       175200       14.6 h to 58.4 h
+day (144 blocks)            10 y       3650       438000      36.5 h to 146.0 h
+python3 -I -B model/costs.py   12.01s user 0.01s system 99% cpu 12.123 total
