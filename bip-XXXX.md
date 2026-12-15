@@ -36,7 +36,7 @@ An **epoch** is one registered receive/change policy and its signing rules. A wa
 
 A **slot** is one index in the one-time signing space of one actual secret key. A key used in several inputs, descriptors, devices, processes or networks still has only one such space. A signer MUST reject conflicting registrations or aliases that could allocate independently from the same space. If the scheme cannot establish the required key identity, the signer MUST decline stateful use.
 
-The **cursor** is the smallest index still eligible for reservation. Indices below it can never be allocated again. The value one past the last index means exhausted.
+The **cursor** of a key is the smallest index that has never been reserved or skipped. A signer MUST NOT decrease the cursor and MUST NOT allocate an index below it. The value one past the last index means exhausted.
 
 A signer MUST keep one cursor for each actual key. A descriptor that derives many keys has many cursors. The binding of a key (see Registration) is also the record that the key has been initialized. The signer MUST durably create it before the first reservation under the key, in storage that does not fail together with the cursor store. For a descriptor that derives many keys, the binding data of the registration and the highest initialized child index are enough: a key above that index has not been used by this signer, and a key at or below it that has no trusted cursor has a lost cursor. A cursor that is missing, unreadable or unauthenticated is a lost cursor. It is never zero. If the record of initialized keys is itself missing or unreadable, every key covered by the registration has a lost cursor.
 
@@ -116,9 +116,9 @@ else:
     C(H) = min(N, initial + rate * periods)
 ```
 
-Credit accumulates without a write at each block. The signer's next index advances only by irreversible reservation or the recovery operation below. Unused credit permits bursts. The ceiling limits total allocations since the origin. It does not enforce a rolling spending rate or a minimum delay between two signatures.
+Credit accumulates without a write at each block. A signer MUST NOT change the cursor except by an irreversible reservation or by the recovery operation below. Unused credit permits bursts. The ceiling limits total allocations since `start`. It does not enforce a rolling spending rate or a minimum delay between two signatures.
 
-Reserving k consecutive slots (k > 0) at cursor n requires `n + k <= C(H)`. It consumes exactly `[n, n+k)`. If the accepted tip height falls so that the ceiling is below the current cursor (a lagging or different node, an invalidated block, or a reorganization onto a branch with more work and fewer blocks), the signer MUST keep the cursor and suspend further stateful reservations until credit is available. It MUST NOT reinterpret the new chain as evidence that an old signature disappeared.
+A signer MUST NOT reserve k consecutive slots (k > 0) at cursor n unless `n + k <= C(H)`, where H is its validated tip height. A reservation consumes exactly `[n, n+k)` and MUST set the cursor to `n + k`. If the accepted tip height falls so that the ceiling is below the current cursor (a lagging or different node, an invalidated block, or a reorganization onto a branch with more work and fewer blocks), the signer MUST keep the cursor and suspend further stateful reservations until credit is available. It MUST NOT reinterpret the new chain as evidence that an old signature disappeared.
 
 The ceiling counts one-time indices. If the scheme gives a key a signing path that uses no index, such as a stateless component, signatures through that path consume no slot and are not counted by this record. While stateful use of a key is neither disabled nor retired, a signer MUST NOT sign with that key through such a path, whether or not credit is available, unless the owner separately approves that exception for the specific transaction. The fallback under Recovery applies once stateful use of the key is disabled or retired. From then on this record places no limit on the number of signatures made with that key. The transaction policy still applies.
 
@@ -187,7 +187,7 @@ When stateful use of a key is disabled or retired, a wallet MAY use an independe
 
 This mode is experimental. A signer never infers from the text of a signature scheme that the scheme permits it. A key type may use mode 1 only if the specification that defines the descriptor for that key type states that bounded recovery under this document is permitted for it, and gives the cursor to use after a cut, including any alignment the scheme needs. No such specification exists at the time of writing, so no key type can use mode 1 yet. A signer MUST refuse to register a record whose recovery byte is 1 unless the descriptor specification of every stateful key type the record covers carries that statement. Mode 0 is available for every scheme.
 
-A device that still has exclusive control but has lost its cursor may recover only if it can establish all of the following.
+A device that still has exclusive control but has lost its cursor MUST NOT perform this recovery unless it can establish all of the following.
 
 * The original protected binding for this actual key survived continuously, remains active and matches the network context and full identifier of the presented record. Every allocation used that record's schedule. No other use was possible.
 * Every earlier signing session has been terminated irreversibly. At most one replacement session can start.
