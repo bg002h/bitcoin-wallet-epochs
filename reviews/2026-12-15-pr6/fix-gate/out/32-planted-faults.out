@@ -1,0 +1,1 @@
+planted faults: 48; no test red: F40-loss-mode0-only-disables; faults without the lock red in every run: F04-reservations-interleave, F31-no-lock-anywhere

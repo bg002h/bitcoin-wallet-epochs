@@ -1,0 +1,11 @@
+none (the copy as used)                        disagreements 0, divergences 0
+clean-room mutation ceiling-nosat              DETECTED (disagreements 251965, divergences 0)
+clean-room mutation ceiling-offbyone           DETECTED (disagreements 55598, divergences 0)
+clean-room mutation accept-rate                DETECTED (disagreements 6868, divergences 0)
+clean-room mutation frame-le                   DETECTED (disagreements 218, divergences 0)
+clean-room mutation record-tag                 DETECTED (disagreements 96589, divergences 0)
+clean-room mutation debit-exclusive            DETECTED (disagreements 4826, divergences 0)
+without replacement 2 (checksum required)      DETECTED (disagreements 1595, divergences 0)
+without replacement 3 ('?' refused)            DETECTED (disagreements 208, divergences 0)
+without replacement 4 (input total capped)     DETECTED (disagreements 0, divergences 15848)
+differential controls: 9, detected: 9

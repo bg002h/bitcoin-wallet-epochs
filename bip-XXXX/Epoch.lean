@@ -106,6 +106,66 @@ theorem checkedCutSafe {schedule : Nat → Schedule} {stored request : Binding}
       after, (invariant after).2.2⟩
   · contradiction
 
+/-- A slot belongs to the actual key. Heights, epoch numbers and branch
+    labels are not part of this identity. -/
+def slots (key : Nat) (log : List Nat) := log.map (fun j => (key, j))
+
+private theorem slotsOnce {s n high log} (p : History s n high log) (key : Nat) :
+    (slots key log).Nodup := by
+  rw [List.nodup_iff_pairwise_ne, slots, List.pairwise_map]
+  exact (invariant p).2.1.imp (fun lt eq => (Nat.ne_of_gt lt) (congrArg Prod.snd eq))
+
+/-- Each signer has its own serialized history. Key separation is a premise
+    that a derivation scheme and the devices must supply independently. -/
+theorem distinctKeys {a b n m u v xs ys ka kb}
+    (left : History a n u xs) (right : History b m v ys) (apart : ka ≠ kb) :
+    (slots ka xs ++ slots kb ys).Nodup := by
+  rw [List.nodup_iff_pairwise_ne, List.pairwise_append]
+  refine ⟨slotsOnce left ka, slotsOnce right kb, ?_⟩
+  intro x hx y hy
+  obtain ⟨_, _, rfl⟩ := List.mem_map.mp hx
+  obtain ⟨_, _, rfl⟩ := List.mem_map.mp hy
+  exact fun eq => apart (congrArg Prod.fst eq)
+
+/-- Even at different eligible heights two fresh histories can both take
+    zero. Their first reservations are safe together iff the keys differ. -/
+theorem firstReservations (a b : Schedule) (ha hb ka kb : Nat)
+    (openA : 0 < bound a ha) (openB : 0 < bound b hb) :
+    History a 1 ha [0] ∧ History b 1 hb [0] ∧
+    ((slots ka [0] ++ slots kb [0]).Nodup ↔ ka ≠ kb) := by
+  refine ⟨?_, ?_, ?_⟩
+  · simpa using History.commit (History.fresh (s := a)) openA
+  · simpa using History.commit (History.fresh (s := b)) openB
+  · simp [slots]
+
+/-- The rule behind `firstReservations`, for any two histories. They are
+    safe together exactly when the actual keys differ or the histories
+    share no index. No height, schedule or epoch number is part of the
+    condition. A second fresh start of one key takes index 0 again,
+    whatever its height. -/
+theorem safeTogether {a b n m u v xs ys ka kb}
+    (left : History a n u xs) (right : History b m v ys) :
+    (slots ka xs ++ slots kb ys).Nodup ↔ ka ≠ kb ∨ ∀ i ∈ xs, i ∉ ys := by
+  rw [List.nodup_iff_pairwise_ne, List.pairwise_append]
+  constructor
+  · intro ⟨_, _, cross⟩
+    by_cases same : ka = kb
+    · subst same
+      exact Or.inr fun i hi hj =>
+        cross (ka, i) (List.mem_map.mpr ⟨i, hi, rfl⟩)
+          (ka, i) (List.mem_map.mpr ⟨i, hj, rfl⟩) rfl
+    · exact Or.inl same
+  · intro apartOrDisjoint
+    refine ⟨slotsOnce left ka, slotsOnce right kb, ?_⟩
+    intro x hx y hy eq
+    obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx
+    obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hy
+    rcases apartOrDisjoint with apart | disjoint
+    · exact apart (congrArg Prod.fst eq)
+    · have same : i = j := congrArg Prod.snd eq
+      subst same
+      exact disjoint i hi hj
+
 /-- A check on the example, including the boundary between periods. -/
 def demo : Schedule := ⟨900000, 144, 4, 1, 65535, by decide⟩
 example : bound demo 904320 = 34 ∧ bound demo 904463 = 34 ∧
@@ -123,4 +183,7 @@ example : bound (schedules 1) 904320 = 7 ∧
 #print axioms mustWait
 #print axioms noCommitAtOrBelowCut
 #print axioms checkedCutSafe
+#print axioms distinctKeys
+#print axioms firstReservations
+#print axioms safeTogether
 end Epoch

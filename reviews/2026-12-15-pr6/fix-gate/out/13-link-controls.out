@@ -1,0 +1,11 @@
+a good link                                    accepted
+a good link                                    accepted
+a good link                                    accepted
+a page that does not exist                     refused
+a line range past the end of the file          refused
+a heading that the linked file does not have   refused
+a forum post number that does not exist        refused
+an id that the page does not have              refused
+a file that is not in the repository           refused
+a heading that this file does not have         refused
+link controls: 7 broken, refused: 7; 3 good, accepted: 3

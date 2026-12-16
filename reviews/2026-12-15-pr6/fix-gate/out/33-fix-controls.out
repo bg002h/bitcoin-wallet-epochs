@@ -1,0 +1,9 @@
+lean-axioms: the last theorem is not printed               refused: axioms: 7 theorems (monotone, invariant, mustWait, noCommitAtOrBelowCut, checkedCutSafe, distinctKeys, firstReservations) depend only on ['Quot.sound'
+lean-axioms: a theorem uses the axiom of choice            refused: axioms: 8 theorems (monotone, invariant, mustWait, noCommitAtOrBelowCut, checkedCutSafe, distinctKeys, firstReservations, safeTogether) depend only on
+tests: the suite of PR #6 (37 tests, 11 for the signer)    refused: tests: 37 ran, OK; signer tests that ran and passed: 11 of 16
+planted: a fault without the lock is missed in one run     refused: planted faults: 48; no test red: F40-loss-mode0-only-disables; faults without the lock red in every run: F31-no-lock-anywhere
+planted: a second fault stays green                        refused: planted faults: 48; no test red: F09-alias-check-branch-only, F40-loss-mode0-only-disables; faults without the lock red in every run: F04-reservations
+code: signer.py with the first planted fault               refused: signer.py: code DIFFERS from the one of PR #6 once docstrings are removed; text differs
+spec: the draft of PR #6                                   refused: spec: FAILED, 19 problems
+spec: one MUST NOT weakened to SHOULD NOT                  refused: spec: FAILED, 1 problems
+fix controls: 8, refused: 8

@@ -24,6 +24,8 @@ Three counterexamples narrow the claim.
 * Two restored devices can independently choose 34. A verified header cannot decide which one owns the next signature.
 * With 256 slots and four available at the start, the recovery ceiling reaches capacity after 252 intervals. A low-volume signer may still have most slots left, yet the calendar can no longer recover them safely.
 
+A calendar can still say when to renew. A new year can prompt the owner to enroll a successor with fresh keys. It cannot show that a key is unused. If keys were derived from the year, two devices restored from one seed in the same January would derive the same key, and both would start at index zero. The draft takes freshness only from key material that the signer itself created. Where that is a label the signer drew under an existing seed, the label has to be stored where it survives the signer before the new keys receive anything. The seed alone no longer finds those funds.
+
 For a device that may be in another party's hands, the proposed rule is simpler. Use a fresh seed. Sweep through the scheme's stateless operation or an independent recovery path and verify the destination and confirmations. A routine renewal of an heir timelock cannot revoke an old signing ancestor.
 
 ## What can an owner independently check?
@@ -48,5 +50,6 @@ A wallet can assign different policies to these pools. On-chain maturity control
 3. What are the witness size, fees, recovery delay and backup requirements for a wallet with 1, 10 and 100 affected outputs?
 4. Should a hardware signer insist on next-block eligibility by default, and how should it authenticate current input data when air-gapped?
 5. Can two independent implementations exchange this policy without either silently relaxing a restriction?
+6. Where should a wallet store the label of a branch that its signer selected, so that a restore from the seed finds the funds, and what has to be in place before the first address is issued?
 
 [Draft BIP 360](https://bips.dev/360/) concerns an output construction. [Draft BIP 361](https://bips.dev/361/) discusses migration and legacy signature sunset. This wallet draft takes no position on activating either. The goal is to make recovery behavior part of the comparison before choosing a signature system.

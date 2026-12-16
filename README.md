@@ -15,6 +15,8 @@ A 112-byte record accompanies the wallet's public receive and change descriptors
 | Power loss after a reservation | Discard allocated slots and keep the durable successor. |
 | Cursor lost, device still controlled | Default to an independent safe fallback or refuse. Experimental recovery requires the original protected key and policy binding, its surviving height bound and exclusive control. |
 | Keys restored into a signer that holds no state for them (erased or replaced device, keys not exposed) | The old keys sign only through the fallback. Further stateful use needs fresh keys. |
+| A new year, or any date or height the wallet uses to renew | Enroll a successor with fresh keys. No date, height or epoch number resets a cursor or shows that a key is unused. |
+| Fresh keys under a label the signer drew | Store the label where it survives the signer before the new keys receive anything. The seed alone does not find those outputs. |
 | Key material possibly exposed (device missing, stolen or copied) | Create a new seed and track the migration of each affected output. |
 | Old device signs after migration | On the accepted chain the swept inputs are already spent. The new outputs exclude the lost keys. |
 
@@ -36,7 +38,7 @@ lean -DwarningAsError=true -o Epoch.olean Epoch.lean &&
 LEAN_PATH=. leanchecker --verbose Epoch
 ```
 
-The proof establishes index ordering in a serialized model. The model's cut compares the enrolled key, network, record and status with the request. The ordering result rests on the record alone: the model has one history, so key and network cannot matter in it. The [transition examples](bip-XXXX/test_epoch.py) use a synthetic protected binding, verified input classifications and an approved signing plan. None of the code authenticates a node, provides protected storage, generates signatures or parses descriptors beyond their byte rules and checksum. The conventional public keys in the codec vectors are well known. **Never send funds to them.**
+The proof establishes index ordering in a serialized model. The model's cut compares the enrolled key, network, record and status with the request. The ordering result rests on the record alone: inside one history, key and network cannot matter. Three further theorems relate two histories. With different actual keys no pair of key and index repeats. Two fresh histories both take index zero whatever their heights, so with one key that index is used twice. Whether two signers hold different keys is outside the model. The [transition examples](bip-XXXX/test_epoch.py) use a synthetic protected binding, verified input classifications and an approved signing plan. A [signer example](bip-XXXX/signer.py) keeps the per-key state in memory to show a restart and a seed restore. None of the code authenticates a node, provides protected storage, generates signatures or parses descriptors beyond their byte rules and checksum. The conventional public keys in the codec vectors are well known. **Never send funds to them.**
 
 ## Review
 

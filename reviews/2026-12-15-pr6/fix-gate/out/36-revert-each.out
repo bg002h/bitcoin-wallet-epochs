@@ -1,0 +1,15 @@
+clean     d502caf  Test that overlapping reservations wait for the commit
+clean     f1f05d0  Cover the planted faults in signer.py that no test turned red
+clean     dcdbe8a  Epoch.lean: state the rule behind firstReservations for any two histories
+clean     7af761b  signer.py: say that pools, epoch order and owner approval are the caller's
+clean     c6402d7  Spec: a date or height may prompt a successor, never prove a key unused
+clean     ae05b1d  Spec: the height schedules credit only (Block-height allowance)
+CONFLICT  cd954af  Spec: signer-selected branches give no authority over old keys
+clean     b514cc4  Spec: store the label of a signer-selected branch before it receives
+clean     0f7e960  Spec: a signer refuses a new label that repeats a known one
+clean     84df033  Spec: a stateless signature only on request, with the same checks
+clean     cd11135  Spec: describe signer.py, its tests and the new theorems
+clean     f21af57  README: renewal by date, the label of a signer-selected branch, the model
+clean     ec67b2e  DISCUSSION: what a calendar can and cannot do for renewal
+clean     358bf14  Add the gate of these fixes and the scripts of the review
+commits 14, revert alone clean 13, conflict 1
