@@ -1,0 +1,47 @@
+test_cut_refusals_and_exhaustion (__main__.Authority) ... ok
+test_cut_requires_same_signer_and_scheme_permission (__main__.Authority) ... ok
+test_discovered_alias_disables_stateful_use (__main__.Authority) ... ok
+test_exhaustion_survives_reenrollment (__main__.Authority) ... ok
+test_height_controls_credit_without_creating_a_new_key (__main__.Authority) ... ok
+test_history_discovery_does_not_prove_key_ownership (__main__.Authority) ... ok
+test_interrupted_batch_and_stateless_exception (__main__.Authority) ... ok
+test_malformed_setup_and_enrollment (__main__.Authority) ... ok
+test_missing_evidence_cannot_trigger_fallback (__main__.Authority) ... ok
+test_overlapping_requests_wait_for_the_commit (__main__.Authority) ... ok
+test_setup_draws_its_own_wide_label (__main__.Authority) ... ok
+test_setup_refuses_known_collision_or_exposure (__main__.Authority) ... ok
+test_simultaneous_requests_see_distinct_reservations (__main__.Authority) ... ok
+test_two_children_with_one_key_disable_stateful_use (__main__.Authority) ... ok
+test_two_restores_same_height (__main__.Authority) ... ok
+test_unseen_repeated_draw_is_outside_the_guarantee (__main__.Authority) ... ok
+test_batch_tracks_fresh_operations (__main__.Signing) ... ok
+test_binding_shape (__main__.Signing) ... ok
+test_bound_cannot_contradict_cursor (__main__.Signing) ... ok
+test_boundaries (__main__.Signing) ... ok
+test_debit_includes_fee (__main__.Signing) ... ok
+test_debit_ranges (__main__.Signing) ... ok
+test_decline (__main__.Signing) ... ok
+test_exhaustion_is_its_own_error (__main__.Signing) ... ok
+test_false_exclusivity (__main__.Signing) ... ok
+test_final_slot (__main__.Signing) ... ok
+test_full_id_even_when_check_bytes_match (__main__.Signing) ... ok
+test_governing_record_survives_cursor_loss (__main__.Signing) ... ok
+test_height_range (__main__.Signing) ... ok
+test_psbt_abort_and_retry (__main__.Signing) ... ok
+test_recovery (__main__.Signing) ... ok
+test_reorg (__main__.Signing) ... ok
+test_small_domains (__main__.Signing) ... ok
+test_stale_cursor_restore (__main__.Signing) ... ok
+test_understated_high_water_mark (__main__.Signing) ... ok
+test_unusable_authority (__main__.Signing) ... ok
+test_whole_payment_membership (__main__.Signing) ... ok
+test_descriptor_rules (__main__.Wire) ... ok
+test_examples (__main__.Wire) ... ok
+test_full_binding (__main__.Wire) ... ok
+test_reject_unencodable (__main__.Wire) ... ok
+test_rejections (__main__.Wire) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.259s
+
+OK

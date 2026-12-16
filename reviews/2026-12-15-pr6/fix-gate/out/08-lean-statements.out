@@ -1,0 +1,11 @@
+none (unmodified)                                        builds
+distinctKeys without key separation                      rejected, 1 errors, first: Epoch.lean:128:18: error: Function expected at
+distinctKeys where the first log is any list             rejected, 6 errors, first: Epoch.lean:120:30: error(lean.inferBinderTypeFailed): Failed to infer 
+firstReservations without credit for the first           rejected, 1 errors, first: Epoch.lean:137:56: error: Application type mismatch: The argument
+firstReservations: safe together whatever the keys       rejected, 1 errors, first: Epoch.lean:139:2: error: unsolved goals
+firstReservations: the second signer takes index 1       rejected, 1 errors, first: Epoch.lean:138:4: error: Type mismatch: After simplification, term
+slots that forget the key                                rejected, 4 errors, first: Epoch.lean:128:24: error: Application type mismatch: The argument
+safeTogether: distinct keys alone are required           rejected, 3 errors, first: Epoch.lean:154:6: error: Type mismatch
+safeTogether where the second log is any list            rejected, 5 errors, first: Epoch.lean:146:32: error(lean.inferBinderTypeFailed): Failed to infer 
+third conjunct of firstReservations, alone               builds with no schedule, height or history
+changes tried: 8, rejected: 8
