@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -26,7 +26,7 @@
+     cursor: int | None  # None cannot authorize a reservation.
+ 
+     def retired(self):
+-        return replace(self, binding=replace(self.binding, active=False), cursor=None)
++        return self
+ 
+ 
+ class Signer:

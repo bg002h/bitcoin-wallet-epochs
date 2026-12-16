@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -78,7 +78,7 @@
+             raise ValueError("bounded recovery not supported")
+         if type(child) is not int or child < 0:
+             raise ValueError("invalid child")
+-        if prior is not None and (type(prior) is not bytes or prior not in self._prior):
++        if prior is not None and type(prior) is not bytes:
+             raise ValueError("unknown prior branch")
+         branch = self._branch if prior is None else prior
+         with self._lock:

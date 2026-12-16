@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -126,7 +126,7 @@
+             if reservation.successor == record.last + 1:
+                 updated = updated.retired()
+             self._keys[key] = updated
+-            return replace(reservation, binding=updated.binding)
++            return reservation
+ 
+     def check_stateless(self, record, key, *, height, payment_checked,
+                         scheme_permits, exception_approved=False):

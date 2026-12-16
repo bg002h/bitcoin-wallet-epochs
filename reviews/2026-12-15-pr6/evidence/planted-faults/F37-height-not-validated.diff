@@ -1,0 +1,10 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -109,7 +109,6 @@
+         # chain view, network and debit, also on the stateless path.
+         if payment_checked is not True:
+             raise ValueError("payment checks required")
+-        unsigned(height, 0, U32)
+         return self._lookup(record, key)
+ 
+     def reserve(self, record, key, *, height, operations, payment_checked):

@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -133,7 +133,7 @@
+         """Explicit request only. Check scheme limits and approval per payment."""
+         with self._lock:
+             item = self._payment(record, key, height, payment_checked)
+-            if scheme_permits is not True:
++            if False:
+                 raise ValueError("stateless path unavailable")
+             if item.cursor is not None and exception_approved is not True:
+                 raise ValueError("separate owner approval required")

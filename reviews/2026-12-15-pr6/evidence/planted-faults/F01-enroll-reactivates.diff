@@ -1,0 +1,12 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -95,7 +95,8 @@
+                 raise ValueError("conflicting key origin")
+             elif old.binding.record_id != binding.record_id:
+                 raise ValueError("key already bound to another record")
+-            # Repeating an enrollment never replaces a cursor or a retirement.
++            else:
++                self._keys[key] = _Entry(branch, child, binding, 0 if active else None)
+             return key
+ 
+     def _lookup(self, record, key):

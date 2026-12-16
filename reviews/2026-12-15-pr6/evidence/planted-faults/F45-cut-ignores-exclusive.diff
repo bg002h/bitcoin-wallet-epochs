@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -153,7 +153,7 @@
+             try:
+                 n = record.recover(
+                     item.binding, key_id=key, network=self._network,
+-                    exclusive=exclusive, scheme_permits=self._can_cut(record),
++                    exclusive=True, scheme_permits=self._can_cut(record),
+                     device_lost=device_lost)
+             except Exhausted:
+                 self._keys[key] = item.retired()

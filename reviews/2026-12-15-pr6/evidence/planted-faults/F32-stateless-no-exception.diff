@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -135,7 +135,7 @@
+             item = self._payment(record, key, height, payment_checked)
+             if scheme_permits is not True:
+                 raise ValueError("stateless path unavailable")
+-            if item.cursor is not None and exception_approved is not True:
++            if False:
+                 raise ValueError("separate owner approval required")
+ 
+     def lose_cursor(self, record, key):

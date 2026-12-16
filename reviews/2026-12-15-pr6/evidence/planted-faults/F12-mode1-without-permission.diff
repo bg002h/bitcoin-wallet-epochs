@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -74,7 +74,7 @@
+         previously discovered branch to enroll an old key as retired. The
+         scheme permission comes from the supported descriptor specification.
+         """
+-        if record.recovery and not self._can_cut(record):
++        if False:
+             raise ValueError("bounded recovery not supported")
+         if type(child) is not int or child < 0:
+             raise ValueError("invalid child")

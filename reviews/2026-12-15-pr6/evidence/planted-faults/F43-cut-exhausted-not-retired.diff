@@ -1,0 +1,10 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -156,7 +156,6 @@
+                     exclusive=exclusive, scheme_permits=self._can_cut(record),
+                     device_lost=device_lost)
+             except Exhausted:
+-                self._keys[key] = item.retired()
+                 raise
+             self._keys[key] = replace(item, cursor=n)
+             return n

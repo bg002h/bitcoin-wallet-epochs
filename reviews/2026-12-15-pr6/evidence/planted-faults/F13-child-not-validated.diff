@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -76,7 +76,7 @@
+         """
+         if record.recovery and not self._can_cut(record):
+             raise ValueError("bounded recovery not supported")
+-        if type(child) is not int or child < 0:
++        if False:
+             raise ValueError("invalid child")
+         if prior is not None and (type(prior) is not bytes or prior not in self._prior):
+             raise ValueError("unknown prior branch")

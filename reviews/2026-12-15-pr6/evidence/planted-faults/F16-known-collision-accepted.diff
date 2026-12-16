@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -50,8 +50,6 @@
+         if any(type(b) is not bytes or not b for b in self._prior):
+             raise ValueError("invalid prior branch")
+         self._branch = token_bytes(32)
+-        if self._branch in self._prior:
+-            raise ValueError("branch already known")
+         self._keys = {}
+         self._lock = Lock()
+ 

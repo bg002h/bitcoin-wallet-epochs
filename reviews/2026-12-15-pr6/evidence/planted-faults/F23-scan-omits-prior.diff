@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -62,7 +62,7 @@
+ 
+     @property
+     def branches_to_scan(self):
+-        return self._prior | {self._branch}
++        return frozenset({self._branch})
+ 
+     def _can_cut(self, record):
+         return self._permits_cut is not None and self._permits_cut(record) is True

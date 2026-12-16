@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -93,7 +93,7 @@
+                 # A second origin for this actual key defeats the freshness premise.
+                 self._keys[key] = old.retired()
+                 raise ValueError("conflicting key origin")
+-            elif old.binding.record_id != binding.record_id:
++            elif False:
+                 raise ValueError("key already bound to another record")
+             # Repeating an enrollment never replaces a cursor or a retirement.
+             return key

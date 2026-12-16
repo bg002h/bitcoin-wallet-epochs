@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -148,8 +148,6 @@
+         """Only for an enrolled experimental scheme on the original signer."""
+         with self._lock:
+             item = self._lookup(record, key)
+-            if item.cursor is not None:
+-                raise ValueError("cursor still available")
+             try:
+                 n = record.recover(
+                     item.binding, key_id=key, network=self._network,

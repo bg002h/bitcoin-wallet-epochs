@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -88,7 +88,7 @@
+                               0 if active and record.recovery else None)
+             old = self._keys.get(key)
+             if old is None:
+-                self._keys[key] = _Entry(branch, child, binding, 0 if active else None)
++                self._keys[key] = _Entry(branch, child, binding, 0)
+             elif (old.branch, old.child) != (branch, child):
+                 # A second origin for this actual key defeats the freshness premise.
+                 self._keys[key] = old.retired()
