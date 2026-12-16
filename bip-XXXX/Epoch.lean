@@ -138,6 +138,34 @@ theorem firstReservations (a b : Schedule) (ha hb ka kb : Nat)
   · simpa using History.commit (History.fresh (s := b)) openB
   · simp [slots]
 
+/-- The rule behind `firstReservations`, for any two histories. They are
+    safe together exactly when the actual keys differ or the histories
+    share no index. No height, schedule or epoch number is part of the
+    condition. A second fresh start of one key takes index 0 again,
+    whatever its height. -/
+theorem safeTogether {a b n m u v xs ys ka kb}
+    (left : History a n u xs) (right : History b m v ys) :
+    (slots ka xs ++ slots kb ys).Nodup ↔ ka ≠ kb ∨ ∀ i ∈ xs, i ∉ ys := by
+  rw [List.nodup_iff_pairwise_ne, List.pairwise_append]
+  constructor
+  · intro ⟨_, _, cross⟩
+    by_cases same : ka = kb
+    · subst same
+      exact Or.inr fun i hi hj =>
+        cross (ka, i) (List.mem_map.mpr ⟨i, hi, rfl⟩)
+          (ka, i) (List.mem_map.mpr ⟨i, hj, rfl⟩) rfl
+    · exact Or.inl same
+  · intro apartOrDisjoint
+    refine ⟨slotsOnce left ka, slotsOnce right kb, ?_⟩
+    intro x hx y hy eq
+    obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx
+    obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hy
+    rcases apartOrDisjoint with apart | disjoint
+    · exact apart (congrArg Prod.fst eq)
+    · have same : i = j := congrArg Prod.snd eq
+      subst same
+      exact disjoint i hi hj
+
 /-- A check on the example, including the boundary between periods. -/
 def demo : Schedule := ⟨900000, 144, 4, 1, 65535, by decide⟩
 example : bound demo 904320 = 34 ∧ bound demo 904463 = 34 ∧
@@ -157,4 +185,5 @@ example : bound (schedules 1) 904320 = 7 ∧
 #print axioms checkedCutSafe
 #print axioms distinctKeys
 #print axioms firstReservations
+#print axioms safeTogether
 end Epoch
