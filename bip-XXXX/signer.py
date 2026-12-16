@@ -9,6 +9,9 @@ checks descriptor membership and returns the canonical identity of an actual
 key or raises ValueError. Distinct fresh branches must have disjoint keys.
 There is no cryptographic derivation, path encoding, address scan or PSBT
 transport here. The 32-byte local example label imposes no wire format.
+Pools, the order of epoch numbers within a pool and the owner's approval of
+a registration are not modelled either. The caller applies them before
+enroll().
 """
 
 from dataclasses import dataclass, replace
