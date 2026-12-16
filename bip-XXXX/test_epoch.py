@@ -4,6 +4,7 @@ from dataclasses import replace
 from unittest.mock import patch
 import json
 from pathlib import Path
+import threading
 import unittest
 
 from epoch import Binding, Epoch, Exhausted, MAX_SATS, U32, U64, checksum_ok, descriptors
@@ -476,6 +477,31 @@ class Authority(unittest.TestCase):
         self.assertEqual(s.reserve(A, key, operations=(0,), height=NEXT,
                                    payment_checked=True).first, 34)
 
+    def test_overlapping_requests_wait_for_the_commit(self):
+        # The first request stops inside the reservation until a second one
+        # gets there too. Exclusion keeps the second out, so the wait runs
+        # out and the two take different slots. Without it both read cursor 0.
+        s = self.setup_signer(self.fresh)
+        key = s.enroll(self.normal, 0)
+        first, second = threading.Event(), threading.Event()
+        compute = Epoch.reserve
+
+        def held(record, *args, **kwargs):
+            if first.is_set():
+                second.set()
+            else:
+                first.set()
+                second.wait(0.2)
+            return compute(record, *args, **kwargs)
+
+        def request():
+            return s.reserve(self.normal, key, operations=(0,), **self.checked).first
+
+        with patch.object(Epoch, 'reserve', held), ThreadPoolExecutor(max_workers=2) as pool:
+            a = pool.submit(request)
+            self.assertTrue(first.wait(5))
+            b = pool.submit(request)
+            self.assertEqual(sorted((a.result(), b.result())), [0, 1])
 
 if __name__ == "__main__":
     unittest.main()
