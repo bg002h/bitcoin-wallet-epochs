@@ -1,0 +1,1 @@
+axioms: 8 theorems (monotone, invariant, mustWait, noCommitAtOrBelowCut, checkedCutSafe, distinctKeys, firstReservations, safeTogether) depend only on ['Quot.sound', 'propext']; theorems declared and not private: 8

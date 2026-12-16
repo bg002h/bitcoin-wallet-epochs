@@ -1,0 +1,18 @@
+signer under test: bip-XXXX; 22000 histories of 70 steps per environment
+| environment | premises of signer.py | histories with a violation | verdict | reserved indices | refusals | cuts | retirements | setups refused | first violation (seed: text) |
+|---|---|---:|---|---:|---:|---:|---:|---:|---|
+| (no adverse condition) | all met | 0 | holds | 303162 | 428372 | 2759 | 120751 | 0 | none |
+| old alive | all met | 0 | holds | 335046 | 380062 | 3640 | 99885 | 0 | none |
+| hostile | all met | 0 | holds | 224581 | 555538 | 3277 | 107003 | 0 | none |
+| heights | all met | 0 | holds | 292971 | 436269 | 2721 | 119952 | 0 | none |
+| partial | all met | 0 | holds | 314915 | 413555 | 3004 | 97920 | 0 | none |
+| old alive, hostile, heights, partial | all met | 0 | holds | 233793 | 531102 | 3910 | 78993 | 0 | none |
+| repeat | all met | 0 | holds | 308295 | 450667 | 3774 | 92023 | 51619 | none |
+| old alive, hostile, heights, repeat | all met | 0 | holds | 236846 | 575886 | 4535 | 76044 | 51490 | none |
+| repeat, partial | one broken | 4877 | reuse, as the stated limit says | 294353 | 369402 | 3326 | 70289 | 23791 | 1215000010: P1 index 0 of key b'e\x1e4m<k\xde\xc1\xa3]\x00\xc8{\xfbS\x90S0\xf0&\x01-Mcl\x95\xad\xaa\xb2\x11\xfd1/1' reserved by instance 0 a |
+| old alive, repeat, partial | one broken | 6701 | reuse, as the stated limit says | 302738 | 330331 | 3868 | 58673 | 23257 | 1215000000: P1 index 0 of key b'\x81Se2\xb5\xc9\xfb\xdd\x9dTb1\x0e~\xbcG\x94T\xc4]Q\x08#\xedp\xfct\xaf\xf2l\x06</2' reserved by instance 0 a |
+| rollback | one broken | 5367 | reuse, as the stated limit says | 270905 | 393295 | 2402 | 139480 | 0 | 1215000002: P1 index 1 of key b"\x8d\xfbW\x0b\x1f\x84\xa7wr\xf9\xaa5!'\xc4\xce\xe3\xb6\xc4\xd9\x9ew\xebkf\xd8zp\xdd\xdb0\xf8/0" reserved by  |
+| clone | one broken | 9453 | reuse, as the stated limit says | 275812 | 292768 | 3262 | 72839 | 0 | 1215000000: P1 index 0 of key b'\x81Se2\xb5\xc9\xfb\xdd\x9dTb1\x0e~\xbcG\x94T\xc4]Q\x08#\xedp\xfct\xaf\xf2l\x06</3' reserved by instance 3 a |
+| alias | one broken | 6821 | reuse, as the stated limit says | 246249 | 404374 | 2461 | 94609 | 0 | 1215000000: P1 index 0 of key b'shared key \x02' reserved by instance 0 at step 5 and by instance 1 at step 12 |
+| alias, partial | one broken | 7514 | reuse, as the stated limit says | 255678 | 374697 | 2686 | 77122 | 0 | 1215000000: P1 index 0 of key b'shared key \x02' reserved by instance 0 at step 5 and by instance 1 at step 12 |
+environments with every premise met that show a violation: 0

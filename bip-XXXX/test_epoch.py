@@ -1,9 +1,11 @@
 """Standard-library tests for the wallet epoch draft. All examples are synthetic."""
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from secrets import token_bytes
 from unittest.mock import patch
 import json
 from pathlib import Path
+import threading
 import unittest
 
 from epoch import Binding, Epoch, Exhausted, MAX_SATS, U32, U64, checksum_ok, descriptors
@@ -457,6 +459,71 @@ class Authority(unittest.TestCase):
             s.reserve(r, key, operations=(0,), **self.checked)
         s.check_stateless(r, key, scheme_permits=True, **self.checked)
 
+    def test_setup_draws_its_own_wide_label(self):
+        # Every other test fixes the draw. This one lets the signer draw.
+        with patch('signer.token_bytes', wraps=token_bytes) as draw:
+            pair = [Signer(self.derive, network=b'regtest', prior_branches=(),
+                           possibly_exposed=False) for _ in range(2)]
+        self.assertEqual([call.args for call in draw.call_args_list], [(32,), (32,)])
+        self.assertEqual([len(s.branch) for s in pair], [32, 32])
+        self.assertNotEqual(pair[0].branch, pair[1].branch)
+
+    def test_malformed_setup_and_enrollment(self):
+        for network in (b'', 'regtest', None):
+            with self.subTest(network=network), self.assertRaisesRegex(ValueError, 'network'):
+                Signer(self.derive, network=network, prior_branches=(), possibly_exposed=False)
+        for prior in ([b''], ['O' * 32], [None]):
+            with self.subTest(prior=prior), self.assertRaisesRegex(ValueError, 'invalid prior'):
+                self.setup_signer(self.fresh, prior)
+        s = self.setup_signer(self.fresh)
+        for child in (-1, True, '0', 1.0, None):
+            with self.subTest(child=child), self.assertRaisesRegex(ValueError, 'invalid child'):
+                s.enroll(self.normal, child)
+        key = s.enroll(self.normal, 0)
+        for almost in (1, 'yes', None):
+            with self.subTest(payment_checked=almost):
+                with self.assertRaisesRegex(ValueError, 'payment checks'):
+                    s.reserve(self.normal, key, height=H, operations=(0,), payment_checked=almost)
+                with self.assertRaisesRegex(ValueError, 'payment checks'):
+                    s.check_stateless(self.normal, key, height=H, payment_checked=almost,
+                                      scheme_permits=True, exception_approved=True)
+        self.assertEqual(s.reserve(self.normal, key, operations=(0,), **self.checked).first, 0)
+
+    def test_two_children_with_one_key_disable_stateful_use(self):
+        s = self.setup_signer(self.fresh, derive=lambda *_: b'same actual key')
+        key = s.enroll(self.normal, 0)
+        self.assertEqual(s.reserve(self.normal, key, operations=(0,), **self.checked).first, 0)
+        with self.assertRaisesRegex(ValueError, 'conflicting key origin'):
+            s.enroll(self.normal, 1)
+        with self.assertRaisesRegex(ValueError, 'retired'):
+            s.reserve(self.normal, key, operations=(0,), **self.checked)
+
+    def test_cut_refusals_and_exhaustion(self):
+        permitted = [True]
+        s = self.setup_signer(self.fresh, permits=lambda record: permitted[0])
+        key = s.enroll(A, 0)
+        s.reserve(A, key, operations=(0,), **self.checked)
+        with self.assertRaisesRegex(ValueError, 'cursor still available'):
+            s.cut(A, key, exclusive=True, device_lost=False)
+        s.lose_cursor(A, key)
+        with self.assertRaisesRegex(ValueError, 'new seed'):
+            s.cut(A, key, exclusive=True, device_lost=True)
+        permitted[0] = False  # The permission is asked again at the cut.
+        with self.assertRaisesRegex(ValueError, 'no stateful recovery'):
+            s.cut(A, key, exclusive=True, device_lost=False)
+        permitted[0] = True
+        self.assertEqual(s.cut(A, key, exclusive=True, device_lost=False), 34)
+        # A cut that lands on N retires the key. A second cut finds it retired.
+        small = replace(A, last=3, policy=b'S' * 32)
+        key = s.enroll(small, 1)
+        s.reserve(small, key, operations=(0,), **self.checked)
+        s.lose_cursor(small, key)
+        with self.assertRaises(Exhausted):
+            s.cut(small, key, exclusive=True, device_lost=False)
+        with self.assertRaisesRegex(ValueError, 'conflicting authority'):
+            s.cut(small, key, exclusive=True, device_lost=False)
+        s.check_stateless(small, key, scheme_permits=True, **self.checked)
+
     def test_cut_requires_same_signer_and_scheme_permission(self):
         with self.assertRaisesRegex(ValueError, 'not supported'):
             self.setup_signer(self.fresh).enroll(A, 0)
@@ -476,6 +543,31 @@ class Authority(unittest.TestCase):
         self.assertEqual(s.reserve(A, key, operations=(0,), height=NEXT,
                                    payment_checked=True).first, 34)
 
+    def test_overlapping_requests_wait_for_the_commit(self):
+        # The first request stops inside the reservation until a second one
+        # gets there too. Exclusion keeps the second out, so the wait runs
+        # out and the two take different slots. Without it both read cursor 0.
+        s = self.setup_signer(self.fresh)
+        key = s.enroll(self.normal, 0)
+        first, second = threading.Event(), threading.Event()
+        compute = Epoch.reserve
+
+        def held(record, *args, **kwargs):
+            if first.is_set():
+                second.set()
+            else:
+                first.set()
+                second.wait(0.2)
+            return compute(record, *args, **kwargs)
+
+        def request():
+            return s.reserve(self.normal, key, operations=(0,), **self.checked).first
+
+        with patch.object(Epoch, 'reserve', held), ThreadPoolExecutor(max_workers=2) as pool:
+            a = pool.submit(request)
+            self.assertTrue(first.wait(5))
+            b = pool.submit(request)
+            self.assertEqual(sorted((a.result(), b.result())), [0, 1])
 
 if __name__ == "__main__":
     unittest.main()
