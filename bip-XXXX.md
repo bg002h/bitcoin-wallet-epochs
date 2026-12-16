@@ -139,7 +139,7 @@ else:
                 + rate * periods)
 ```
 
-Credit accumulates without a write at each block. A signer MUST NOT change the cursor except by an irreversible reservation or by the recovery operation below. Unused credit permits bursts. The ceiling limits total allocations since `start`. It does not enforce a rolling spending rate or a minimum delay between two signatures.
+Credit accumulates without a write at each block. A signer MUST NOT change the cursor except by an irreversible reservation or by the recovery operation below. Unused credit permits bursts. The ceiling limits total allocations since `start`. It does not enforce a rolling spending rate or a minimum delay between two signatures. The height only schedules credit for keys that are already enrolled. It selects no key and starts no new one-time space. A later height, a new period or a new year changes no cursor (see Registration).
 
 A signer MUST NOT reserve k consecutive slots (k > 0) at cursor n unless `n + k <= C(H)`, where H is its validated tip height. A reservation consumes exactly `[n, n+k)` and MUST set the cursor to `n + k`. If the accepted tip height falls so that the ceiling is below the current cursor (a lagging or different node, an invalidated block, or a reorganization onto a branch with more work and fewer blocks), the signer MUST keep the cursor and suspend further stateful reservations until credit is available. It MUST NOT reinterpret the new chain as evidence that an old signature disappeared.
 
