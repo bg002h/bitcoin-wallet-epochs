@@ -127,6 +127,8 @@ Where the signer chooses an identifier, salt or path element that selects key ma
 
 This version defines no transfer of a signing space between signers. A signer MUST NOT accept a cursor, a bound or an active binding from another signer or from a host. A second signer that holds the same keys enrolls them retired, as this section requires.
 
+A wallet MUST give a signer every label it holds of an earlier signer-selected branch of the seed, before it asks that signer to enroll a key under a new label. Before a signer initializes a cursor under a newly chosen label, it MUST compare that label with every such label it holds or has been given. If the new label equals one of them, the signer MUST NOT use it and MUST NOT choose another until it has told the owner. A repeat means that its random source cannot be relied on. A signer cannot detect the repeat of a label that it was never given.
+
 ### Block-height allowance
 
 For the validated tip height H established under [Chain evidence](#chain-evidence), the exclusive ceiling C(H) for each key is
@@ -293,7 +295,7 @@ With 500,000 satoshis of inputs, 250,000 of verified change, a payment of 249,00
 * Choosing a short credit interval can exhaust the usefulness of mode 1 recovery long before the signer consumes its capacity. A saturated ceiling does not by itself exhaust an intact cursor. An exporter SHOULD NOT emit a record with recovery mode 1 whose initial value equals N.
 * Where signature size depends on the index, as in an unbalanced tree, every slot that is reserved and not used enlarges every later signature of that key. This includes slots discarded after an interruption and all slots skipped by a recovery cut. One cut applies to every key that shares the protected bound.
 * A safe stateless path can be larger or more expensive. A wallet that cannot demonstrate a usable fallback should make that risk clear at setup.
-* A fresh key is only as fresh as the randomness that selected it. If a signer's random source repeats after a factory reset, the same keys are selected again and their cursors start at zero again ([Delving Bitcoin topic 3666, post 7](https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/7)). Registration therefore asks for enough randomness that a repeat is negligible.
+* A fresh key is only as fresh as the randomness that selected it. If a signer's random source repeats after a factory reset, the same keys are selected again and their cursors start at zero again ([Delving Bitcoin topic 3666, post 7](https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/7)). Registration therefore asks for enough randomness that a repeat is negligible. A signer refuses a new label that repeats one it holds or has been given. It cannot see the repeat of a label that was never stored.
 
 ## Backward compatibility
 
