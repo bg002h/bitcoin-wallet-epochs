@@ -1,0 +1,48 @@
+F01-enroll-reactivates	red	Authority.test_discovered_alias_disables_stateful_use,Authority.test_exhaustion_survives_reenrollment,Authority.test_height_controls_credit_without_creating_a_new_key	FAILED (failures=3)	a repeated enrollment replaces the entry: cursor back to 0, a retired key active again
+F02-discovery-initializes	red	Authority.test_history_discovery_does_not_prove_key_ownership,Authority.test_two_restores_same_height	FAILED (failures=2)	a key enrolled from a discovered prior branch is active with cursor 0
+F03-retirement-not-persisted	red	Authority.test_discovered_alias_disables_stateful_use,Authority.test_exhaustion_survives_reenrollment,Authority.test_missing_evidence_cannot_trigger_fallback	FAILED (failures=3)	retired() returns the entry unchanged
+F04-reservations-interleave	SURVIVOR	none	red in 0 of 200 runs	reserve() runs without the lock
+F05-discovery-cursor-only	red	Authority.test_history_discovery_does_not_prove_key_ownership,Authority.test_two_restores_same_height	FAILED (failures=2)	a discovered key gets cursor 0 (its binding stays retired)
+F06-discovery-binding-active	red	Authority.test_cut_requires_same_signer_and_scheme_permission	FAILED (failures=1)	a discovered key gets an active binding (no cursor): a later cut can start it
+F07-alias-not-retired	red	Authority.test_discovered_alias_disables_stateful_use	FAILED (failures=1)	a second origin for a key is refused but the key stays active
+F08-alias-check-dropped	red	Authority.test_discovered_alias_disables_stateful_use	FAILED (failures=1)	a second origin for a key is accepted silently
+F09-alias-check-branch-only	SURVIVOR	none	OK	two children of one branch that resolve to one key are not seen as aliases
+F10-second-record-accepted	red	Authority.test_height_controls_credit_without_creating_a_new_key	FAILED (failures=1)	a key already bound to one record is enrolled under another
+F11-unknown-prior-accepted	red	Authority.test_history_discovery_does_not_prove_key_ownership	FAILED (failures=1)	any byte string a host proposes is accepted as a prior branch
+F12-mode1-without-permission	red	Authority.test_cut_requires_same_signer_and_scheme_permission	FAILED (failures=1)	a mode 1 record is enrolled without the scheme permission
+F13-child-not-validated	SURVIVOR	none	OK	enroll() accepts any child value
+F14-mode1-no-initial-bound	red	Authority.test_cut_requires_same_signer_and_scheme_permission	FAILED (errors=1)	a fresh mode 1 key is enrolled without a protected bound
+F15-fresh-enrolled-retired	red	Authority.test_cut_requires_same_signer_and_scheme_permission,Authority.test_exhaustion_survives_reenrollment,Authority.test_height_controls_credit_without_creating_a_new_key,Authority.test_interrupted_batch_and_stateless_exception,Authority.test_simultaneous_requests_see_distinct_reservations,Authority.test_two_restores_same_height,Authority.test_unseen_repeated_draw_is_outside_the_guarantee	FAILED (failures=1, errors=6)	(over-closed) a fresh key is enrolled without a cursor
+F16-known-collision-accepted	red	Authority.test_setup_refuses_known_collision_or_exposure	FAILED (failures=1)	a drawn branch equal to a known prior branch is accepted
+F17-exposure-truthy-only	red	Authority.test_setup_refuses_known_collision_or_exposure	FAILED (failures=1)	setup refuses only possibly_exposed=True (None and 0 pass)
+F18-branch-one-byte	SURVIVOR	none	OK	the fresh branch is drawn with 8 bits
+F19-branch-constant	red	Authority.test_setup_refuses_known_collision_or_exposure,Authority.test_two_restores_same_height	FAILED (failures=2)	the fresh branch is a constant: every setup selects the same keys
+F20-branch-from-count	red	Authority.test_setup_refuses_known_collision_or_exposure,Authority.test_two_restores_same_height	FAILED (failures=2)	the fresh branch is a counter (number of known prior branches), no randomness
+F21-network-not-validated	SURVIVOR	none	OK	setup accepts a missing network context
+F22-prior-not-validated	SURVIVOR	none	OK	setup accepts prior branches that are not byte strings
+F23-scan-omits-prior	red	Authority.test_two_restores_same_height	FAILED (failures=1)	branches_to_scan returns only the new branch
+F24-retired-keeps-cursor	red	Authority.test_discovered_alias_disables_stateful_use,Authority.test_exhaustion_survives_reenrollment,Authority.test_missing_evidence_cannot_trigger_fallback	FAILED (failures=3)	retired() clears the active flag but keeps the cursor
+F25-retired-keeps-active	red	Authority.test_exhaustion_survives_reenrollment	FAILED (failures=1)	retired() drops the cursor but keeps the binding active
+F26-exhaustion-not-retired	red	Authority.test_exhaustion_survives_reenrollment	FAILED (failures=1)	the last slot does not retire the key
+F27-reserve-not-committed	red	Authority.test_cut_requires_same_signer_and_scheme_permission,Authority.test_exhaustion_survives_reenrollment,Authority.test_height_controls_credit_without_creating_a_new_key,Authority.test_interrupted_batch_and_stateless_exception,Authority.test_simultaneous_requests_see_distinct_reservations,Authority.test_two_restores_same_height	FAILED (failures=6)	reserve() returns a batch without storing the successor
+F28-disabled-restarts-at-zero	red	Authority.test_discovered_alias_disables_stateful_use,Authority.test_exhaustion_survives_reenrollment,Authority.test_history_discovery_does_not_prove_key_ownership,Authority.test_missing_evidence_cannot_trigger_fallback,Authority.test_two_restores_same_height	FAILED (failures=5)	a key without a cursor is reserved from 0 again
+F29-bound-not-stored	red	Authority.test_cut_requires_same_signer_and_scheme_permission	FAILED (failures=1)	reserve() stores the successor but not the raised protected bound
+F30-returns-stale-binding	red	Authority.test_exhaustion_survives_reenrollment	FAILED (failures=1)	reserve() returns the binding from before a retirement
+F31-no-lock-anywhere	SURVIVOR	none	red in 0 of 200 runs	no method takes the lock
+F32-stateless-no-exception	red	Authority.test_interrupted_batch_and_stateless_exception	FAILED (failures=1)	a stateless request under a live cursor needs no separate owner approval
+F33-stateless-no-scheme	red	Authority.test_missing_evidence_cannot_trigger_fallback	FAILED (failures=1)	a stateless request passes without the scheme permission
+F34-stateless-always-exception	red	Authority.test_exhaustion_survives_reenrollment,Authority.test_missing_evidence_cannot_trigger_fallback,Authority.test_two_restores_same_height	FAILED (errors=3)	(over-closed, the strict reading of the proposed third paragraph) a stateless request needs the separate approval even after the cursor is lost or the key retired
+F35-payment-not-required	red	Authority.test_missing_evidence_cannot_trigger_fallback	FAILED (failures=1)	reserve() and check_stateless() skip the payment check
+F36-payment-truthy	SURVIVOR	none	OK	any truthy payment_checked passes
+F37-height-not-validated	red	Authority.test_missing_evidence_cannot_trigger_fallback	FAILED (failures=1)	the stateless path accepts a missing height
+F38-lookup-ignores-record	red	Authority.test_missing_evidence_cannot_trigger_fallback	FAILED (failures=1)	a request under another record finds the key
+F39-loss-ignored	red	Authority.test_cut_requires_same_signer_and_scheme_permission,Authority.test_missing_evidence_cannot_trigger_fallback	FAILED (failures=1, errors=1)	lose_cursor() changes nothing
+F40-loss-mode0-only-disables	SURVIVOR	none	OK	a lost cursor in mode 0 drops the cursor but leaves the binding active
+F41-loss-mode1-retires	red	Authority.test_cut_requires_same_signer_and_scheme_permission	FAILED (errors=1)	(over-closed) a lost cursor in mode 1 retires the key
+F42-cut-with-live-cursor	SURVIVOR	none	OK	cut() is allowed while the cursor is still held
+F43-cut-exhausted-not-retired	SURVIVOR	none	OK	a cut that lands on N raises but does not retire the key
+F44-cut-ignores-device-lost	SURVIVOR	none	OK	cut() does not pass device_lost on
+F45-cut-ignores-exclusive	red	Authority.test_cut_requires_same_signer_and_scheme_permission	FAILED (failures=1)	cut() does not pass exclusive on
+F46-cut-ignores-scheme	SURVIVOR	none	OK	cut() does not ask the scheme permission again
+F47-cut-not-stored	red	Authority.test_cut_requires_same_signer_and_scheme_permission	FAILED (failures=1)	cut() returns the new cursor without storing it
+F48-cut-restarts-at-zero	red	Authority.test_cut_requires_same_signer_and_scheme_permission	FAILED (failures=1)	cut() stores cursor 0

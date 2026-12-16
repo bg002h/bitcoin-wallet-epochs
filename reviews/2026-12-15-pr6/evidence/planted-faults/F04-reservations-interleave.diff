@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -115,7 +115,7 @@
+     def reserve(self, record, key, *, height, operations, payment_checked):
+         """Commit before returning the batch. No caller-supplied cursor or refund."""
+         plan = tuple(operations)
+-        with self._lock:
++        if True:
+             item = self._payment(record, key, height, payment_checked)
+             if item.cursor is None:
+                 raise ValueError("stateful use disabled or retired")

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<repo>/reviews/2026-12-15-epoch-keys/evidence/model/sim_random.py", line 24, in <module>
+    from epoch import Binding, Epoch, Lineage, first_open_epoch, qualifies, rotate, rotation_epoch  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'Lineage' from 'epoch' (<repo>/bip-XXXX/epoch.py)
+exit 1

@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -85,7 +85,7 @@
+             key = self._resolve_key(record, branch, child)
+             active = prior is None
+             binding = Binding(key, self._network, record.identifier(), active,
+-                              0 if active and record.recovery else None)
++                              None)
+             old = self._keys.get(key)
+             if old is None:
+                 self._keys[key] = _Entry(branch, child, binding, 0 if active else None)

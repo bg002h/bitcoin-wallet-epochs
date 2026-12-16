@@ -1,0 +1,45 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -81,7 +81,7 @@
+         if prior is not None and (type(prior) is not bytes or prior not in self._prior):
+             raise ValueError("unknown prior branch")
+         branch = self._branch if prior is None else prior
+-        with self._lock:
++        if True:
+             key = self._resolve_key(record, branch, child)
+             active = prior is None
+             binding = Binding(key, self._network, record.identifier(), active,
+@@ -115,7 +115,7 @@
+     def reserve(self, record, key, *, height, operations, payment_checked):
+         """Commit before returning the batch. No caller-supplied cursor or refund."""
+         plan = tuple(operations)
+-        with self._lock:
++        if True:
+             item = self._payment(record, key, height, payment_checked)
+             if item.cursor is None:
+                 raise ValueError("stateful use disabled or retired")
+@@ -131,7 +131,7 @@
+     def check_stateless(self, record, key, *, height, payment_checked,
+                         scheme_permits, exception_approved=False):
+         """Explicit request only. Check scheme limits and approval per payment."""
+-        with self._lock:
++        if True:
+             item = self._payment(record, key, height, payment_checked)
+             if scheme_permits is not True:
+                 raise ValueError("stateless path unavailable")
+@@ -140,13 +140,13 @@
+ 
+     def lose_cursor(self, record, key):
+         """Only the cursor was lost on this signer. The binding survived."""
+-        with self._lock:
++        if True:
+             item = self._lookup(record, key)
+             self._keys[key] = replace(item, cursor=None) if record.recovery else item.retired()
+ 
+     def cut(self, record, key, *, exclusive, device_lost):
+         """Only for an enrolled experimental scheme on the original signer."""
+-        with self._lock:
++        if True:
+             item = self._lookup(record, key)
+             if item.cursor is not None:
+                 raise ValueError("cursor still available")

@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -122,7 +122,7 @@
+             reservation = record.reserve(
+                 height, item.cursor, binding=item.binding, key_id=key,
+                 network=self._network, operations=plan)
+-            updated = replace(item, binding=reservation.binding, cursor=reservation.successor)
++            updated = replace(item, cursor=reservation.successor)
+             if reservation.successor == record.last + 1:
+                 updated = updated.retired()
+             self._keys[key] = updated

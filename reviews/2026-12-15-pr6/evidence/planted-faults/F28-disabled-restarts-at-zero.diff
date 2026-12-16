@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -118,7 +118,7 @@
+         with self._lock:
+             item = self._payment(record, key, height, payment_checked)
+             if item.cursor is None:
+-                raise ValueError("stateful use disabled or retired")
++                item = replace(item, cursor=0)
+             reservation = record.reserve(
+                 height, item.cursor, binding=item.binding, key_id=key,
+                 network=self._network, operations=plan)

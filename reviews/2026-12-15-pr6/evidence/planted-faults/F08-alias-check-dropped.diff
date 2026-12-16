@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -89,7 +89,7 @@
+             old = self._keys.get(key)
+             if old is None:
+                 self._keys[key] = _Entry(branch, child, binding, 0 if active else None)
+-            elif (old.branch, old.child) != (branch, child):
++            elif False:
+                 # A second origin for this actual key defeats the freshness premise.
+                 self._keys[key] = old.retired()
+                 raise ValueError("conflicting key origin")

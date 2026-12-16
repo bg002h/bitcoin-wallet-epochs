@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -41,7 +41,7 @@
+                  permits_cut=None):
+         if possibly_exposed is not False:
+             raise ValueError("independent seed and migration required")
+-        if type(network) is not bytes or not network:
++        if False:
+             raise ValueError("missing network context")
+         self._network = network
+         self._resolve_key = resolve_key

@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -107,7 +107,7 @@
+     def _payment(self, record, key, height, payment_checked):
+         # Trusted caller checks the whole approved payment, authenticated
+         # chain view, network and debit, also on the stateless path.
+-        if payment_checked is not True:
++        if False:
+             raise ValueError("payment checks required")
+         unsigned(height, 0, U32)
+         return self._lookup(record, key)

@@ -1,0 +1,7 @@
+# External texts quoted in the report. Each was fetched as raw text with curl on
+# 2026-12-15. Line format: sha256, two spaces, URL. A forum post can be edited
+# and a topic grows, so a later fetch of the last three can give another hash.
+8293ca074859233ba058df19e404c1d2e24317c68e4487fdd6d7be3f7f62be4c  https://raw.githubusercontent.com/SHRINCS/bips/8a7141a37562aecf460ffef9d3bd8fdcc7371a3b/bip-0363.md
+6ddcc06ec61f0a466cd96007670d133faa39802992ef183cf4d050e886bf5de2  https://delvingbitcoin.org/raw/3666
+230736a220cfbb383b597abf3d82114a129f376313152ae0647cc3569aa04e7e  https://delvingbitcoin.org/raw/3666/1
+00f2a788faf811f120b579e540e1516c3eba1cdef6007f4ac84c8dafbabc1411  https://delvingbitcoin.org/raw/3666/8

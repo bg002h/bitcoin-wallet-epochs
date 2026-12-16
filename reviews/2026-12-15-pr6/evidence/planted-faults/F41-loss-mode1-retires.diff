@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -142,7 +142,7 @@
+         """Only the cursor was lost on this signer. The binding survived."""
+         with self._lock:
+             item = self._lookup(record, key)
+-            self._keys[key] = replace(item, cursor=None) if record.recovery else item.retired()
++            self._keys[key] = item.retired()
+ 
+     def cut(self, record, key, *, exclusive, device_lost):
+         """Only for an enrolled experimental scheme on the original signer."""

@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -100,7 +100,7 @@
+ 
+     def _lookup(self, record, key):
+         item = self._keys.get(key)
+-        if item is None or item.binding.record_id != record.identifier():
++        if item is None:
+             raise ValueError("missing or conflicting registration")
+         return item
+ 

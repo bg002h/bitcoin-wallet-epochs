@@ -1,0 +1,11 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -47,7 +47,7 @@
+         self._resolve_key = resolve_key
+         self._permits_cut = permits_cut
+         self._prior = frozenset(prior_branches)
+-        if any(type(b) is not bytes or not b for b in self._prior):
++        if False:
+             raise ValueError("invalid prior branch")
+         self._branch = token_bytes(32)
+         if self._branch in self._prior:

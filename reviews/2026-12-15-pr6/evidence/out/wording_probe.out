@@ -1,0 +1,28 @@
+A. Third proposed paragraph (insufficient credit, an uncertain cursor, missing evidence)
+  A1 cursor 34 = C(H), one more stateful slot: refused: insufficient signing slots
+  A2 stateless request, cursor held, no separate approval: refused: separate owner approval required
+  A3 the same with the owner's separate approval: accepted
+  A4 after the cursor is lost: stateful: refused: stateful use disabled or retired
+  A5 after the cursor is lost: stateless request, NO separate approval: accepted
+  A6 stateless request without the payment checks: refused: payment checks required
+  A7 stateless request without a validated height: refused: integer range
+  A8 stateless request, the scheme gives no stateless operation: refused: stateless path unavailable
+  A9 stateless request under another record: refused: missing or conflicting registration
+B. Second proposed paragraph (discovery data for a branch the signer selected)
+  B1 original signer, first reservation under its branch: accepted: 0
+  B2 restore that was given the old label: enroll the old key: accepted: True
+  B3 ... stateful use of the old key: refused: stateful use disabled or retired
+  B4 ... stateless request for the old key: accepted
+  B5 restore from the seed alone: branches it can scan include the old one: accepted: False
+  B6 ... enroll the old key: refused: unknown prior branch
+  B7 ... stateless request for the old key: refused: missing or conflicting registration
+  B8 a setup draws the old label again and was given it: refused: branch already known
+  B9 a setup draws the old label again and was NOT given it: same key: accepted: True
+  B10 ... its first reservation (index 0 of that key is already used, see B1): accepted: 0
+C. A mode 1 record on a replacement signer
+  C1 replacement without the cut permission: enroll the old key as retired: refused: bounded recovery not supported
+  C2 replacement with the permission: enroll the old key as retired: accepted: True
+  C3 ... a cut on that key: refused: missing or conflicting authority
+D. Not modelled in signer.py: the order of epoch numbers in a pool
+  D1 after epoch 8, enroll a different record with epoch 7: accepted: True
+all results as recorded

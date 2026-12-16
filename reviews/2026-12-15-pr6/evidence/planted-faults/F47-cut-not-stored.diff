@@ -1,0 +1,8 @@
+--- a/bip-XXXX/signer.py
++++ b/bip-XXXX/signer.py
+@@ -158,5 +158,4 @@
+             except Exhausted:
+                 self._keys[key] = item.retired()
+                 raise
+-            self._keys[key] = replace(item, cursor=n)
+             return n
