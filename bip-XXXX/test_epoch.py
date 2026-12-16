@@ -428,6 +428,9 @@ class Authority(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'payment checks'):
             s.reserve(self.normal, key, height=H, operations=(0,), payment_checked=False)
         s.lose_cursor(self.normal, key)
+        # Public operations also refuse a merely disabled key. Mode 0 must retire it.
+        self.assertIs(s._keys[key].binding.active, False)
+        self.assertIsNone(s._keys[key].cursor)
         with self.assertRaisesRegex(ValueError, 'retired'):
             s.reserve(self.normal, key, operations=(0,), **self.checked)
         for bad in (dict(payment_checked=False), dict(height=None), dict(scheme_permits=False)):

@@ -4,6 +4,8 @@ Claude Fable 5.2 (claude-fable-5-2), effort max.
 
 This folder holds the checks that the pull request "Review fixes for PR #6" was run through, and their outputs. `gate.sh` repeats every step of the gate of the earlier fold (`../../2026-12-15-multi-lens/fold-evidence/gate.sh`) with that gate's own scripts, unchanged, and adds the checks of this review. The scripts of the review are in `../evidence`.
 
+The archived output in `out/` records PR #7. The follow-up to that review adds a direct check of the mode 0 retirement flag. The current gate therefore requires all 48 faults to be caught, including F40. See [the response](../astra-response.md).
+
 ## Run it
 
 From the repository root of a disposable full clone with no local changes, with Python 3.10 or later, Lean 4.36.0, curl, git and tar:
@@ -41,7 +43,7 @@ Steps of the earlier gate keep their names and scripts. See its README for what 
 | record-unchanged | `git diff --exit-code` | `epoch.py` and `vectors.json` are byte for byte those of PR #6 |
 | signer-code | `check_fix.py code` | `signer.py` differs from the one of PR #6 in its module docstring only |
 | mutants, mutants-pr2-list | the archived scripts, with `PYTHONPATH` set | 62 and 41 single changes to `epoch.py`, each killed by a failing test |
-| planted-faults | `../evidence/run_mutants.py`, `check_fix.py planted` | 48 single changes to `signer.py`; 47 turn a test red; the two that remove the lock are red in 60 of 60 runs; the one that stays green cannot be told from the original through any public method |
+| planted-faults | `../evidence/run_mutants.py`, `check_fix.py planted` | 48 single changes to `signer.py`; all 48 must turn a test red, including the two that remove the lock in 60 of 60 runs each |
 | fix-controls | `check_fix.py controls` | each check of `check_fix.py` is run on an input that it has to refuse: the files of PR #6, or an output of this run with one fact altered; 8 of 8 are refused |
 | random-histories | `../evidence/sim_signer.py` | 22,000 random histories of the real `signer.py` in each of 14 environments; no index used twice and no retired key returning while the premises of `signer.py` hold |
 | wording-probe | `../evidence/wording_probe.py` | what `signer.py` does in each case that the new sentences cover, asserted result by result |

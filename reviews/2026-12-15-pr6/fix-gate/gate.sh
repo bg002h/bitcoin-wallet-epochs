@@ -145,9 +145,9 @@ step mutants-pr2-list-run '^mutants 41  killed 41  survived 0$' \
 step mutants-pr2-list '^mutants of the review of PR #2: 41 killed' \
   python3 -I -B $F/check_output.py mutants-pr2 "$last"
 # Planted faults in signer.py. The two faults that remove the lock are run 60 times each.
-step planted-faults-run '^faults 48, red 47, survivors 1$' \
+step planted-faults-run '^faults 48, red 48, survivors 0$' \
   python3 -I -B $V/run_mutants.py . "$W/planted/scratch" "$W/planted/out" 60
-step planted-faults '^planted faults: 48; no test red: F40-loss-mode0-only-disables; ' \
+step planted-faults '^planted faults: 48; no test red: none; ' \
   python3 -I -B $G/check_fix.py planted "$W/planted/out/mutants.tsv"
 # Can the checks of check_fix.py fail? Each one is given an input that it has to refuse.
 step fix-controls '^fix controls: 8, refused: 8$' python3 -I -B $G/check_fix.py controls "$W" "$S"

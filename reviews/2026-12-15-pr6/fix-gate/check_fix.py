@@ -12,8 +12,8 @@ lean-axioms the eight theorems are printed, each depends on propext and
              private is among them.
 tests        the run is OK and the sixteen tests of the signer example ran.
 planted      48 planted faults in signer.py; the two faults that remove the
-             lock are red in every run; the only fault that no test turns red
-             is F40, which no public method can tell from the original.
+             lock are red in every run. The mode 0 test also checks the
+             retired flag directly so F40 must be caught.
 code         signer.py differs from the one of PR #6 in its module docstring
              only (the syntax trees are equal once docstrings are removed).
 spec         the sentences that the pull request describes are in bip-XXXX.md
@@ -144,7 +144,7 @@ if kind == "planted":
     survivors = [r[0] for r in rows if r[1] == "SURVIVOR"]
     timing = {r[0]: re.fullmatch(r"red in (\d+) of (\d+) runs", r[3]) for r in rows if " runs" in r[3]}
     always = sorted(k for k, m in timing.items() if m and m.group(1) == m.group(2) and int(m.group(2)) > 0)
-    ok = (len(rows) == 48 and survivors == ["F40-loss-mode0-only-disables"]
+    ok = (len(rows) == 48 and all(r[1] == "red" for r in rows)
           and always == ["F04-reservations-interleave", "F31-no-lock-anywhere"] and len(timing) == 2)
     print("planted faults: %d; no test red: %s; faults without the lock red in every run: %s"
           % (len(rows), ", ".join(survivors) or "none", ", ".join(always) or "none"))
@@ -231,7 +231,7 @@ if kind == "controls":
          ["planted", altered("missed.tsv", tsv, f04, re.sub(r"red in (\d+) of (\d+) runs",
                                                              lambda m: "red in %d of %s runs" % (int(m.group(1)) - 1, m.group(2)),
                                                              f04))]),
-        ("planted: a second fault stays green",
+        ("planted: a fault stays green",
          ["planted", altered("survivor.tsv", tsv, f09, f09.replace("\tred\t", "\tSURVIVOR\t", 1))]),
         ("code: signer.py with the first planted fault",
          ["code", os.path.join(work, "pr6", "bip-XXXX", "signer.py"),
